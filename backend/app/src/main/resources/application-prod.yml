@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:#{null}}
+      ssl:
+        enabled: ${REDIS_SSL:false}
+
+  jpa:
+    show-sql: false
+
+cloud:
+  aws:
+    credentials:
+      access-key: ${AWS_ACCESS_KEY_ID}
+      secret-key: ${AWS_SECRET_ACCESS_KEY}
+    region:
+      static: ${AWS_REGION:ap-south-1}
+    s3:
+      bucket-photos: ${AWS_S3_BUCKET_PHOTOS:travellgo-property-photos}
+      bucket-kyc: ${AWS_S3_BUCKET_KYC:travellgo-kyc-documents}
+
+security:
+  jwt:
+    secret-key: ${JWT_SECRET}

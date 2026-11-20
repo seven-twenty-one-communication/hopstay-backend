@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/travellgo_db
+    username: travellgo_user
+    password: travellgo_dev_password
+    driver-class-name: org.postgresql.Driver
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+
+  jpa:
+    show-sql: true
+
+# MinIO Local S3 Endpoint Override for Dev
+cloud:
+  aws:
+    credentials:
+      access-key: minioadmin
+      secret-key: minioadmin
+    s3:
+      endpoint: http://localhost:9000
+
+# Local dev JWT secret (minimum 256 bits for HS256)
+security:
+  jwt:
+    secret-key: travellgo_dev_super_secret_jwt_key_with_at_least_256_bits_length_for_hs256_algorithm
