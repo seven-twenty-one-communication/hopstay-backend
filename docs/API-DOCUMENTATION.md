@@ -40,13 +40,10 @@
   "detail": "Request body failed constraint validation",
   "instance": "/api/v1/bookings",
   "timestamp": "2026-11-20T17:30:00Z",
-  "errors": [
-    {
-      "field": "checkInDate",
-      "rejectedValue": "2024-01-01",
-      "message": "Check-in date must be in the future"
-    }
-  ]
+  "errors": {
+    "checkInDate": "Check-in date must be in the future",
+    "guestCount": "Guest count must be between 1 and 20"
+  }
 }
 ```
 

@@ -3,6 +3,7 @@
 > **Document Version:** 1.0  
 > **Last Updated:** 2026-11-20  
 > **Status Legend:** ☐ Not Started · 🔄 In Progress · ✅ Complete · ⏸️ Blocked
+> **Current Baseline:** Backend Phase 0 scaffold is implemented but infrastructure verification is pending; frontend and deployment containers are not yet present.
 
 ---
 
@@ -12,16 +13,16 @@
 
 | Task | Backend | Database | API | Frontend | Tests | Status |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Maven multi-module setup (parent + common + app) | ☐ | — | — | — | — | ☐ Not Started |
-| Spring Boot 3.4.x application bootstrap | ☐ | — | — | — | — | ☐ Not Started |
-| PostgreSQL 16 + PostGIS Docker setup | — | ☐ | — | — | — | ☐ Not Started |
-| Redis 7 Docker setup | ☐ | — | — | — | — | ☐ Not Started |
-| Flyway migration configuration | — | ☐ | — | — | — | ☐ Not Started |
-| Global config (CORS, Security, S3, Redis, Swagger) | ☐ | — | — | — | — | ☐ Not Started |
-| Docker Compose (PostgreSQL + Redis + App) | ☐ | — | — | — | — | ☐ Not Started |
-| Common module (BaseAuditEntity, ApiResponse, exceptions) | ☐ | — | — | — | ☐ | ☐ Not Started |
-| Next.js 15 project init (App Router, Tailwind, shadcn/ui) | — | — | — | ☐ | — | ☐ Not Started |
-| Environment configuration (.env files) | ☐ | — | — | ☐ | — | ☐ Not Started |
+| Maven multi-module setup (parent + common + app) | ✅ | — | — | — | — | ✅ Complete |
+| Spring Boot 3.4.x application bootstrap | ✅ | — | — | — | — | ✅ Complete |
+| PostgreSQL 16 + PostGIS Docker setup | — | 🔄 | — | — | — | 🔄 Docker registry verification pending |
+| Redis 7 Docker setup | 🔄 | — | — | — | — | 🔄 Docker registry verification pending |
+| Flyway migration configuration | — | ✅ | — | — | — | ✅ Complete |
+| Global config (CORS, Security, S3, Redis, Swagger) | ✅ | — | — | — | — | ✅ Complete |
+| Docker Compose (PostgreSQL + Redis + MinIO) | 🔄 | 🔄 | — | — | — | ⏸️ Blocked by MinIO image registry access |
+| Common module (BaseAuditEntity, ApiResponse, exceptions) | ✅ | — | — | — | ✅ | 🔄 In Progress |
+| Next.js 15 project init (App Router, Tailwind, shadcn/ui) | — | — | — | ☐ | — | ☐ Deferred to Phase 11 |
+| Environment configuration (.env files) | ✅ | — | — | ☐ | — | 🔄 In Progress |
 
 ---
 
@@ -324,6 +325,7 @@ flowchart LR
 | Date | Author | Changes |
 |:---|:---|:---|
 | 2026-11-20 | TravellGo Team | Initial creation — all 13 phases defined, all tasks set to "Not Started" |
+| 2026-11-20 | GitHub Copilot | Reconciled Phase 0 status, added PostGIS Testcontainers coverage, and deferred frontend/deployment Dockerfiles to later phases |
 
 ---
 

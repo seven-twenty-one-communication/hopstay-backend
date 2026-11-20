@@ -144,11 +144,11 @@ END $$;
 
 ## 6. Backend Tasks (Implementation Checklist)
 
-- [ ] **Root Project Configuration**:
-  - [ ] Create root `pom.xml` with `<packaging>pom</packaging>` and modules `<module>common</module>`, `<module>app</module>`.
+- [x] **Root Project Configuration**:
+  - [x] Create root `pom.xml` with `<packaging>pom</packaging>` and modules `<module>common</module>`, `<module>app</module>`.
   - [ ] Define Spring Boot 3.4.0 as parent / dependency management BOM.
   - [ ] Configure Java compiler plugin for Java 21 LTS (`-parameters` flag enabled).
-- [ ] **Common Module (`common`)**:
+- [x] **Common Module (`common`)**:
   - [ ] Create `common/pom.xml` with dependencies: `spring-boot-starter-validation`, `spring-boot-starter-data-jpa`, `jackson-databind`, `lombok`.
   - [ ] Implement `ApiResponse<T>` with builder pattern and static factory methods (`success`, `created`, `empty`).
   - [ ] Implement `ErrorResponse` following RFC 7807 problem details specification.
@@ -158,7 +158,7 @@ END $$;
   - [ ] Implement `MoneyUtil` with `paiseToRupees`, `rupeesToPaise`, and Indian number formatters.
   - [ ] Implement `PhoneUtil` with Indian mobile number regex validation and normalizer.
   - [ ] Implement custom exceptions: `ResourceNotFoundException`, `BadRequestException`, `ConflictException`, `UnauthorizedException`, `ForbiddenException`.
-- [ ] **App Module (`app`)**:
+- [x] **App Module (`app`)**:
   - [ ] Create `app/pom.xml` with dependencies on `common`, `spring-boot-starter-web`, `spring-boot-starter-security`, `spring-boot-starter-data-jpa`, `spring-boot-starter-data-redis`, `spring-boot-starter-actuator`, `springdoc-openapi-starter-webmvc-ui:2.8.0`, `postgresql`, `flyway-core`, `flyway-database-postgresql`, `software.amazon.awssdk:s3:2.29.x`.
   - [ ] Create `TravellgoApplication.java` with `@SpringBootApplication` and `@EnableJpaAuditing`.
   - [ ] Create `db/migration/V1__extensions.sql` under `app/src/main/resources`.
@@ -167,7 +167,7 @@ END $$;
   - [ ] Implement `SwaggerConfig.java` configuring OpenAPI metadata, server URLs, and Bearer JWT scheme.
   - [ ] Implement `RedisConfig.java` configuring `RedisTemplate<String, Object>` with Jackson2JsonRedisSerializer.
   - [ ] Implement `S3ClientConfig.java` supporting local MinIO endpoint override when `cloud.aws.s3.endpoint` is present.
-- [ ] **Configuration Files**:
+- [x] **Configuration Files**:
   - [ ] Create `application.yml` with base Spring, Flyway, JPA, and Jackson configurations.
   - [ ] Create `application-dev.yml` targeting Docker Compose PostgreSQL (`localhost:5432`), Redis (`localhost:6379`), and MinIO (`http://localhost:9000`).
   - [ ] Create `application-prod.yml` reading environment variables for RDS, ElastiCache, S3, and secrets.
@@ -176,22 +176,18 @@ END $$;
   - [ ] Create `.gitignore`.
 - [ ] **Verification**:
   - [ ] Execute `docker-compose up -d` and verify all containers become healthy.
-  - [ ] Execute `mvn clean install` and verify both `common` and `app` compile without warnings.
-  - [ ] Start `TravellgoApplication` and verify Flyway executes `V1__extensions.sql`.
+  - [x] Execute `mvn test` and verify both `common` and `app` compile.
+  - [x] Start `TravellgoApplicationTests` against PostgreSQL 16 PostGIS Testcontainers and verify Flyway executes `V1__extensions.sql`.
   - [ ] Verify `/actuator/health` returns `{"status":"UP"}`.
   - [ ] Verify `/swagger-ui.html` loads the Swagger documentation portal.
 
 ---
 
-## 7. Frontend Tasks (Which pages in the Next.js 15 app)
+## 7. Frontend Tasks
 
-*Phase 0 is dedicated to backend core and infrastructure bootstrap.*  
-The frontend tasks for Phase 0 establish the Next.js 15 repository foundation:
-- Initialize Next.js 15 App Router project in `c:\Apoorv_Project_Data\travellgo\frontend` with TypeScript and Tailwind CSS.
-- Configure `shadcn/ui` component library with `New York` style and `Slate` base color.
-- Configure Axios API client instance with `baseURL: http://localhost:8080/api/v1` and interceptors for JWT injection and standard error unwrapping.
-- Configure root layout `app/layout.tsx` with TanStack React Query `QueryClientProvider` and `Toaster`.
-- Verification placeholder page at `app/page.tsx` displaying TravellGo system health check indicator.
+*Phase 0 does not initialize the Next.js application. The frontend remains deferred to [Phase 11](phase-11-frontend.md).*
+
+The repository currently has no `/frontend` directory. Before frontend work starts, Phase 11 must define the exact Next.js version, package manager, component setup, and API client conventions.
 
 ---
 
@@ -298,7 +294,7 @@ Phase 0 provides baseline infrastructure health and documentation endpoints:
    - PostgreSQL 16 on `localhost:5432` with PostGIS, pgcrypto, and pg_trgm installed.
    - Redis 7 on `localhost:6379`.
    - MinIO S3 on `localhost:9000` (API) and `localhost:9001` (Web Console) with pre-created buckets: `travellgo-property-photos`, `travellgo-kyc-documents`, `travellgo-reviews`.
-2. Parent Maven project builds clean with `mvn clean install -DskipTests` producing executable monolith JAR in `app/target/app-0.0.1-SNAPSHOT.jar`.
+2. Parent Maven project builds clean with `mvn clean install -DskipTests` producing executable monolith JAR in `app/target/app-1.0.0-SNAPSHOT.jar`.
 3. Application starts on port `8080` without errors or missing bean exceptions under the `dev` profile.
 4. Flyway executes `V1__extensions.sql` and `flyway_schema_history` table records success.
 5. `GET http://localhost:8080/actuator/health` returns HTTP 200 with `{"status":"UP"}`.

@@ -26,6 +26,7 @@ cloud:
     s3:
       bucket-photos: ${AWS_S3_BUCKET_PHOTOS:travellgo-property-photos}
       bucket-kyc: ${AWS_S3_BUCKET_KYC:travellgo-kyc-documents}
+      bucket-reviews: ${AWS_S3_BUCKET_REVIEWS:travellgo-reviews}
 
 security:
   jwt:

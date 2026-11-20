@@ -5,6 +5,7 @@
 > **Status:** Production Specification  
 > **Target Framework:** Next.js 15 (App Router, React 19, TypeScript)  
 > **Directory:** `/frontend`
+> **Current State:** The `/frontend` directory has not been initialized; this is an implementation specification for a later phase.
 
 ---
 

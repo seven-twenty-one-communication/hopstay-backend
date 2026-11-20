@@ -63,6 +63,7 @@ cloud:
     s3:
       bucket-photos: travellgo-property-photos
       bucket-kyc: travellgo-kyc-documents
+      bucket-reviews: travellgo-reviews
 
 # JWT Security
 security:

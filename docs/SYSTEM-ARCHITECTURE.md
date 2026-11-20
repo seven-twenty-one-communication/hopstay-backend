@@ -124,7 +124,7 @@ travellgo/
 │   │   └── (admin)/                # Admin routes
 │   └── ...
 ├── docker-compose.yml
-└── Dockerfile
+└── Dockerfile                 # Planned; not present in the current baseline
 ```
 
 ---
