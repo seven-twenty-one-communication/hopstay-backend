@@ -1,307 +1,210 @@
-# TravellGo — Project Overview
-
-> **Document Version:** 1.0  
-> **Last Updated:** 2026-11-20  
-> **Architecture:** Modular Monolith (Single Spring Boot Application)
-
----
-
-## 1. Project Vision & Mission
-
-### Vision
-To become **India's premier accommodation and travel experience marketplace**, empowering domestic travelers and inbound international tourists to discover, book, and experience India's diverse stays — from Kerala houseboats to Rajasthani havelis, Himalayan treehouses to Tamil Nadu tea estate cottages.
-
-### Mission
-Build a production-grade platform that:
-- **Ships fast** with a Modular Monolith — one deployable JAR, one database, zero distributed-systems overhead
-- **Scales later** with clean module boundaries designed for future microservice extraction
-- **Celebrates India** with vernacular property types, UPI-first payments, regional language support, and UIDAI/PAN-compliant host verification
-- **Innovates** with AI-powered place guides, nearby vehicle rentals, and intelligent property description generation
-
-### Target Audience
-
-| Segment | Description |
-|:---|:---|
-| **Domestic Travelers** | Indian families, solo travelers, couples seeking unique stays across India |
-| **Inbound International Tourists** | Foreign visitors looking for authentic Indian accommodation experiences |
-| **Property Hosts** | Homeowners, boutique hotel operators, and experience providers across India |
-
-### Key Differentiators
-
-| Differentiator | Description |
-|:---|:---|
-| **Mobile-First UPI Payments** | Razorpay-powered UPI, cards, net banking — optimized for India's digital payment ecosystem |
-| **Vernacular Property Types** | Havelis, Houseboats, Farmhouses, Tea Estate Cottages, Treehouses — not just "apartments" |
-| **AI-Powered Explore** | Google Gemini-driven place guide, nearby attractions, and conversational concierge |
-| **Nearby Vehicle Rentals** | Car and scooter rental aggregation at the destination — complete the travel loop |
-| **Compliant Host KYC** | UIDAI (Aadhaar), PAN, GSTIN verification with Indian regulatory compliance |
-| **Geo-Spatial Search** | PostGIS-powered map search with real-time availability overlay |
+# Indian Travelgo: Master Architecture & Product Overview
+**Platform**: Indian Travelgo  
+**Tagline**: *Stay. Explore. Ride. Discover. All in One Place.*  
+**Document**: Platform Master Specification & Executive Blueprint  
+**Path**: `docs/PROJECT-OVERVIEW.md`  
+**Status**: APPROVED / PRODUCTION-READY  
 
 ---
 
-## 2. Stakeholder Matrix
+## 1. Product Vision & Executive Summary
 
-| Stakeholder | Role | Primary Needs | Key Journeys |
-|:---|:---|:---|:---|
-| **Guest** | Traveler searching and booking stays | Discover unique properties, book securely, pay via UPI, explore destination, rent vehicles | Search → Filter → View → Book → Pay → Stay → Review → Explore |
-| **Host** | Property owner listing accommodations | List property easily, manage calendar, receive timely payouts, generate compelling descriptions | Register → KYC → List Property → Set Pricing → Accept Bookings → Receive Payouts |
-| **Admin** | Platform operator managing quality and compliance | Verify hosts, approve listings, resolve disputes, monitor revenue, ensure regulatory compliance | Review KYC → Approve Listings → Handle Disputes → Audit Finances → Manage Users |
+### 1.1 The Market Opportunity
+Domestic tourism in India is experiencing exponential growth, driven by rising disposable incomes, enhanced highway connectivity, and a structural shift toward experiential travel. However, the Indian travel tech landscape remains deeply fragmented:
+- **Accommodations** are dominated by international aggregators that charge exorbitant host commissions (15%–20%), lack authentic local Indian stay formats (Havelis, Kettuvallam Houseboats, Himalayan Homestays), and fail to natively address Indian house traditions (pure-vegetarian kitchens, family-only policies).
+- **Vehicle Rentals** in tourist hotspots (Goa, Himachal, Rajasthan, Kerala, Rishikesh) are operated primarily through unorganized offline cartels, prone to opaque security deposit extortion, bait-and-switch pricing, and illegal private "white-plate" peer-to-peer operations that violate the Motor Vehicles Act 1988.
+- **Local Exploration** relies on expensive, generic search tools that push international tourists toward crowded commercial spots rather than curated cultural trails.
 
-### Stakeholder Interaction Map
+### 1.2 The Indian Travelgo Solution
+**Indian Travelgo** bridges this divide as India’s first unified, hyper-localized travel operating system. It brings together:
+1. **Curated Indian Heritage & Experiential Stays**: Havelis, Houseboats, Plantation Bungalows, and Farmhouses with culturally authentic filters.
+2. **Commercial-Only Two-Wheeler & Car Rentals**: 100% compliant with the Rent a Cab Scheme 1989 and Rent a Motorcycle Scheme 1997, featuring **automated 24-hour security deposit escrow refunds** and mobile digital handover inspections.
+3. **Zero-API-Cost Local Exploration**: An in-house geospatial discovery engine indexing Indian beaches, forts, temples, and ghats without paying a single rupee to Google Places API.
+4. **Context-Aware AI Travel Concierge (AskMe)**: Powered by Google Gemini 1.5 Flash via reactive Spring WebClient, utilizing RAG-lite over our internal PostGIS catalog with zero hallucination.
 
-```mermaid
-flowchart LR
-    Guest["🧳 Guest"]
-    Host["🏠 Host"]
-    Admin["🔧 Admin"]
-    Platform["TravellGo Platform"]
-
-    Guest -->|"Search, Book, Pay, Review"| Platform
-    Host -->|"List, Manage, Earn"| Platform
-    Admin -->|"Verify, Moderate, Audit"| Platform
-    Platform -->|"Stays, Experiences"| Guest
-    Platform -->|"Bookings, Payouts"| Host
-    Platform -->|"Dashboards, Reports"| Admin
+```
+       ========================================================================
+                          INDIAN TRAVELGO ECOSYSTEM
+                Stay. Explore. Ride. Discover. All in One Place.
+       ========================================================================
+             |                           |                           |
+     [ ACCOMMODATION ]           [ VEHICLE RENTALS ]          [ DISCOVER & RIDE ]
+   9 Authentic Indian Stays    Licensed Commercial Fleets    Zero-Cost Discovery
+   8% Sustainable Host Fee     0% Launch Promo Fee          Internal PostGIS RAG
+   GST 9(5) Automated Tax      24-hr Deposit Escrow Refund  Gemini 1.5 Flash AI
+       ========================================================================
 ```
 
 ---
 
-## 3. Feature Matrix
-
-> Single Next.js 15 application with role-based routing via route groups and middleware.
-
-| Feature Area | Guest Features | Host Features | Admin Features |
-|:---|:---|:---|:---|
-| **Authentication** | Register (email/phone), OTP login, social login | Register (email/phone), OTP login | Admin-only login portal |
-| **Profile** | View/edit profile, trip history, saved properties | View/edit profile, host bio, response rate | User management, role assignment |
-| **Property Discovery** | Map-based search, filters (price, type, amenities, dates), autocomplete, availability calendar | — | — |
-| **Listings** | View property details, photo gallery, reviews, house rules | Listing wizard (multi-step), photo upload to S3, amenities, house rules, seasonal pricing, AI description generator | Listing approval queue, content moderation |
-| **Booking** | Book property, date selection, guest count, special requests, booking management | View reservations, accept/decline, calendar management | Dispute resolution, booking override |
-| **Payments** | Pay via UPI/cards/net banking (Razorpay), view invoices with GST | Earnings dashboard, payout config (bank/UPI), payout history, GST invoices | Financial audit dashboard, TDS reports, payout monitoring |
-| **Reviews** | Write review (after checkout), read reviews, 6-category ratings | Respond to reviews (after guest review window) | Review moderation |
-| **Notifications** | Email, SMS, in-app notifications for booking updates | Email, SMS, in-app for new bookings, payouts | System-wide notification management |
-| **Explore** | Nearby attractions, AI place guide, route guidance, car/scooter rental search | — | — |
-| **KYC** | — | Submit Aadhaar (last 4 digits), PAN, GSTIN (optional), bank/UPI details | KYC verification queue, approve/reject with remarks |
-| **Analytics** | — | Booking stats, revenue trends, occupancy rates | Platform-wide revenue, user growth, booking volume |
-
----
-
-## 4. Technology Stack
-
-| Layer | Technology | Version | Purpose |
-|:---|:---|:---|:---|
-| **Language** | Java | 21 LTS | Backend application logic with modern language features (virtual threads, records, pattern matching) |
-| **Framework** | Spring Boot | 3.4.x | Application framework — DI, security, data, web, events |
-| **Database** | PostgreSQL | 16 | Primary data store with PostGIS extension for geo-spatial queries |
-| **Cache** | Redis | 7 | Session store, booking date locks, search result caching, rate limiting |
-| **Object Storage** | AWS S3 | — | Property photos, KYC documents, invoice PDFs |
-| **Payment Gateway** | Razorpay | — | UPI, cards, net banking, automatic payouts, refunds |
-| **AI / LLM** | Google Gemini API | — | Place guide, property description generation, conversational concierge (via Spring WebClient) |
-| **Frontend** | Next.js | 15 | App Router, React Server Components, TypeScript, role-based routing |
-| **UI Components** | shadcn/ui + Tailwind CSS | — | Accessible, customizable component library with utility-first CSS |
-| **Maps** | Leaflet.js | — | Interactive maps for property search, nearby attractions, route guidance |
-| **State (Server)** | TanStack Query | v5 | Server state management, caching, optimistic updates |
-| **State (Client)** | Zustand | — | Lightweight client-side state (UI state, filters, modals) |
-| **Forms** | React Hook Form + Zod | — | Performant form handling with schema-based validation |
-| **Build** | Maven | 3.9+ | Multi-module Java build (parent POM + common + app) |
-| **Containers** | Docker + Docker Compose | — | Local development environment, production deployment |
-| **API Docs** | SpringDoc OpenAPI | 3.x | Auto-generated Swagger UI at `/swagger-ui.html` |
-
----
-
-## 5. Architecture Overview
-
-### Architectural Pattern: Modular Monolith
-
-TravellGo is built as a **Modular Monolith** — a single Spring Boot application containing **10 internal modules**, each with clean boundaries and its own package namespace. This provides:
-
-- **Simplicity**: One deployable JAR, one database, one CI/CD pipeline
-- **Performance**: In-process method calls (nanoseconds) instead of network calls (milliseconds)
-- **Consistency**: Shared transactions across modules when needed
-- **Extractability**: Each module has a well-defined service interface for future microservice extraction
-
-### Module Inventory
-
-| # | Module | Package | Table Prefix | Responsibility |
-|:--|:---|:---|:---|:---|
-| 1 | **Auth** | `com.travellgo.auth` | `auth_` | Registration, login, mobile OTP, JWT (access 15min + refresh 7day), Spring Security 6 |
-| 2 | **User** | `com.travellgo.user` | `user_` | Profiles, host KYC (Aadhaar/PAN/GSTIN), bank/UPI payout accounts |
-| 3 | **Property** | `com.travellgo.property` | `prop_` | Listings CRUD, photos (S3), amenities, pricing, house rules, seasonal pricing |
-| 4 | **Search** | `com.travellgo.search` | `search_` | PostGIS geo-spatial search, filters, autocomplete, availability calendar |
-| 5 | **Booking** | `com.travellgo.booking` | `book_` | Reservations, state machine, Redis date locks, cancellation policies |
-| 6 | **Payment** | `com.travellgo.payment` | `pay_` | Razorpay integration, escrow, host payouts, GST invoicing, TDS, ledger |
-| 7 | **Review** | `com.travellgo.review` | `review_` | Double-blind reviews, 6-category ratings, aggregate scores |
-| 8 | **Notification** | `com.travellgo.notification` | `notif_` | Email (Spring Mail), SMS (Fast2SMS / DLT), in-app notifications |
-| 9 | **Admin** | `com.travellgo.admin` | `admin_` | KYC approvals, listing moderation, financial dashboard |
-| 10 | **Explore** | `com.travellgo.explore` | `explore_` | Nearby car/scooter rentals, AI place guide, attractions, route guidance |
-
-### High-Level Architecture Diagram
+## 2. Business Model & Platform Economics
 
 ```mermaid
-flowchart TB
-    subgraph Clients["Clients"]
-        Browser["Next.js 15 Frontend\n(Port 3000)"]
-        Mobile["Mobile Browser / PWA"]
+flowchart TD
+    subgraph RevenueStreams ["Platform Revenue Streams"]
+        A[Accommodation Commission: 8% on Gross Room Tariff]
+        B[Platform Convenience Fee: ₹99 - ₹199 on Instant Bookings]
+        C[Future Vehicle Commission: 5% - 8% Post-Launch]
+        D[Featured Partner Promotions & Premium Ad Tiers]
     end
 
-    subgraph SpringBoot["TravellGo Spring Boot Application (Port 8080)"]
-        direction TB
-        subgraph Modules["10 Internal Modules"]
-            Auth["🔐 Auth"]
-            User["👤 User"]
-            Property["🏠 Property"]
-            Search["🔍 Search"]
-            Booking["📅 Booking"]
-            Payment["💳 Payment"]
-            Review["⭐ Review"]
-            Notification["📧 Notification"]
-            Admin["🔧 Admin"]
-            Explore["🗺️ Explore"]
-        end
-
-        EventBus["Spring ApplicationEventPublisher"]
-        Security["Spring Security 6 + JWT"]
+    subgraph CostEfficiency ["Zero-Cost Operating Architecture"]
+        E[PostgreSQL + PostGIS Internal Discovery: ₹0 Google Places API]
+        F[Cloudflare R2 + Fast2SMS DLT: Near-Zero Cloud Overhead]
+        G[Modular Monolith on Single VPS: ₹1,500 - ₹3,500 / month]
     end
 
-    subgraph Infrastructure["Infrastructure"]
-        PostgreSQL["PostgreSQL 16\n(+ PostGIS)"]
-        Redis["Redis 7"]
-        S3["AWS S3"]
-    end
-
-    subgraph External["External Services"]
-        Razorpay["Razorpay\n(Payments)"]
-        Gemini["Google Gemini\n(AI)"]
-        Fast2SMS["Fast2SMS\n(SMS / DLT)"]
-        SMTP["SMTP\n(Email)"]
-    end
-
-    Browser -->|"REST API /api/v1/*"| Security
-    Mobile -->|"REST API /api/v1/*"| Security
-    Security --> Modules
-
-    Auth -.->|"Spring Events"| EventBus
-    Booking -.->|"Spring Events"| EventBus
-    Payment -.->|"Spring Events"| EventBus
-    EventBus -.->|"@EventListener"| Notification
-    EventBus -.->|"@EventListener"| Search
-
-    Modules --> PostgreSQL
-    Modules --> Redis
-    Property --> S3
-    Payment --> Razorpay
-    Explore --> Gemini
-    Notification --> Fast2SMS
-    Notification --> SMTP
+    RevenueStreams --> Profit[High Contribution Margin / Sustainable Unit Economics]
+    CostEfficiency --> Profit
 ```
 
-### Inter-Module Communication
+### 2.1 Revenue Stream Matrix
 
-| Type | Mechanism | Use Case Example |
-|:---|:---|:---|
-| **Synchronous** | Direct `@Service` injection (Java method call) | Booking module calls Property service to verify availability |
-| **Asynchronous** | `ApplicationEventPublisher` + `@TransactionalEventListener` | Payment confirmed → Event → Notification module sends SMS/email |
+| Marketplace Vertical | Revenue Mechanism | Take-Rate / Fee | Statutory Withholding & Tax |
+| :--- | :--- | :--- | :--- |
+| **Accommodations** | Platform Commission | **8.00%** on base tariff | 18% GST on commission + 1% Section 194-O TDS |
+| **Accommodations** | GST Remittance (ECO) | Section 9(5) CGST Act | 12% ($\le$ ₹7,500/night) or 18% (> ₹7,500/night) |
+| **Vehicle Rentals** | Launch Promo Listing | **0.00%** (Free Launch) | 1% Section 194-O TDS withheld on gross payout |
+| **Vehicle Rentals** | Post-Promo Commercial Fee | **5.00% – 8.00%** | 18% GST on commission |
+| **Platform Convenience** | Guest Booking Service Fee | **₹99.00 – ₹199.00** | 18% GST included |
 
-> [!IMPORTANT]
-> **No HTTP calls between modules.** All 10 modules run in a single JVM. Inter-module communication is either a direct Java method call or a Spring Application Event. This is a core architectural constraint of the Modular Monolith pattern.
+### 2.2 Strict Zero-Google-Places-API Architecture
+Traditional travel apps spend ₹15,000 to ₹80,000 monthly on Google Places API calls (Text Search, Place Details, Autocomplete, Nearby Search, Photos).
 
----
-
-## 6. Non-Functional Requirements
-
-| Requirement | Target | Notes |
-|:---|:---|:---|
-| **API Response Time (Read)** | p95 < 300ms | Property details, search results, booking status |
-| **API Response Time (Write)** | p95 < 1s | Create booking, submit review, upload photo |
-| **Search Latency** | < 200ms | PostGIS geo-spatial queries with Redis caching |
-| **Payment Processing** | < 5s end-to-end | Razorpay order creation → payment capture → webhook confirmation |
-| **Availability** | 99.9% uptime | ~8.7 hours downtime/year |
-| **Concurrent Users (MVP)** | 1,000 | Single instance, connection pooling (HikariCP) |
-| **Concurrent Users (Growth)** | 10,000 | Horizontal scaling with load balancer |
-| **Data Residency** | All data in India | AWS `ap-south-1` (Mumbai) or Indian-hosted alternatives |
-| **Database Backup** | Daily automated | pg_dump + S3 upload, 30-day retention |
-| **Photo Upload** | Max 10 MB per image | Client-side compression + S3 multipart upload |
-| **JWT Token Expiry** | Access: 15 min, Refresh: 7 days | Sliding window refresh |
-| **Rate Limiting** | 100 req/min per user, 20 req/min for auth endpoints | Redis-backed sliding window |
-| **Security** | OWASP Top 10 compliance | Input validation, SQL injection prevention, XSS protection, CSRF tokens |
-| **Logging** | Structured JSON (SLF4J + Logback) | Correlation IDs via MDC for request tracing |
-| **Monitoring** | Spring Actuator + Prometheus metrics | Health checks, JVM metrics, custom business metrics |
+**Travelgo’s Disruptive Approach**:
+- **Visual Display Only**: Map tiles and pins are rendered on the frontend using **Leaflet.js** (OpenStreetMap / Carto tiles) on web or Google Maps SDK on mobile **strictly for rendering raster tiles**.
+- **100% In-House Geodata**: All autocomplete suggestions, tourist destinations, beaches, forts, activities, and coordinates are queried from internal tables: `loc_states`, `loc_cities`, `loc_destinations`, and `loc_attractions`.
+- **Fuzzy Autocomplete**: Powered by PostgreSQL `pg_trgm` GIN indexes (`name gin_trgm_ops`).
+- **Proximity Discovery**: Powered by PostGIS spatial indexes (`GIST(coordinates)`).
+- **Result**: External API cost for exploration and geocoding = **₹0.00 per month**.
 
 ---
 
-## 7. Cost Analysis
+## 3. Stakeholder Matrix & Portal Feature Inventory
 
-### Tier 1: Ultra Budget (MVP / Solo Developer)
+Indian Travelgo serves four core personas across a single Next.js 15 App Router architecture with dedicated Route Groups:
 
-> **Target:** ₹1,500 — ₹2,500/month
+```mermaid
+graph LR
+    Root["Next.js 15 App Router"]
+    Root --> Guest["/(guest) - Renter & Traveler Experience"]
+    Root --> Host["/(host) - Homestay & Haveli Partner Hub"]
+    Root --> Provider["/(provider) - Fleet & Rental Operator Hub"]
+    Root --> Admin["/(admin) - Ops, Finance & Super Admin Control"]
+```
 
-| Component | Service | Cost |
-|:---|:---|:---|
-| **Application Hosting** | Railway.app / Render.com (512MB–1GB RAM) | ₹400 – ₹800/month |
-| **PostgreSQL** | Neon.tech (free tier, 0.5 GB storage) | ₹0 |
-| **Redis** | Upstash (free tier, 10K commands/day) | ₹0 |
-| **Object Storage** | AWS S3 (free tier, 5 GB) | ₹0 |
-| **AI (Gemini)** | Google Gemini API (free tier, 60 RPM) | ₹0 |
-| **SMS** | Fast2SMS (prepaid credits, ~₹0.20/SMS) | ₹200 – ₹500/month |
-| **Email** | Gmail SMTP (free, 500/day) or Resend free tier | ₹0 |
-| **Domain + SSL** | Namecheap / Cloudflare (free SSL) | ₹100 – ₹200/month |
-| **Razorpay** | 2% per transaction (no monthly fee) | Variable |
-| **Total** | | **₹700 – ₹1,500/month + transaction fees** |
+### 3.1 Portal 1: Guest Application (`/(guest)`)
+- **Dual Marketplace Search**: Toggle seamlessly between Stays and Self-Drive Rides in destination cities (e.g., North Goa, Jaipur, Udaipur, Manali, Rishikesh).
+- **Authentic Indian Stay Categories**: Filter by Haveli, Houseboat, Homestay, Heritage Palace, Farmhouse, Plantation Bungalow.
+- **Cultural House Rules Filters**: Vegetarian Only (`VEG_ONLY`), No Alcohol Permitted (`NO_ALCOHOL`), Shoes Off at Entrance (`SHOES_OFF`), Married Couples Friendly.
+- **Commercial Fleet Booking**: Reserve verified scooters (Activa 6G), cruiser motorcycles (Royal Enfield Classic 350 / Himalayan), or SUVs (Thar 4x4) with transparent security deposits.
+- **One-Click UPI & Card Checkout**: Powered by Razorpay Standard Checkout SDK.
+- **AskMe AI Travel Assistant**: Conversational itinerary generation and local advice powered by Gemini 1.5 Flash.
 
-### Tier 2: Growth (Small Team / Production)
+### 3.2 Portal 2: Stay Host Management (`/(host)`)
+- **Property Listing Wizard**: Multi-step submission covering Indian room formats, amenities, house rules, and S3 presigned photo uploads (minimum 5 photos).
+- **Seasonal Festival Pricing Calendar**: Set surge pricing multipliers for Diwali, Holi, New Year, and summer peaks.
+- **Calendar & Availability Engine**: Interactive multi-month availability calendar backed by Redis distributed locks.
+- **Automated Escrow Tracking**: Real-time visibility into booking earnings, 24-hour post-arrival release timers, and net payouts.
+- **Tax & Compliance Dashboard**: Download quarterly Form 16A TDS slips and GST Section 9(5) credit summaries.
 
-> **Target:** ₹5,000 — ₹8,000/month
+### 3.3 Portal 3: Commercial Vehicle Operator Portal (`/(provider)`)
+- **Fleet Onboarding**: Register vehicles with mandatory Commercial RTO Registration Numbers and STA Permits under Rent a Cab 1989.
+- **Rental Hub Configuration**: Geotag physical pickup/drop hubs with operating hours and contact managers.
+- **Digital Handover & Return Protocol**:
+  - Upload 4-side inspection photos (Front, Back, Left, Right).
+  - Record digital odometer and fuel level gauge %.
+  - Trigger single-use Fast2SMS Handover OTP to customer.
+- **Deposit Refund Sign-Off**: Instant digital sign-off post-return to trigger automated 24-hour security deposit escrow refund.
+- **Earnings & Payout Ledger**: Track gross rentals, 0% launch fee status, and 1% Section 194-O TDS deductions.
 
-| Component | Service | Cost |
-|:---|:---|:---|
-| **Application Hosting** | AWS EC2 `t3.medium` / DigitalOcean 4GB Droplet | ₹2,000 – ₹3,000/month |
-| **PostgreSQL** | AWS RDS `db.t3.micro` / DigitalOcean Managed DB | ₹1,500 – ₹2,500/month |
-| **Redis** | AWS ElastiCache `cache.t3.micro` / Upstash Pro | ₹500 – ₹1,000/month |
-| **Object Storage** | AWS S3 (50 GB) | ₹100 – ₹200/month |
-| **AI (Gemini)** | Google Gemini API (pay-as-you-go) | ₹200 – ₹500/month |
-| **SMS** | Fast2SMS (bulk credits) | ₹500 – ₹1,000/month |
-| **Email** | AWS SES / Resend Pro | ₹100 – ₹300/month |
-| **Domain + SSL** | Cloudflare Pro | ₹200/month |
-| **Monitoring** | Grafana Cloud (free tier) | ₹0 |
-| **Razorpay** | 2% per transaction | Variable |
-| **Total** | | **₹5,100 – ₹8,700/month + transaction fees** |
-
-> [!TIP]
-> The Modular Monolith architecture significantly reduces infrastructure costs compared to microservices. No service mesh, no API gateway, no container orchestration — just one JAR and one database.
-
----
-
-## 8. Glossary of Domain Terms
-
-| Term | Definition |
-|:---|:---|
-| **Listing** | A property published on TravellGo by a host, including photos, amenities, pricing, and house rules |
-| **Booking** | A confirmed reservation made by a guest for specific dates at a listing |
-| **Reservation** | Synonymous with booking; represents the guest's hold on dates at a property |
-| **Escrow** | Payment held by TravellGo between guest payment and host payout, released after successful stay |
-| **Payout** | Transfer of funds from TravellGo's escrow to the host's bank account or UPI after guest checkout |
-| **KYC** | Know Your Customer — identity verification process for hosts (Aadhaar, PAN, optionally GSTIN) |
-| **GST** | Goods and Services Tax — ≤₹7,500/night → 12%, >₹7,500/night → 18% (applied on accommodation) |
-| **TDS** | Tax Deducted at Source — 1% u/s 194-O deducted on e-commerce host payouts |
-| **DLT** | Distributed Ledger Technology — TRAI-mandated registration for bulk SMS senders in India (sender ID + template ID) |
-| **UIDAI** | Unique Identification Authority of India — issuer of Aadhaar numbers; only last 4 digits stored for compliance |
-| **PAN** | Permanent Account Number — 10-character tax ID (`^[A-Z]{5}[0-9]{4}[A-Z]{1}$`, 4th char `P` for individuals) |
-| **GSTIN** | GST Identification Number — 15-digit tax registration number (optional for individual hosts) |
-| **IFSC** | Indian Financial System Code — 11-character bank branch identifier (`^[A-Z]{4}0[A-Z0-9]{6}$`) |
-| **VPA** | Virtual Payment Address — UPI ID in format `username@bankhandle` (e.g., `rahul@okaxis`) |
-| **UPI** | Unified Payments Interface — real-time inter-bank payment system by NPCI |
-| **JWT** | JSON Web Token — stateless authentication token (access token: 15min, refresh token: 7 days) |
-| **BFF** | Backend for Frontend — pattern where the backend API is tailored for specific frontend needs (Next.js in this case) |
-| **RAG** | Retrieval-Augmented Generation — AI pattern combining document retrieval with LLM generation (used in Explore module's place guide) |
-| **PostGIS** | PostgreSQL extension for geographic objects — powers geo-spatial search, distance calculations, bounding-box queries |
-| **Paise** | Smallest unit of Indian Rupee (₹1 = 100 paise); all monetary values stored as BIGINT in paise |
-| **E.164** | International phone number format — Indian numbers: `+91XXXXXXXXXX` (e.g., `+919876543210`) |
-| **Haveli** | Traditional ornate Indian mansion/townhouse, common in Rajasthan and Gujarat |
-| **Houseboat** | Floating accommodation, iconic in Kerala backwaters and Dal Lake, Srinagar |
-| **Farmhouse** | Rural property with agricultural surroundings, popular for weekend getaways |
-| **Tea Estate Cottage** | Cottage accommodation within tea plantations, common in Darjeeling, Munnar, and Ooty |
+### 3.4 Portal 4: Administrative Governance & Finance Control (`/(admin)`)
+- **Operations Dashboard (`ROLE_ADMIN_OPS`)**:
+  - KYC verification queue: Review PAN, Aadhaar masked checks, and Commercial Fleet Permits.
+  - Dispute management: Adjudicate vehicle return damage claims and property amenity mismatches.
+- **Finance Dashboard (`ROLE_ADMIN_FINANCE`)**:
+  - Immutable Double-Entry Ledger inspection: Real-time balance verification of `RAZORPAY_GATEWAY_CLEARING`, `GUEST_ESCROW_LIABILITY`, and `HOST_PAYABLE`.
+  - Section 194-O TDS pool aggregation for Form 26Q government remittance.
+  - GST Section 9(5) reconciliation reports for monthly GSTR-3B filings.
+- **Super Admin Governance (`ROLE_SUPER_ADMIN`)**:
+  - Global and host-specific commission override matrix (`admin_commission_rules`).
+  - Full audit logging of all sensitive administrative mutations (`admin_audit_logs`).
 
 ---
 
-> [!NOTE]
-> This document serves as the single source of truth for TravellGo's project scope, architecture, and technology decisions. All module-specific documentation references this overview for context.
+## 4. Complete Technology Stack Specification
+
+| Component | Technology / Library | Version | Architectural Responsibility |
+| :--- | :--- | :--- | :--- |
+| **Language & Runtime** | Java OpenJDK (LTS) | **21** | High-throughput, virtual threads (`Project Loom`), pattern matching |
+| **Backend Framework** | Spring Boot | **3.4.0** | Core modular monolith container, dependency injection, REST APIs |
+| **Data Persistence** | Spring Data JPA / Hibernate | 6.6.x | Relational mapping, optimistic locking, connection pooling (HikariCP) |
+| **Database Engine** | PostgreSQL | **16.2** | Primary ACID relational database with ACID double-entry ledger |
+| **Spatial Engine** | PostGIS | **3.4** | Geospatial radius searches (`ST_DWithin`, `ST_DistanceSphere`) |
+| **Fuzzy Search Engine** | `pg_trgm` | Core Ext | Trigram fuzzy autocomplete indexing (`gin_trgm_ops`) |
+| **Distributed Cache & Locks**| Redis | **7.2** | Redlock calendar locks, velocity rate limits, 24-hr AskMe query cache |
+| **Distributed Lock Client** | Redisson | 3.38.x | Distributed reentrant locks and calendar concurrency guarantees |
+| **Security Framework** | Spring Security 6 | 6.4.x | Stateless dual-token JWT authentication, RBAC, method security |
+| **JWT Library** | JJWT (`io.jsonwebtoken`) | **0.12.6** | Access token generation and cryptographic HMAC-SHA512 verification |
+| **Frontend Framework** | Next.js (App Router) | **15.0.x** | Server Components (RSC), SSR, Route Groups, Tailwind CSS |
+| **Component Library** | Tailwind CSS + Shadcn UI | Latest | Accessible, performant, mobile-first design system |
+| **Interactive Map UI** | Leaflet.js / React-Leaflet | 1.9.x | Visual map tile rendering & marker display (**₹0 Places Cost**) |
+| **Payment Gateway** | Razorpay Standard SDK | v1.x | Orders API, Webhook capture, UPI QR, NetBanking, Escrow splits |
+| **Transactional SMS** | Fast2SMS DLT Gateway | v2 API | Indian DLT-compliant 6-digit OTP delivery |
+| **AI Travel Assistant** | Google Gemini 1.5 Flash | REST API | In-process Spring WebClient RAG itinerary generation |
+| **Object Storage** | AWS S3 / Cloudflare R2 | S3 API | Presigned photo uploads for stay galleries and vehicle inspections |
+| **Database Migrations** | Flyway | 10.x | Version-controlled, idempotent database schema migrations |
+
+---
+
+## 5. Non-Functional Requirements (NFRs) & Architectural Benchmarks
+
+### 5.1 Performance & Latency Targets
+- **Internal Search & Autocomplete**: P95 latency $\le$ **40ms** (leveraging PostGIS `GIST` and `pg_trgm` indexes).
+- **Listing Details Page (RSC)**: Initial server-side render $\le$ **120ms**.
+- **Payment Webhook Processing**: Asynchronous ingestion and ledger posting $\le$ **250ms**.
+- **AskMe AI Response Time**: First token stream $\le$ **800ms** (cached queries served in $\le$ **15ms** from Redis).
+
+### 5.2 Concurrency & Calendar Collision Prevention
+- **Strict Anti-Double-Booking**: Guaranteed via Redis Redlock on property calendar dates:
+  $$\text{Lock Key: } `lock:property:{propertyId}:{yyyy-MM-dd}`$$
+  Locks are acquired with a 10-second wait time and a 10-minute lease duration before confirming payment.
+- **Vehicle Fleet Unit Reservation**: Atomically decrements available hub inventory within an isolated serializable transaction.
+
+### 5.3 High Availability & Resilience
+- **Database Connection Pool**: HikariCP configured with 30 connections, maximum lifetime 30 minutes, connection timeout 5 seconds.
+- **Circuit Breakers**: Resilience4j wrapping external calls (Fast2SMS, Razorpay, Gemini API) to prevent cascade thread exhaustion.
+- **Graceful Degradation**: If Gemini API experiences latency, AskMe falls back to static rule-based destination guides stored in `loc_attractions`.
+
+---
+
+## 6. Monthly Operating Budget & Cost Analysis (India Focus)
+
+Indian Travelgo is engineered for extreme capital efficiency, enabling production operation during launch at **under ₹5,000 per month**:
+
+| Service / Infrastructure Component | Provider / Tier | Monthly Cost (INR) | Operational Rationale |
+| :--- | :--- | :--- | :--- |
+| **Compute & App Server** | Hetzner Cloud / AWS Lightsail (4 vCPU, 8GB RAM) | **₹1,600.00** | Runs Java 21 Modular Monolith + Next.js SSR container |
+| **Managed Relational Database** | Managed PostgreSQL 16 (PostGIS + 20GB SSD) | **₹1,200.00** | Production PostgreSQL with automated daily snapshots |
+| **In-Memory Cache & Lock Store**| Redis 7 (Self-hosted Docker / Managed) | **₹400.00** | Distributed Redlock, OTP velocity, and query cache |
+| **Object Storage (Photos & Docs)**| Cloudflare R2 (10GB + Free Egress) | **₹150.00** | Listing cover photos, inspection photos; zero egress fees |
+| **Transactional Indian SMS** | Fast2SMS DLT Gateway (~2,000 OTPs/month @ ₹0.20) | **₹400.00** | TRAI-compliant mobile OTP verification |
+| **AI LLM API (AskMe Concierge)** | Google Gemini 1.5 Flash (Free Tier + PayG) | **₹300.00** | RAG-lite queries with aggressive 24-hr Redis caching |
+| **Map Tiles & Geocoding** | Leaflet.js + OSM / Carto Tiles | **₹0.00** | Free visual tiles; all geodata queried internally |
+| **Google Places API** | **ELIMINATED** | **₹0.00** | **Saved ₹25,000 – ₹50,000 / month** |
+| **Payment Gateway Integration** | Razorpay Standard Plan | **₹0.00 Base** | 2% MDR standard transactional deduction |
+| **Total Estimated Monthly Opex**| | **~₹4,050.00 / month** | Highly profitable at even modest booking volumes |
+
+---
+
+## 7. Domain Glossary & Terminology
+
+- **Paise**: The smallest monetary unit in India (1 INR = 100 Paise). Stored as `BIGINT` across all database and application models to guarantee decimal precision.
+- **Section 194-O**: Section of the Indian Income Tax Act 1961 mandating a 1% TDS deduction on gross payments facilitated by e-commerce operators to domestic sellers/hosts.
+- **Section 9(5) CGST Act**: Provision holding e-commerce operators liable to collect and pay GST on accommodation services supplied through their digital platform by unregistered hosts.
+- **Haveli**: A traditional Indian mansion or townhouse, typically featuring intricate stone carvings, central open courtyards (*aangans*), and frescoed walls (prominent in Rajasthan and Gujarat).
+- **Kettuvallam**: A traditional Kerala houseboat constructed from wooden planks tied together with coir ropes, historically used to transport rice and now converted into luxury backwater stays.
+- **DLT (Distributed Ledger Technology)**: The mandatory blockchain-based system implemented by TRAI where Indian business entities, SMS sender IDs (Headers), and message templates must be registered to send commercial SMS.
+- **Redlock**: Distributed lock algorithm implemented on Redis to guarantee mutually exclusive access to property calendar dates and vehicle fleet units across concurrent user requests.
+- **Rent a Cab Scheme 1989**: Indian statutory regulation governing commercial self-drive car rental operators, mandating yellow-on-black commercial number plates and state transport permits.
+- **Double-Entry Ledger**: Accounting practice where every transaction has equal and opposite debit and credit entries, ensuring the fundamental accounting equation ($\text{Assets} = \text{Liabilities} + \text{Equity}$) always balances.
