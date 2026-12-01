@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { colors, radii, spacing } from "@travellgo/design-tokens";
 import { ActiveRole, ProfileResponse } from "../api/identity";
+import { AskMeScreen } from "./AskMeScreen";
 import { ExploreScreen } from "./ExploreScreen";
 import { MobileTripItem, TripsScreen } from "./TripsScreen";
 
@@ -65,14 +66,7 @@ export function TabsShell({
           />
         )}
 
-        {tab === "askme" && (
-          <View style={styles.infoCard}>
-            <Text style={styles.infoTitle}>AskMe AI Travel Concierge</Text>
-            <Text style={styles.infoBody}>
-              Grounded in Indian Travelgo&apos;s verified internal catalog — zero fabricated places or Google Places API costs.
-            </Text>
-          </View>
-        )}
+        {tab === "askme" && <AskMeScreen />}
 
         {tab === "profile" && (
           <View style={styles.profileWrap}>

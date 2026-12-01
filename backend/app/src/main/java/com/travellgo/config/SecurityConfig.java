@@ -45,7 +45,9 @@ public class SecurityConfig {
                                 "/api/v1/auth/otp/verify",
                                 "/api/v1/auth/refresh",
                                 "/api/v1/locations/**",
-                                "/api/v1/stays/**"
+                                "/api/v1/stays/**",
+                                "/api/v1/rides",
+                                "/api/v1/askme/chat"
                         ).permitAll()
                         .requestMatchers("/api/v1/admin/**")
                         .hasAnyRole("ADMIN_OPS", "ADMIN_FINANCE", "SUPPORT", "SUPER_ADMIN")

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { ActiveRole } from "@/lib/api";
 import {
@@ -22,6 +23,7 @@ export function SiteHeader({
   activePillar?: Pillar;
   onPillarChange?: (pillar: Pillar) => void;
 }) {
+  const router = useRouter();
   const { isAuthenticated, profile, activeRole, setActiveRole, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -60,7 +62,12 @@ export function SiteHeader({
               <button
                 key={id}
                 type="button"
-                onClick={() => onPillarChange?.(id)}
+                onClick={() => {
+                  onPillarChange?.(id);
+                  if (id === "rides") router.push("/rides");
+                  else if (id === "stays") router.push("/");
+                  else router.push("/search");
+                }}
                 className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition cursor-pointer ${
                   active
                     ? "bg-[#172B3A] text-white"
@@ -83,10 +90,13 @@ export function SiteHeader({
             Become a Host / Partner
           </Link>
 
-          <span className="hidden items-center gap-1.5 rounded-full bg-[#FDE7DF] px-3 py-1.5 text-xs font-semibold text-[#F36B45] sm:inline-flex">
+          <Link
+            href="/askme"
+            className="hidden items-center gap-1.5 rounded-full bg-[#FDE7DF] px-3 py-1.5 text-xs font-semibold text-[#C74723] hover:bg-[#F36B45]/20 sm:inline-flex"
+          >
             <IconSparkles className="h-3.5 w-3.5" />
             AskMe AI
-          </span>
+          </Link>
 
           <button
             type="button"

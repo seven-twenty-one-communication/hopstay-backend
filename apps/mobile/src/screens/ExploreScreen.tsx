@@ -18,6 +18,7 @@ import {
   StayPreview,
 } from "../api/location";
 import { FreeMapAdapter } from "../components/FreeMapAdapter";
+import { MOBILE_RIDES } from "../api/phase4";
 import { MobileTripItem } from "./TripsScreen";
 
 type Pillar = "stays" | "rides" | "explore";
@@ -141,7 +142,25 @@ export function ExploreScreen({
         </Pressable>
       </View>
 
-      {showMap ? (
+      {pillar === "rides" ? (
+        <View style={styles.cardsList}>
+          {MOBILE_RIDES.map((ride) => (
+            <View key={ride.id} style={styles.stayCard}>
+              <View style={styles.stayBody}>
+                <View style={styles.stayTopRow}>
+                  <Text style={styles.stayTitle}>{ride.title}</Text>
+                  <Text style={styles.stayRating}>{ride.registrationPlate}</Text>
+                </View>
+                <Text style={styles.stayLoc}>{ride.pickupHubLabel}</Text>
+                <Text style={styles.stayPrice}>
+                  {formatPaiseToInr(ride.dailyRatePaise)}{" "}
+                  <Text style={styles.stayPerNight}>/ day · 0% launch fee</Text>
+                </Text>
+              </View>
+            </View>
+          ))}
+        </View>
+      ) : showMap ? (
         <FreeMapAdapter
           markers={filteredStays.map((s) => ({
             id: s.id,
