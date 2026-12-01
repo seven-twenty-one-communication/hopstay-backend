@@ -2,6 +2,25 @@ server:
   port: 8080
   shutdown: graceful
 
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  auth:
+    consent:
+      terms-version: ${TERMS_POLICY_VERSION:v1}
+      privacy-version: ${PRIVACY_POLICY_VERSION:v1}
+    otp:
+      email-provider: ${OTP_EMAIL_PROVIDER:}
+      email-from: ${OTP_EMAIL_FROM:}
+      phone-provider: ${OTP_PHONE_PROVIDER:}
+      twofactor:
+        base-url: ${TWOFACTOR_BASE_URL:https://2factor.in}
+        api-key: ${TWOFACTOR_API_KEY:}
+        sender-id: ${TWOFACTOR_SENDER_ID:}
+        template: ${TWOFACTOR_OTP_TEMPLATE:}
+        connect-timeout-ms: ${TWOFACTOR_CONNECT_TIMEOUT_MS:3000}
+        read-timeout-ms: ${TWOFACTOR_READ_TIMEOUT_MS:5000}
+
 spring:
   application:
     name: travellgo-monolith
@@ -10,6 +29,18 @@ spring:
   threads:
     virtual:
       enabled: true
+  mail:
+    host: ${SES_SMTP_HOST:email-smtp.ap-south-1.amazonaws.com}
+    port: ${SES_SMTP_PORT:587}
+    username: ${SES_SMTP_USERNAME:}
+    password: ${SES_SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
 
   datasource:
     hikari:
@@ -50,7 +81,10 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,prometheus
+        include: health,info
+  health:
+    mail:
+      enabled: false
   endpoint:
     health:
       show-details: when_authorized
@@ -70,3 +104,8 @@ security:
   jwt:
     access-token-expiration-ms: 900000    # 15 minutes
     refresh-token-expiration-ms: 604800000 # 7 days
+    otp-expiration-seconds: 300
+    otp-max-attempts: 5
+    otp-max-requests-per-window: 3
+    otp-request-window-seconds: 600
+    otp-resend-cooldown-seconds: 60

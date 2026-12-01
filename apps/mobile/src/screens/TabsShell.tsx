@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { colors, radii, spacing } from "@travellgo/design-tokens";
 import { ActiveRole, ProfileResponse } from "../api/identity";
+import { ExploreScreen } from "./ExploreScreen";
 
 type TabKey = "explore" | "saved" | "trips" | "askme" | "profile";
-type Pillar = "stays" | "rides" | "explore";
 
 export function TabsShell({
   profile,
@@ -20,7 +20,6 @@ export function TabsShell({
   onSignOut: () => void;
 }) {
   const [tab, setTab] = useState<TabKey>("explore");
-  const [pillar, setPillar] = useState<Pillar>("stays");
 
   const tabs: Array<{ key: TabKey; label: string }> = [
     { key: "explore", label: "Explore" },
@@ -33,58 +32,7 @@ export function TabsShell({
   return (
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.content}>
-        {tab === "explore" && (
-          <View>
-            {/* Airbnb-style Search Pill */}
-            <View style={styles.searchPill}>
-              <Text style={styles.searchTitle}>Where in India?</Text>
-              <Text style={styles.searchSub}>
-                {pillar === "stays"
-                  ? "Stays · Any week · Add guests"
-                  : pillar === "rides"
-                  ? "Yellow-plate scooties & cars · Any date"
-                  : "Goa · Udaipur · Jaipur · Manali"}
-              </Text>
-            </View>
-
-            {/* Tri-Pillar Switcher */}
-            <View style={styles.pillarRow}>
-              {(["stays", "rides", "explore"] as Pillar[]).map((p) => (
-                <Pressable
-                  key={p}
-                  onPress={() => setPillar(p)}
-                  style={[
-                    styles.pillarBtn,
-                    pillar === p && styles.pillarBtnActive,
-                  ]}
-                >
-                  <Text
-                    style={[
-                      styles.pillarText,
-                      pillar === p && styles.pillarTextActive,
-                    ]}
-                  >
-                    {p === "stays" ? "Stays" : p === "rides" ? "Rides" : "Explore"}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-
-            <View style={styles.darkCard}>
-              <Text style={styles.badge}>PHASE 1 READY</Text>
-              <Text style={styles.darkTitle}>
-                {pillar === "stays"
-                  ? "Verified Heritage & Coastal Stays"
-                  : pillar === "rides"
-                  ? "Commercial Yellow-Plate Rentals"
-                  : "Internal PostGIS Local Guides"}
-              </Text>
-              <Text style={styles.darkBody}>
-                Phase 2 (Dec 6–11) connects live PostGIS search, destination guides, and map markers here.
-              </Text>
-            </View>
-          </View>
-        )}
+        {tab === "explore" && <ExploreScreen />}
 
         {tab === "saved" && (
           <View style={styles.infoCard}>

@@ -12,9 +12,27 @@ spring:
       password: ${REDIS_PASSWORD:#{null}}
       ssl:
         enabled: ${REDIS_SSL:false}
-
   jpa:
     show-sql: false
+  mail:
+    host: ${SES_SMTP_HOST}
+    port: ${SES_SMTP_PORT:587}
+    username: ${SES_SMTP_USERNAME}
+    password: ${SES_SMTP_PASSWORD}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS}
+  auth:
+    otp:
+      email-provider: ${OTP_EMAIL_PROVIDER:ses-smtp}
+      email-from: ${OTP_EMAIL_FROM}
+      phone-provider: ${OTP_PHONE_PROVIDER:2factor}
+      twofactor:
+        api-key: ${TWOFACTOR_API_KEY}
+        sender-id: ${TWOFACTOR_SENDER_ID}
+        template: ${TWOFACTOR_OTP_TEMPLATE}
+
 
 cloud:
   aws:

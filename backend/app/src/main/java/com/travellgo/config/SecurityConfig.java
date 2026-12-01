@@ -1,5 +1,6 @@
 package com.travellgo.config;
 
+import com.travellgo.auth.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -11,34 +12,44 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-/**
- * Baseline Spring Security configuration.
- * Configured as permissive placeholder for Phase 0 infrastructure verification.
- * Enforces strict stateless JWT authentication in Phase 1.
- */
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .cors(Customizer.withDefaults())
                 .csrf(AbstractHttpConfigurer::disable)
+                .httpBasic(AbstractHttpConfigurer::disable)
+                .formLogin(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .exceptionHandling(exceptions -> exceptions
+                        .authenticationEntryPoint((request, response, cause) ->
+                                response.sendError(401))
+                        .accessDeniedHandler((request, response, cause) ->
+                                response.sendError(403)))
                 .authorizeHttpRequests(auth -> auth
-                        // Public documentation and actuator endpoints
                         .requestMatchers(
-                                "/v3/api-docs/**",
-                                "/swagger-ui/**",
-                                "/swagger-ui.html",
-                                "/actuator/**"
+                                "/actuator/health",
+                                "/actuator/health/**",
+                                "/api/v1/auth/otp/request",
+                                "/api/v1/auth/otp/verify",
+                                "/api/v1/auth/refresh",
+                                "/api/v1/locations/**"
                         ).permitAll()
-                        // Phase 0 permissive placeholder (will be locked down in Phase 1)
-                        .requestMatchers("/**").permitAll()
-                );
+                        .requestMatchers("/api/v1/admin/**")
+                        .hasAnyRole("ADMIN_OPS", "ADMIN_FINANCE", "SUPPORT", "SUPER_ADMIN")
+                        .anyRequest().authenticated())
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
