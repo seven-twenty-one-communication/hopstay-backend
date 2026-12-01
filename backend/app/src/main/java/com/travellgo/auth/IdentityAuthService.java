@@ -87,6 +87,44 @@ public class IdentityAuthService {
         return createSession(userId, now);
     }
 
+    @Transactional
+    public AuthTokens loginWithGoogle(AuthDtos.GoogleLoginRequest request, String remoteAddress) {
+        String normalizedEmail = request.email().trim().toLowerCase();
+        Account existing = findAccount(OtpChannel.EMAIL, normalizedEmail);
+        Instant now = Instant.now();
+        UUID userId;
+        if (existing == null) {
+            if (!request.acceptTerms() || !request.acceptPrivacy()) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Terms and privacy consent are required");
+            }
+            userId = UUID.randomUUID();
+            jdbcTemplate.update("""
+                    INSERT INTO auth_users (id, email, email_verified_at)
+                    VALUES (?, ?, CURRENT_TIMESTAMP)
+                    """, userId, normalizedEmail);
+            jdbcTemplate.update("INSERT INTO auth_user_roles (user_id, role_name) VALUES (?, 'ROLE_GUEST')", userId);
+            jdbcTemplate.update(
+                    "INSERT INTO user_profiles (user_id, display_name) VALUES (?, ?)",
+                    userId, request.displayName());
+            InetAddress ip = parseAddress(remoteAddress);
+            insertConsent(userId, "TERMS", termsPolicyVersion, ip);
+            insertConsent(userId, "PRIVACY", privacyPolicyVersion, ip);
+            jdbcTemplate.update("""
+                    INSERT INTO auth_audit_events (actor_user_id, subject_user_id, event_type, details)
+                    VALUES (?, ?, 'ACCOUNT_CREATED', jsonb_build_object('channel', 'GOOGLE_GMAIL'))
+                    """, userId, userId);
+        } else {
+            if (!"ACTIVE".equals(existing.status())) {
+                throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Account is not active");
+            }
+            userId = existing.id();
+            jdbcTemplate.update(
+                    "UPDATE auth_users SET email_verified_at = COALESCE(email_verified_at, CURRENT_TIMESTAMP) WHERE id = ?",
+                    userId);
+        }
+        return createSession(userId, now);
+    }
+
     @Transactional(noRollbackFor = ResponseStatusException.class)
     public AuthTokens refresh(String refreshToken) {
         String tokenHash = jwtTokenService.hashRefreshToken(refreshToken);

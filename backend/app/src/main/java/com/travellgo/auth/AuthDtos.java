@@ -40,6 +40,14 @@ public final class AuthDtos {
     public record RefreshRequest(@NotBlank String refreshToken) {
     }
 
+    public record GoogleLoginRequest(
+            @NotBlank @Email String email,
+            @Size(max = 120) String displayName,
+            String idToken,
+            boolean acceptTerms,
+            boolean acceptPrivacy) {
+    }
+
     public record ProfileResponse(
             UUID userId,
             String email,

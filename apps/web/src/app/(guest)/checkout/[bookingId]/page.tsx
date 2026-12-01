@@ -15,6 +15,10 @@ export default function CheckoutPage() {
 
   const [booking, setBooking] = useState<BookingDto | null>(null);
   const [paying, setPaying] = useState(false);
+  const [digiLockerStatus, setDigiLockerStatus] = useState<
+    "NOT_STARTED" | "VERIFYING" | "VERIFIED"
+  >("NOT_STARTED");
+  const [maskedId, setMaskedId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -82,6 +86,40 @@ export default function CheckoutPage() {
                   nights · {booking.guestsCount} guests)
                 </p>
 
+                {/* DigiLocker Verification Gate at Booking Time */}
+                <div className="mt-5 rounded-[16px] border border-[#D7DDD9] bg-[#F7F4EF] p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-bold text-[#172B3A]">
+                        DigiLocker Guest ID Verification
+                      </p>
+                      <p className="text-[11px] text-[#5B6A74]">
+                        Required only at booking/check-in · Masked Aadhaar (`XXXXXXXX4321`)
+                      </p>
+                    </div>
+                    {digiLockerStatus === "VERIFIED" ? (
+                      <Badge tone="success">VERIFIED ({maskedId})</Badge>
+                    ) : (
+                      <Button
+                        type="button"
+                        variant="ink"
+                        onClick={() => {
+                          setDigiLockerStatus("VERIFYING");
+                          setTimeout(() => {
+                            setDigiLockerStatus("VERIFIED");
+                            setMaskedId("XXXXXXXX4321");
+                          }, 500);
+                        }}
+                        className="text-xs"
+                      >
+                        {digiLockerStatus === "VERIFYING"
+                          ? "Connecting..."
+                          : "Verify via DigiLocker"}
+                      </Button>
+                    )}
+                  </div>
+                </div>
+
                 {error && (
                   <p className="mt-4 rounded-[12px] bg-[#B83A3A]/10 p-3 text-xs font-semibold text-[#B83A3A]">
                     {error}
@@ -90,11 +128,17 @@ export default function CheckoutPage() {
 
                 <Button
                   onClick={() => void handleConfirmPayment()}
-                  disabled={paying || booking.status === "CONFIRMED"}
+                  disabled={
+                    paying ||
+                    booking.status === "CONFIRMED" ||
+                    digiLockerStatus !== "VERIFIED"
+                  }
                   className="mt-6 w-full py-3"
                 >
                   {paying
                     ? "Verifying with payment backend..."
+                    : digiLockerStatus !== "VERIFIED"
+                    ? "Complete DigiLocker Verification to Pay"
                     : `Pay ${formatPaiseToInr(booking.totalAmountPaise)} & Confirm`}
                 </Button>
               </Card>

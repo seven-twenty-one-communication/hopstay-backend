@@ -82,6 +82,18 @@ export const mobileIdentityApi = {
     });
   },
 
+  loginWithGoogle(payload: {
+    email: string;
+    displayName?: string;
+    acceptTerms: boolean;
+    acceptPrivacy: boolean;
+  }): Promise<AuthTokens> {
+    return requestJson<AuthTokens>("/auth/google", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
   getProfile(accessToken: string): Promise<ProfileResponse> {
     return requestJson<ProfileResponse>("/users/me", { method: "GET" }, accessToken);
   },

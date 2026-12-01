@@ -45,6 +45,7 @@ export function ExploreScreen({
   const [activeMarkerId, setActiveMarkerId] = useState<string | null>(null);
   const [selectedStay, setSelectedStay] = useState<StayPreview | null>(null);
   const [nights, setNights] = useState(2);
+  const [digiLockerVerified, setDigiLockerVerified] = useState(false);
 
   const filteredStays = useMemo(() => {
     return MOBILE_STAYS.filter((s) => {
@@ -315,6 +316,32 @@ export function ExploreScreen({
               </View>
 
               <Pressable
+                onPress={() => setDigiLockerVerified(true)}
+                style={{
+                  marginTop: 12,
+                  borderRadius: radii.card,
+                  borderWidth: 1,
+                  borderColor: digiLockerVerified ? colors.success : colors.line,
+                  backgroundColor: colors.surface,
+                  padding: 12,
+                  alignItems: "center",
+                }}
+              >
+                <Text
+                  style={{
+                    color: digiLockerVerified ? colors.success : colors.ink,
+                    fontSize: 12,
+                    fontWeight: "700",
+                  }}
+                >
+                  {digiLockerVerified
+                    ? "✓ DigiLocker Verified (XXXXXXXX4321)"
+                    : "Verify Govt ID via DigiLocker (Required to Book)"}
+                </Text>
+              </Pressable>
+
+              <Pressable
+                disabled={!digiLockerVerified}
                 onPress={() => {
                   const total = Math.round(
                     selectedStay.pricePerNightPaise * nights * 1.12
@@ -332,18 +359,21 @@ export function ExploreScreen({
                     status: "CONFIRMED",
                   };
                   setSelectedStay(null);
+                  setDigiLockerVerified(false);
                   onBooked?.(trip);
                 }}
                 style={{
-                  marginTop: 18,
-                  backgroundColor: colors.primary,
+                  marginTop: 14,
+                  backgroundColor: digiLockerVerified ? colors.primary : colors.mutedText,
                   borderRadius: radii.pill,
                   paddingVertical: 14,
                   alignItems: "center",
                 }}
               >
                 <Text style={{ color: colors.surface, fontWeight: "700" }}>
-                  Reserve & Confirm Pass
+                  {digiLockerVerified
+                    ? "Reserve & Confirm Pass"
+                    : "Verify DigiLocker First"}
                 </Text>
               </Pressable>
             </View>

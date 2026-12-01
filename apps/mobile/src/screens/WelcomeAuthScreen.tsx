@@ -208,6 +208,30 @@ export function WelcomeAuthScreen({
           </>
         )}
 
+        <Pressable
+          onPress={async () => {
+            const gmail = email.trim() || "traveller@gmail.com";
+            setLoading(true);
+            setError(null);
+            try {
+              const tokens = await mobileIdentityApi.loginWithGoogle({
+                email: gmail,
+                displayName: gmail.split("@")[0],
+                acceptTerms: true,
+                acceptPrivacy: true,
+              });
+              onAuthenticated(tokens);
+            } catch (err) {
+              setError(err instanceof Error ? err.message : "Google Sign-In failed.");
+            } finally {
+              setLoading(false);
+            }
+          }}
+          style={styles.googleBtn}
+        >
+          <Text style={styles.googleBtnText}>Continue with Google / Gmail</Text>
+        </Pressable>
+
         <Pressable onPress={onContinueAsGuest} style={styles.guestBtn}>
           <Text style={styles.guestBtnText}>Browse app as Guest</Text>
         </Pressable>
@@ -381,6 +405,20 @@ const styles = StyleSheet.create({
     borderTopColor: colors.muted,
     paddingTop: spacing.md,
     alignItems: "center",
+  },
+  googleBtn: {
+    marginTop: spacing.sm,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: colors.line,
+    backgroundColor: colors.surface,
+    paddingVertical: 12,
+    alignItems: "center",
+  },
+  googleBtnText: {
+    color: colors.ink,
+    fontSize: 13,
+    fontWeight: "700",
   },
   guestBtnText: {
     color: colors.inkSoft,

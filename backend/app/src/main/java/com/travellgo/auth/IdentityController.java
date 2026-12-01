@@ -53,6 +53,13 @@ public class IdentityController {
         return identityAuthService.refresh(request.refreshToken());
     }
 
+    @PostMapping("/auth/google")
+    public AuthDtos.AuthTokens loginWithGoogle(
+            @Valid @RequestBody AuthDtos.GoogleLoginRequest request,
+            HttpServletRequest servletRequest) {
+        return identityAuthService.loginWithGoogle(request, servletRequest.getRemoteAddr());
+    }
+
     @PostMapping("/auth/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void logout(@AuthenticationPrincipal JwtAuthenticationFilter.AuthenticatedUser user) {

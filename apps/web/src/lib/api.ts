@@ -176,6 +176,19 @@ export const identityApi = {
     });
   },
 
+  loginWithGoogle(payload: {
+    email: string;
+    displayName?: string;
+    idToken?: string;
+    acceptTerms: boolean;
+    acceptPrivacy: boolean;
+  }): Promise<AuthTokens> {
+    return apiFetch<AuthTokens>("/auth/google", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    });
+  },
+
   logout(): Promise<void> {
     return apiFetch<void>("/auth/logout", { method: "POST" }, true);
   },

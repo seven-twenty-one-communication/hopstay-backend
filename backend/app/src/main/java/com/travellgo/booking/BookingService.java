@@ -6,6 +6,7 @@ import com.travellgo.common.exception.BadRequestException;
 import com.travellgo.common.exception.ConflictException;
 import com.travellgo.common.exception.ForbiddenException;
 import com.travellgo.common.exception.ResourceNotFoundException;
+import com.travellgo.payment.PaymentGatewayProvider;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,9 +22,11 @@ import java.util.UUID;
 public class BookingService {
     private static final SecureRandom RANDOM = new SecureRandom();
     private final JdbcTemplate jdbcTemplate;
+    private final PaymentGatewayProvider paymentGatewayProvider;
 
-    public BookingService(JdbcTemplate jdbcTemplate) {
+    public BookingService(JdbcTemplate jdbcTemplate, PaymentGatewayProvider paymentGatewayProvider) {
         this.jdbcTemplate = jdbcTemplate;
+        this.paymentGatewayProvider = paymentGatewayProvider;
     }
 
     @Transactional
@@ -102,12 +105,15 @@ public class BookingService {
                 nights, req.guestsCount(), baseAmountPaise, cleaningFeePaise, serviceFeePaise,
                 gstPaise, totalAmountPaise, holdExpiresAt);
 
+        PaymentGatewayProvider.GatewayOrder gatewayOrder = paymentGatewayProvider.createOrder(
+                bookingRef, totalAmountPaise, null, null);
+
         jdbcTemplate.update(
                 """
                 INSERT INTO pay_payments (id, booking_id, provider, provider_order_id, amount_paise, status)
-                VALUES (?, ?, 'RAZORPAY', ?, ?, 'CREATED')
+                VALUES (?, ?, ?, ?, ?, 'CREATED')
                 """,
-                UUID.randomUUID(), bookingId, "order_" + bookingRef.toLowerCase(), totalAmountPaise);
+                UUID.randomUUID(), bookingId, gatewayOrder.provider(), gatewayOrder.providerOrderId(), totalAmountPaise);
 
         return new BookingResponse(
                 bookingId,

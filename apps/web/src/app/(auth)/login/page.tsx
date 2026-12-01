@@ -102,6 +102,30 @@ export default function LoginPage() {
     }
   }
 
+  async function handleGoogleLogin() {
+    const gmail =
+      email.trim().toLowerCase() ||
+      window.prompt("Enter your Gmail address for Google Sign-In:", "traveller@gmail.com") ||
+      "";
+    if (!gmail) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const tokens = await identityApi.loginWithGoogle({
+        email: gmail,
+        displayName: gmail.split("@")[0],
+        acceptTerms,
+        acceptPrivacy,
+      });
+      await completeLogin(tokens);
+      router.push("/onboarding");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Google Sign-In failed.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <main className="min-h-screen bg-[#F7F4EF] px-4 py-10">
       <div className="mx-auto max-w-[440px]">
@@ -266,7 +290,19 @@ export default function LoginPage() {
             </form>
           )}
 
-          <div className="mt-5 flex items-center gap-2 border-t border-[#E5E9E8] pt-4 text-xs text-[#5B6A74]">
+          <div className="mt-5 border-t border-[#E5E9E8] pt-4">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={loading}
+              onClick={() => void handleGoogleLogin()}
+              className="w-full py-2.5 text-xs"
+            >
+              Continue with Google / Gmail
+            </Button>
+          </div>
+
+          <div className="mt-4 flex items-center gap-2 border-t border-[#E5E9E8] pt-4 text-xs text-[#5B6A74]">
             <IconShieldCheck className="h-4 w-4 text-[#52765B]" />
             <span>Encrypted OTP verification · Zero spam guarantee</span>
           </div>
