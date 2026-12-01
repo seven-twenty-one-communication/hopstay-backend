@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -28,8 +28,19 @@ export function WelcomeAuthScreen({
   const [step, setStep] = useState<"INPUT" | "OTP">("INPUT");
   const [challengeId, setChallengeId] = useState<string | null>(null);
   const [otpCode, setOtpCode] = useState("");
+  const [resendSeconds, setResendSeconds] = useState(0);
+  const [acceptTerms, setAcceptTerms] = useState(true);
+  const [acceptPrivacy, setAcceptPrivacy] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (resendSeconds <= 0) return;
+    const timer = setInterval(() => {
+      setResendSeconds((s) => Math.max(0, s - 1));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [resendSeconds]);
 
   const target =
     channel === "PHONE" ? `+91${phoneDigits}` : email.trim().toLowerCase();
@@ -49,6 +60,7 @@ export function WelcomeAuthScreen({
       const res = await mobileIdentityApi.requestOtp(channel, target);
       setChallengeId(res.challengeId);
       setStep("OTP");
+      setResendSeconds(30);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send OTP.");
     } finally {
@@ -61,14 +73,18 @@ export function WelcomeAuthScreen({
       setError("Enter the 6-digit OTP.");
       return;
     }
+    if (!acceptTerms || !acceptPrivacy) {
+      setError("Please accept Terms & Privacy Policy (DPDP Act 2023).");
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
       const tokens = await mobileIdentityApi.verifyOtp({
         challengeId,
         code: otpCode,
-        acceptTerms: true,
-        acceptPrivacy: true,
+        acceptTerms,
+        acceptPrivacy,
       });
       onAuthenticated(tokens);
     } catch (err) {
@@ -194,6 +210,34 @@ export function WelcomeAuthScreen({
                 <Text style={styles.primaryBtnText}>Verify & Continue</Text>
               )}
             </Pressable>
+
+            <Pressable
+              onPress={() => setAcceptTerms((v) => !v)}
+              style={{ marginTop: 10 }}
+            >
+              <Text style={styles.linkBtnText}>
+                {acceptTerms ? "☑" : "☐"} Accept Terms & Privacy Policy (DPDP Act 2023)
+              </Text>
+            </Pressable>
+
+            <Pressable
+              onPress={() => setAcceptPrivacy((v) => !v)}
+              style={{ marginTop: 4 }}
+            >
+              <Text style={styles.linkBtnText}>
+                {acceptPrivacy ? "☑" : "☐"} Consent to OTP verification data processing
+              </Text>
+            </Pressable>
+
+            {resendSeconds > 0 ? (
+              <Text style={[styles.linkBtnText, { textAlign: "center", marginTop: 10, color: colors.mutedText }]}>
+                Resend OTP in {resendSeconds}s
+              </Text>
+            ) : (
+              <Pressable onPress={handleRequestOtp} style={styles.linkBtn}>
+                <Text style={styles.linkBtnText}>Resend OTP</Text>
+              </Pressable>
+            )}
 
             <Pressable
               onPress={() => {
