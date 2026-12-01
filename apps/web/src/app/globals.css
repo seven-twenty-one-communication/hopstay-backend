@@ -2,13 +2,13 @@
 
 :root {
   color-scheme: light;
-  --paper: #f7f5f0;
+  --paper: #F7F4EF;
   --surface: #fffefa;
-  --ink: #19382f;
-  --ink-soft: #40574f;
-  --muted: #68746e;
+  --ink: #172B3A;
+  --ink-soft: #2C4558;
+  --muted: #5B6A74;
   --line: #dedbd1;
-  --terracotta: #bc654a;
+  --terracotta: #F36B45;
   --terracotta-light: #d89071;
 }
 

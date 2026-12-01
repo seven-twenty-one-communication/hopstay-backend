@@ -31,12 +31,12 @@ export default function DestinationGuidePage() {
   }, [slug]);
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0]">
+    <div className="min-h-screen bg-[#F7F4EF]">
       <SiteHeader activePillar="explore" />
 
       <main className="mx-auto max-w-[1200px] px-5 py-8 md:px-8">
         {!detail ? (
-          <Card className="p-8 text-sm text-[#68746E]">
+          <Card className="p-8 text-sm text-[#5B6A74]">
             Loading curated destination guide...
           </Card>
         ) : (
@@ -86,7 +86,7 @@ export default function DestinationGuidePage() {
             {/* Nearby Attractions + Free Map */}
             <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="space-y-4">
-                <h2 className="text-xl font-bold text-[#19382F]">
+                <h2 className="text-xl font-bold text-[#172B3A]">
                   Curated Attractions Nearby
                 </h2>
                 {detail.nearbyAttractions.map((spot) => (
@@ -97,14 +97,14 @@ export default function DestinationGuidePage() {
                     <Card
                       className={`p-5 transition ${
                         activeAttractionId === spot.id
-                          ? "ring-2 ring-[#BC654A]"
+                          ? "ring-2 ring-[#F36B45]"
                           : ""
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <Badge tone="neutral">{spot.category}</Badge>
-                          <h3 className="mt-2 text-base font-bold text-[#19382F]">
+                          <h3 className="mt-2 text-base font-bold text-[#172B3A]">
                             {spot.name}
                           </h3>
                         </div>
@@ -114,10 +114,10 @@ export default function DestinationGuidePage() {
                           </span>
                         )}
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-[#40574F]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#2C4558]">
                         {spot.description}
                       </p>
-                      <p className="mt-2 text-xs font-semibold text-[#BC654A]">
+                      <p className="mt-2 text-xs font-semibold text-[#F36B45]">
                         Famous for: {spot.famousFor}
                       </p>
                     </Card>
@@ -126,7 +126,7 @@ export default function DestinationGuidePage() {
               </div>
 
               <div>
-                <h2 className="mb-4 text-xl font-bold text-[#19382F]">
+                <h2 className="mb-4 text-xl font-bold text-[#172B3A]">
                   Area Map (Internal Coordinates)
                 </h2>
                 <FreeMapAdapter

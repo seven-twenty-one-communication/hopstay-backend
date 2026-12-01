@@ -15,11 +15,11 @@ export function Button({
   const base =
     "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
   const variants: Record<ButtonVariant, string> = {
-    primary: "bg-[#BC654A] text-white hover:bg-[#a6553c] shadow-sm",
-    ink: "bg-[#19382F] text-white hover:bg-[#234d41] shadow-sm",
+    primary: "bg-[#F36B45] text-white hover:bg-[#a6553c] shadow-sm",
+    ink: "bg-[#172B3A] text-white hover:bg-[#234d41] shadow-sm",
     outline:
-      "border border-[#DDDCD3] bg-white text-[#19382F] hover:bg-[#F7F5F0]",
-    ghost: "text-[#40574F] hover:bg-[#EBE8DF]/70",
+      "border border-[#DDDCD3] bg-white text-[#172B3A] hover:bg-[#F7F4EF]",
+    ghost: "text-[#2C4558] hover:bg-[#E5E9E8]/70",
   };
 
   return (
@@ -42,8 +42,8 @@ export function Card({
     <div
       className={`rounded-[20px] border transition-shadow ${
         dark
-          ? "border-[#2a4f44] bg-[#19382F] text-[#F7F5F0]"
-          : "border-[#DDDCD3] bg-white text-[#19382F] shadow-[0_2px_12px_rgba(25,56,47,0.06)]"
+          ? "border-[#2a4f44] bg-[#172B3A] text-[#F7F4EF]"
+          : "border-[#DDDCD3] bg-white text-[#172B3A] shadow-[0_2px_12px_rgba(25,56,47,0.06)]"
       } ${className}`}
     >
       {children}
@@ -59,9 +59,9 @@ export function Badge({
   children: React.ReactNode;
 }) {
   const tones = {
-    neutral: "bg-[#EBE8DF] text-[#40574F]",
+    neutral: "bg-[#E5E9E8] text-[#2C4558]",
     success: "bg-[#52765B]/15 text-[#52765B]",
-    terracotta: "bg-[#F1DED5] text-[#BC654A]",
+    terracotta: "bg-[#FDE7DF] text-[#F36B45]",
     warning: "bg-[#C78A28]/15 text-[#9a6714]",
   };
   return (
@@ -84,8 +84,8 @@ export function PhoneInput({
 }) {
   const digits = value.replace(/\D/g, "").slice(0, 10);
   return (
-    <div className="flex items-center rounded-[12px] border border-[#DDDCD3] bg-white focus-within:border-[#19382F] focus-within:ring-1 focus-within:ring-[#19382F]">
-      <span className="border-r border-[#DDDCD3] px-3.5 py-3 text-sm font-semibold text-[#19382F] select-none">
+    <div className="flex items-center rounded-[12px] border border-[#DDDCD3] bg-white focus-within:border-[#172B3A] focus-within:ring-1 focus-within:ring-[#172B3A]">
+      <span className="border-r border-[#DDDCD3] px-3.5 py-3 text-sm font-semibold text-[#172B3A] select-none">
         🇮🇳 +91
       </span>
       <input
@@ -96,7 +96,7 @@ export function PhoneInput({
         value={digits}
         onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 10))}
         placeholder="98765 43210"
-        className="w-full bg-transparent px-3.5 py-3 text-sm font-medium text-[#19382F] outline-none placeholder:text-[#68746E]/60"
+        className="w-full bg-transparent px-3.5 py-3 text-sm font-medium text-[#172B3A] outline-none placeholder:text-[#5B6A74]/60"
       />
     </div>
   );
@@ -156,7 +156,7 @@ export function OtpInput({
           onChange={(e) => handleChange(idx, e.target.value)}
           onKeyDown={(e) => handleKeyDown(idx, e)}
           aria-label={`OTP digit ${idx + 1}`}
-          className="h-12 w-full rounded-[12px] border border-[#DDDCD3] bg-white text-center text-lg font-bold text-[#19382F] outline-none transition focus:border-[#BC654A] focus:ring-2 focus:ring-[#BC654A]/20"
+          className="h-12 w-full rounded-[12px] border border-[#DDDCD3] bg-white text-center text-lg font-bold text-[#172B3A] outline-none transition focus:border-[#F36B45] focus:ring-2 focus:ring-[#F36B45]/20"
         />
       ))}
     </div>

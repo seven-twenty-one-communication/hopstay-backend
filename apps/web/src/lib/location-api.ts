@@ -200,7 +200,7 @@ export const CURATED_STAYS_PREVIEW: StayCatalogPreview[] = [
     trustBadge: "Couples Welcome",
     latitude: 15.5582,
     longitude: 73.7534,
-    gradient: "from-[#19382F] via-[#2b584b] to-[#BC654A]",
+    gradient: "from-[#172B3A] via-[#2b584b] to-[#F36B45]",
   },
   {
     id: "stay-udaipur-1",
@@ -215,7 +215,7 @@ export const CURATED_STAYS_PREVIEW: StayCatalogPreview[] = [
     trustBadge: "Verified Host",
     latitude: 24.578,
     longitude: 73.6815,
-    gradient: "from-[#40574F] via-[#7f5a4b] to-[#BC654A]",
+    gradient: "from-[#2C4558] via-[#7f5a4b] to-[#F36B45]",
   },
   {
     id: "stay-jaipur-1",
@@ -230,7 +230,7 @@ export const CURATED_STAYS_PREVIEW: StayCatalogPreview[] = [
     trustBadge: "Pure Veg Kitchen",
     latitude: 26.927,
     longitude: 75.829,
-    gradient: "from-[#BC654A] via-[#8c4f3c] to-[#19382F]",
+    gradient: "from-[#F36B45] via-[#8c4f3c] to-[#172B3A]",
   },
   {
     id: "stay-manali-1",
@@ -245,7 +245,7 @@ export const CURATED_STAYS_PREVIEW: StayCatalogPreview[] = [
     trustBadge: "Guest Favourite",
     latitude: 32.259,
     longitude: 77.173,
-    gradient: "from-[#19382F] via-[#52765B] to-[#40574F]",
+    gradient: "from-[#172B3A] via-[#52765B] to-[#2C4558]",
   },
 ];
 

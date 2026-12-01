@@ -55,7 +55,7 @@ function SearchResultsContent() {
       <div className="grid gap-6 lg:grid-cols-[1.25fr_0.95fr]">
         {/* Left 60%: Listing Cards */}
         <div>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#68746E]">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#5B6A74]">
             {filteredStays.length} verified stays{" "}
             {query ? `matching "${query}"` : "across India"}
           </p>
@@ -72,7 +72,7 @@ function SearchResultsContent() {
                 >
                   <Card
                     className={`overflow-hidden rounded-[20px] transition ${
-                      isActive ? "ring-2 ring-[#BC654A]" : ""
+                      isActive ? "ring-2 ring-[#F36B45]" : ""
                     }`}
                   >
                     <div
@@ -86,7 +86,7 @@ function SearchResultsContent() {
                           aria-label="Save to wishlist"
                           className={`grid h-8 w-8 place-items-center rounded-full text-sm transition cursor-pointer ${
                             isSaved
-                              ? "bg-[#BC654A] text-white"
+                              ? "bg-[#F36B45] text-white"
                               : "bg-black/35 text-white hover:bg-black/55"
                           }`}
                         >
@@ -98,28 +98,31 @@ function SearchResultsContent() {
                     <div className="p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <h2 className="text-sm font-bold text-[#19382F]">
+                          <Link
+                            href={`/stays/${stay.slug}`}
+                            className="text-sm font-bold text-[#172B3A] hover:text-[#F36B45]"
+                          >
                             {stay.title}
-                          </h2>
-                          <p className="text-xs text-[#68746E]">
+                          </Link>
+                          <p className="text-xs text-[#5B6A74]">
                             {stay.locationLabel}
                           </p>
                         </div>
-                        <span className="text-xs font-bold text-[#19382F]">
+                        <span className="text-xs font-bold text-[#172B3A]">
                           ★ {stay.rating.toFixed(2)}
                         </span>
                       </div>
 
                       <div className="mt-3 flex items-center justify-between">
-                        <p className="text-sm font-bold text-[#19382F] tabular-nums">
+                        <p className="text-sm font-bold text-[#172B3A] tabular-nums">
                           {formatPaiseToInr(stay.pricePerNightPaise)}{" "}
-                          <span className="text-xs font-normal text-[#68746E]">
+                          <span className="text-xs font-normal text-[#5B6A74]">
                             / night
                           </span>
                         </p>
                         <Link
                           href={`/destinations/${stay.destinationSlug}`}
-                          className="text-xs font-semibold text-[#BC654A] hover:underline"
+                          className="text-xs font-semibold text-[#F36B45] hover:underline"
                         >
                           Area Guide →
                         </Link>
@@ -154,11 +157,11 @@ function SearchResultsContent() {
 
 export default function SearchPage() {
   return (
-    <div className="min-h-screen bg-[#F7F5F0]">
+    <div className="min-h-screen bg-[#F7F4EF]">
       <SiteHeader activePillar="stays" />
       <Suspense
         fallback={
-          <div className="mx-auto max-w-[1360px] p-8 text-sm text-[#68746E]">
+          <div className="mx-auto max-w-[1360px] p-8 text-sm text-[#5B6A74]">
             Loading internal search...
           </div>
         }

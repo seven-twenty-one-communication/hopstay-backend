@@ -36,12 +36,12 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0]">
+    <div className="min-h-screen bg-[#F7F4EF]">
       <SiteHeader />
 
       <main className="mx-auto max-w-[960px] px-5 py-8 md:px-8">
         {isLoading ? (
-          <Card className="p-8 text-sm text-[#68746E]">Loading your profile...</Card>
+          <Card className="p-8 text-sm text-[#5B6A74]">Loading your profile...</Card>
         ) : !isAuthenticated ? (
           <Card dark className="p-8">
             <h1 className="text-2xl font-bold text-white">
@@ -86,8 +86,8 @@ export default function AccountPage() {
                       onClick={() => setActiveRole(r)}
                       className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
                         activeRole === r
-                          ? "bg-[#BC654A] text-white"
-                          : "bg-white/10 text-[#F7F5F0] hover:bg-white/20"
+                          ? "bg-[#F36B45] text-white"
+                          : "bg-white/10 text-[#F7F4EF] hover:bg-white/20"
                       }`}
                     >
                       {r === "GUEST"
@@ -101,10 +101,10 @@ export default function AccountPage() {
               </Card>
 
               <Card className="p-6">
-                <h2 className="text-lg font-bold text-[#19382F]">
+                <h2 className="text-lg font-bold text-[#172B3A]">
                   Roles & Partner Onboarding
                 </h2>
-                <p className="mt-1 text-xs text-[#68746E]">
+                <p className="mt-1 text-xs text-[#5B6A74]">
                   Assigned roles: {roles.join(", ") || "GUEST"}
                 </p>
 
@@ -136,21 +136,21 @@ export default function AccountPage() {
             {/* Right: KYC & DPDP Compliance */}
             <div className="space-y-6">
               <Card className="p-6">
-                <div className="flex items-center gap-2 text-[#19382F]">
+                <div className="flex items-center gap-2 text-[#172B3A]">
                   <IconShieldCheck className="h-5 w-5 text-[#52765B]" />
                   <h2 className="text-lg font-bold">Trust & KYC Readiness</h2>
                 </div>
                 <ul className="mt-4 space-y-3 text-sm">
-                  <li className="flex items-center justify-between border-b border-[#EBE8DF] pb-2.5">
-                    <span className="text-[#40574F]">Phone / Email OTP</span>
+                  <li className="flex items-center justify-between border-b border-[#E5E9E8] pb-2.5">
+                    <span className="text-[#2C4558]">Phone / Email OTP</span>
                     <Badge tone="success">Verified</Badge>
                   </li>
-                  <li className="flex items-center justify-between border-b border-[#EBE8DF] pb-2.5">
-                    <span className="text-[#40574F]">Aadhaar (Masked Last-4)</span>
+                  <li className="flex items-center justify-between border-b border-[#E5E9E8] pb-2.5">
+                    <span className="text-[#2C4558]">Aadhaar (Masked Last-4)</span>
                     <Badge tone="neutral">Pending Phase 2 KYC</Badge>
                   </li>
                   <li className="flex items-center justify-between">
-                    <span className="text-[#40574F]">Driving License (Rides)</span>
+                    <span className="text-[#2C4558]">Driving License (Rides)</span>
                     <Badge tone="neutral">Required at Ride Checkout</Badge>
                   </li>
                 </ul>

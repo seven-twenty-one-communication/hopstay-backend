@@ -3,8 +3,9 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { colors, radii, spacing } from "@travellgo/design-tokens";
 import { ActiveRole, ProfileResponse } from "../api/identity";
 import { ExploreScreen } from "./ExploreScreen";
+import { MobileTripItem, TripsScreen } from "./TripsScreen";
 
-type TabKey = "explore" | "saved" | "trips" | "askme" | "profile";
+type TabKey = "explore" | "askme" | "wishlist" | "trips" | "profile";
 
 export function TabsShell({
   profile,
@@ -20,21 +21,29 @@ export function TabsShell({
   onSignOut: () => void;
 }) {
   const [tab, setTab] = useState<TabKey>("explore");
+  const [trips, setTrips] = useState<MobileTripItem[]>([]);
 
   const tabs: Array<{ key: TabKey; label: string }> = [
     { key: "explore", label: "Explore" },
-    { key: "saved", label: "Saved" },
+    { key: "askme", label: "Ask Me" },
+    { key: "wishlist", label: "Wishlist" },
     { key: "trips", label: "Trips" },
-    { key: "askme", label: "AskMe" },
     { key: "profile", label: "Profile" },
   ];
 
   return (
     <View style={styles.root}>
       <ScrollView contentContainerStyle={styles.content}>
-        {tab === "explore" && <ExploreScreen />}
+        {tab === "explore" && (
+          <ExploreScreen
+            onBooked={(trip) => {
+              setTrips((prev) => [trip, ...prev]);
+              setTab("trips");
+            }}
+          />
+        )}
 
-        {tab === "saved" && (
+        {tab === "wishlist" && (
           <View style={styles.infoCard}>
             <Text style={styles.infoTitle}>Saved Wishlists</Text>
             <Text style={styles.infoBody}>
@@ -44,13 +53,16 @@ export function TabsShell({
         )}
 
         {tab === "trips" && (
-          <View style={styles.darkCard}>
-            <Text style={styles.badge}>SCAPIA-STYLE PASS</Text>
-            <Text style={styles.darkTitle}>Your Digital Travel Passes</Text>
-            <Text style={styles.darkBody}>
-              Confirmed stays and active commercial ride handovers will appear here as interactive passes in Phase 3 & 4.
-            </Text>
-          </View>
+          <TripsScreen
+            trips={trips}
+            onCancelTrip={(id) =>
+              setTrips((prev) =>
+                prev.map((t) =>
+                  t.id === id ? { ...t, status: "CANCELLED" } : t
+                )
+              )
+            }
+          />
         )}
 
         {tab === "askme" && (

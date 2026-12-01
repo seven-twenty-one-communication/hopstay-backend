@@ -61,7 +61,7 @@ export function SearchPill({
       >
         {/* Where */}
         <div className="flex-1 px-4 py-1.5">
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#19382F]">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#172B3A]">
             Where in India
           </label>
           <input
@@ -75,7 +75,7 @@ export function SearchPill({
               setOpen(true);
             }}
             placeholder="Search Goa, Udaipur, Jaipur, Manali..."
-            className="w-full bg-transparent text-sm font-medium text-[#19382F] outline-none placeholder:text-[#68746E]/70"
+            className="w-full bg-transparent text-sm font-medium text-[#172B3A] outline-none placeholder:text-[#5B6A74]/70"
           />
         </div>
 
@@ -83,14 +83,14 @@ export function SearchPill({
 
         {/* Dates */}
         <div className="px-4 py-1.5">
-          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#19382F]">
+          <label className="block text-[10px] font-bold uppercase tracking-wider text-[#172B3A]">
             {pillar === "rides" ? "Pickup Date" : "Check-in"}
           </label>
           <input
             type="date"
             value={checkIn}
             onChange={(e) => setCheckIn(e.target.value)}
-            className="bg-transparent text-xs font-medium text-[#40574F] outline-none"
+            className="bg-transparent text-xs font-medium text-[#2C4558] outline-none"
           />
         </div>
 
@@ -99,10 +99,10 @@ export function SearchPill({
         {/* Guests */}
         <div className="flex items-center justify-between gap-3 px-4 py-1.5">
           <div>
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#19382F]">
+            <span className="block text-[10px] font-bold uppercase tracking-wider text-[#172B3A]">
               {pillar === "rides" ? "Vehicles" : "Guests"}
             </span>
-            <span className="text-xs font-semibold text-[#40574F]">
+            <span className="text-xs font-semibold text-[#2C4558]">
               {guests} {pillar === "rides" ? "rider(s)" : "guests"}
             </span>
           </div>
@@ -110,14 +110,14 @@ export function SearchPill({
             <button
               type="button"
               onClick={() => setGuests((g) => Math.max(1, g - 1))}
-              className="h-6 w-6 rounded-full border border-[#DDDCD3] text-xs font-bold text-[#19382F] hover:bg-[#F7F5F0] cursor-pointer"
+              className="h-6 w-6 rounded-full border border-[#DDDCD3] text-xs font-bold text-[#172B3A] hover:bg-[#F7F4EF] cursor-pointer"
             >
               -
             </button>
             <button
               type="button"
               onClick={() => setGuests((g) => Math.min(12, g + 1))}
-              className="h-6 w-6 rounded-full border border-[#DDDCD3] text-xs font-bold text-[#19382F] hover:bg-[#F7F5F0] cursor-pointer"
+              className="h-6 w-6 rounded-full border border-[#DDDCD3] text-xs font-bold text-[#172B3A] hover:bg-[#F7F4EF] cursor-pointer"
             >
               +
             </button>
@@ -126,7 +126,7 @@ export function SearchPill({
 
         <button
           type="submit"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#BC654A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#a6553c] cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F36B45] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#a6553c] cursor-pointer"
         >
           <span>Search</span>
           <IconArrowRight className="h-4 w-4" />
@@ -136,7 +136,7 @@ export function SearchPill({
       {/* Zero-Cost Internal Autocomplete Dropdown */}
       {open && suggestions.length > 0 && (
         <div className="absolute left-0 right-0 top-full z-40 mt-2 rounded-[20px] border border-[#DDDCD3] bg-white p-2 shadow-[0_8px_28px_rgba(25,56,47,0.14)]">
-          <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#68746E]">
+          <p className="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#5B6A74]">
             Internal Location Graph · Zero Places API Cost
           </p>
           {suggestions.map((item) => (
@@ -144,15 +144,15 @@ export function SearchPill({
               key={item.id}
               type="button"
               onClick={() => handleSelect(item)}
-              className="flex w-full items-center justify-between rounded-[12px] px-3 py-2.5 text-left transition hover:bg-[#F7F5F0] cursor-pointer"
+              className="flex w-full items-center justify-between rounded-[12px] px-3 py-2.5 text-left transition hover:bg-[#F7F4EF] cursor-pointer"
             >
               <div>
-                <p className="text-sm font-semibold text-[#19382F]">
+                <p className="text-sm font-semibold text-[#172B3A]">
                   {item.name}
                 </p>
-                <p className="text-xs text-[#68746E]">{item.subtitle}</p>
+                <p className="text-xs text-[#5B6A74]">{item.subtitle}</p>
               </div>
-              <span className="rounded-full bg-[#EBE8DF] px-2.5 py-0.5 text-[10px] font-bold text-[#40574F]">
+              <span className="rounded-full bg-[#E5E9E8] px-2.5 py-0.5 text-[10px] font-bold text-[#2C4558]">
                 {item.kind}
               </span>
             </button>

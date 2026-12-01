@@ -38,13 +38,13 @@ export function SiteHeader({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#DDDCD3] bg-[#F7F5F0]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#DDDCD3] bg-[#F7F4EF]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-5 py-3.5 md:px-8">
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#19382F] font-serif text-lg font-bold italic text-white">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#172B3A] font-serif text-lg font-bold italic text-white">
             t
           </span>
-          <span className="text-[15px] font-bold tracking-tight text-[#19382F]">
+          <span className="text-[15px] font-bold tracking-tight text-[#172B3A]">
             Indian Travelgo
           </span>
         </Link>
@@ -63,8 +63,8 @@ export function SiteHeader({
                 onClick={() => onPillarChange?.(id)}
                 className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold transition cursor-pointer ${
                   active
-                    ? "bg-[#19382F] text-white"
-                    : "text-[#40574F] hover:bg-[#F7F5F0]"
+                    ? "bg-[#172B3A] text-white"
+                    : "text-[#2C4558] hover:bg-[#F7F4EF]"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -78,12 +78,12 @@ export function SiteHeader({
         <div className="relative flex items-center gap-3">
           <Link
             href="/onboarding"
-            className="hidden rounded-full px-3.5 py-2 text-xs font-semibold text-[#40574F] transition hover:bg-[#EBE8DF]/70 lg:inline-flex"
+            className="hidden rounded-full px-3.5 py-2 text-xs font-semibold text-[#2C4558] transition hover:bg-[#E5E9E8]/70 lg:inline-flex"
           >
             Become a Host / Partner
           </Link>
 
-          <span className="hidden items-center gap-1.5 rounded-full bg-[#F1DED5] px-3 py-1.5 text-xs font-semibold text-[#BC654A] sm:inline-flex">
+          <span className="hidden items-center gap-1.5 rounded-full bg-[#FDE7DF] px-3 py-1.5 text-xs font-semibold text-[#F36B45] sm:inline-flex">
             <IconSparkles className="h-3.5 w-3.5" />
             AskMe AI
           </span>
@@ -95,8 +95,8 @@ export function SiteHeader({
             aria-label="Account menu"
             className="flex items-center gap-2.5 rounded-full border border-[#DDDCD3] bg-white px-3 py-1.5 shadow-xs transition hover:shadow-sm cursor-pointer"
           >
-            <IconMenu className="h-4 w-4 text-[#19382F]" />
-            <span className="grid h-7 w-7 place-items-center rounded-full bg-[#19382F] text-xs font-bold text-white">
+            <IconMenu className="h-4 w-4 text-[#172B3A]" />
+            <span className="grid h-7 w-7 place-items-center rounded-full bg-[#172B3A] text-xs font-bold text-white">
               {isAuthenticated && profile?.displayName ? (
                 profile.displayName.charAt(0).toUpperCase()
               ) : (
@@ -109,16 +109,16 @@ export function SiteHeader({
             <div className="absolute right-0 top-12 z-50 w-64 rounded-[20px] border border-[#DDDCD3] bg-white p-2 shadow-[0_8px_28px_rgba(25,56,47,0.12)]">
               {isAuthenticated ? (
                 <>
-                  <div className="border-b border-[#EBE8DF] px-3 py-2.5">
-                    <p className="text-sm font-bold text-[#19382F]">
+                  <div className="border-b border-[#E5E9E8] px-3 py-2.5">
+                    <p className="text-sm font-bold text-[#172B3A]">
                       {profile?.displayName ?? "Traveller"}
                     </p>
-                    <p className="text-xs text-[#68746E]">
+                    <p className="text-xs text-[#5B6A74]">
                       Mode: {roleLabels[activeRole]}
                     </p>
                   </div>
                   <div className="py-1.5">
-                    <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#68746E]">
+                    <p className="px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#5B6A74]">
                       Switch Mode
                     </p>
                     {(["GUEST", "HOST", "VEHICLE_PROVIDER"] as ActiveRole[]).map(
@@ -132,8 +132,8 @@ export function SiteHeader({
                           }}
                           className={`flex w-full items-center justify-between rounded-[12px] px-3 py-2 text-left text-sm font-medium transition cursor-pointer ${
                             activeRole === role
-                              ? "bg-[#F1DED5] font-semibold text-[#BC654A]"
-                              : "text-[#19382F] hover:bg-[#F7F5F0]"
+                              ? "bg-[#FDE7DF] font-semibold text-[#F36B45]"
+                              : "text-[#172B3A] hover:bg-[#F7F4EF]"
                           }`}
                         >
                           <span>{roleLabels[role]}</span>
@@ -142,18 +142,25 @@ export function SiteHeader({
                       )
                     )}
                   </div>
-                  <div className="border-t border-[#EBE8DF] pt-1.5">
+                  <div className="border-t border-[#E5E9E8] pt-1.5">
+                    <Link
+                      href="/trips"
+                      onClick={() => setMenuOpen(false)}
+                      className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F7F4EF]"
+                    >
+                      Trips & Travel Passes
+                    </Link>
                     <Link
                       href="/account"
                       onClick={() => setMenuOpen(false)}
-                      className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#19382F] hover:bg-[#F7F5F0]"
+                      className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F7F4EF]"
                     >
-                      Profile & KYC Status
+                      Profile & Account
                     </Link>
                     <Link
                       href="/onboarding"
                       onClick={() => setMenuOpen(false)}
-                      className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#19382F] hover:bg-[#F7F5F0]"
+                      className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F7F4EF]"
                     >
                       Partner Onboarding
                     </Link>
@@ -163,7 +170,7 @@ export function SiteHeader({
                         setMenuOpen(false);
                         void signOut();
                       }}
-                      className="mt-1 block w-full rounded-[12px] px-3 py-2 text-left text-sm font-semibold text-[#B83A3A] hover:bg-[#F7F5F0] cursor-pointer"
+                      className="mt-1 block w-full rounded-[12px] px-3 py-2 text-left text-sm font-semibold text-[#B83A3A] hover:bg-[#F7F4EF] cursor-pointer"
                     >
                       Sign out
                     </button>
@@ -174,14 +181,14 @@ export function SiteHeader({
                   <Link
                     href="/login"
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded-[12px] bg-[#BC654A] px-3 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#a6553c]"
+                    className="block rounded-[12px] bg-[#F36B45] px-3 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#a6553c]"
                   >
                     Log in or sign up
                   </Link>
                   <Link
                     href="/onboarding"
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#19382F] hover:bg-[#F7F5F0]"
+                    className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F7F4EF]"
                   >
                     Become a Host / Ride Partner
                   </Link>

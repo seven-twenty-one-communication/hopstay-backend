@@ -54,7 +54,7 @@ export function FreeMapAdapter({
       />
 
       {/* Top badge */}
-      <div className="absolute left-4 top-4 z-10 rounded-full border border-[#DDDCD3] bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#19382F] shadow-xs">
+      <div className="absolute left-4 top-4 z-10 rounded-full border border-[#DDDCD3] bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#172B3A] shadow-xs">
         Internal PostGIS Map · Zero API Cost
       </div>
 
@@ -70,8 +70,8 @@ export function FreeMapAdapter({
             style={{ left: pos.left, top: pos.top }}
             className={`absolute z-10 -translate-x-1/2 -translate-y-1/2 rounded-full border px-3 py-1 text-xs font-bold shadow-md transition-transform cursor-pointer ${
               isActive
-                ? "z-20 scale-110 border-[#19382F] bg-[#19382F] text-white"
-                : "border-[#DDDCD3] bg-white text-[#19382F] hover:scale-105"
+                ? "z-20 scale-110 border-[#172B3A] bg-[#172B3A] text-white"
+                : "border-[#DDDCD3] bg-white text-[#172B3A] hover:scale-105"
             }`}
           >
             {marker.pricePaise !== undefined
@@ -85,16 +85,16 @@ export function FreeMapAdapter({
       {activeMarker && (
         <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between rounded-[16px] border border-[#DDDCD3] bg-white/95 p-3.5 shadow-md backdrop-blur-xs">
           <div>
-            <p className="text-sm font-bold text-[#19382F]">
+            <p className="text-sm font-bold text-[#172B3A]">
               {activeMarker.title}
             </p>
-            <p className="text-xs text-[#68746E]">
+            <p className="text-xs text-[#5B6A74]">
               {activeMarker.subtitle} · {activeMarker.latitude.toFixed(3)},{" "}
               {activeMarker.longitude.toFixed(3)}
             </p>
           </div>
           {activeMarker.pricePaise !== undefined && (
-            <span className="text-sm font-bold text-[#BC654A] tabular-nums">
+            <span className="text-sm font-bold text-[#F36B45] tabular-nums">
               {formatPaiseToInr(activeMarker.pricePaise)}/night
             </span>
           )}

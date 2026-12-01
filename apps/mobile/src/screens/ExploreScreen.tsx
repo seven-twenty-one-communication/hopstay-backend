@@ -15,8 +15,10 @@ import {
   MOBILE_DESTINATIONS,
   MOBILE_STAYS,
   mobileLocationApi,
+  StayPreview,
 } from "../api/location";
 import { FreeMapAdapter } from "../components/FreeMapAdapter";
+import { MobileTripItem } from "./TripsScreen";
 
 type Pillar = "stays" | "rides" | "explore";
 
@@ -28,7 +30,11 @@ const CATEGORIES = [
   "Couples Welcome",
 ] as const;
 
-export function ExploreScreen() {
+export function ExploreScreen({
+  onBooked,
+}: {
+  onBooked?: (trip: MobileTripItem) => void;
+}) {
   const [pillar, setPillar] = useState<Pillar>("stays");
   const [selectedCategory, setSelectedCategory] = useState<string>("All Stays");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -36,6 +42,8 @@ export function ExploreScreen() {
   const [suggestions, setSuggestions] = useState<AutocompleteItem[]>([]);
   const [showMap, setShowMap] = useState(false);
   const [activeMarkerId, setActiveMarkerId] = useState<string | null>(null);
+  const [selectedStay, setSelectedStay] = useState<StayPreview | null>(null);
+  const [nights, setNights] = useState(2);
 
   const filteredStays = useMemo(() => {
     return MOBILE_STAYS.filter((s) => {
@@ -171,7 +179,11 @@ export function ExploreScreen() {
 
           {/* Airbnb-style Stay Cards */}
           {filteredStays.map((stay) => (
-            <View key={stay.id} style={styles.stayCard}>
+            <Pressable
+              key={stay.id}
+              onPress={() => setSelectedStay(stay)}
+              style={styles.stayCard}
+            >
               <View style={styles.stayPhotoPlaceholder}>
                 <View style={styles.trustPill}>
                   <Text style={styles.trustText}>{stay.trustBadge}</Text>
@@ -190,7 +202,7 @@ export function ExploreScreen() {
                   <Text style={styles.stayPerNight}>/ night</Text>
                 </Text>
               </View>
-            </View>
+            </Pressable>
           ))}
         </View>
       )}
@@ -232,6 +244,92 @@ export function ExploreScreen() {
             </ScrollView>
           </View>
         </View>
+      </Modal>
+
+      {/* Stay Detail & Reserve Sheet (Phase 3) */}
+      <Modal visible={Boolean(selectedStay)} animationType="slide" transparent>
+        {selectedStay ? (
+          <View style={styles.modalBackdrop}>
+            <View style={styles.modalSheet}>
+              <View style={styles.modalHeader}>
+                <Text style={styles.modalTitle}>{selectedStay.title}</Text>
+                <Pressable onPress={() => setSelectedStay(null)}>
+                  <Text style={styles.modalClose}>Close</Text>
+                </Pressable>
+              </View>
+
+              <Text style={styles.suggestionSub}>
+                {selectedStay.locationLabel} · ★ {selectedStay.rating.toFixed(2)} ·{" "}
+                {selectedStay.trustBadge}
+              </Text>
+
+              <View style={[styles.stayCard, { marginTop: 14, padding: 14 }]}>
+                <Text style={styles.stayTitle}>Select Nights</Text>
+                <View style={{ flexDirection: "row", gap: 10, marginTop: 10 }}>
+                  {[1, 2, 3, 5].map((n) => (
+                    <Pressable
+                      key={n}
+                      onPress={() => setNights(n)}
+                      style={[
+                        styles.catChip,
+                        nights === n && styles.catChipActive,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.catChipText,
+                          nights === n && styles.catChipTextActive,
+                        ]}
+                      >
+                        {n} Night{n > 1 ? "s" : ""}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </View>
+
+                <Text style={[styles.stayPrice, { marginTop: 14 }]}>
+                  Total with GST (12%):{" "}
+                  {formatPaiseToInr(
+                    Math.round(selectedStay.pricePerNightPaise * nights * 1.12)
+                  )}
+                </Text>
+              </View>
+
+              <Pressable
+                onPress={() => {
+                  const total = Math.round(
+                    selectedStay.pricePerNightPaise * nights * 1.12
+                  );
+                  const trip: MobileTripItem = {
+                    id: `mob-bk-${Date.now()}`,
+                    bookingRef: `TG-STAY-${Math.floor(1000 + Math.random() * 9000)}`,
+                    propertyTitle: selectedStay.title,
+                    locationLabel: selectedStay.locationLabel,
+                    checkInDate: "2026-12-20",
+                    checkOutDate: `2026-12-${20 + nights}`,
+                    nights,
+                    guestsCount: 2,
+                    totalAmountPaise: total,
+                    status: "CONFIRMED",
+                  };
+                  setSelectedStay(null);
+                  onBooked?.(trip);
+                }}
+                style={{
+                  marginTop: 18,
+                  backgroundColor: colors.primary,
+                  borderRadius: radii.pill,
+                  paddingVertical: 14,
+                  alignItems: "center",
+                }}
+              >
+                <Text style={{ color: colors.surface, fontWeight: "700" }}>
+                  Reserve & Confirm Pass
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        ) : null}
       </Modal>
     </View>
   );

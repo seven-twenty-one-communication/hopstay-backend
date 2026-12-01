@@ -24,7 +24,7 @@ export default function HomePage() {
   }, [category]);
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#19382F]">
+    <div className="min-h-screen bg-[#F7F4EF] text-[#172B3A]">
       <SiteHeader activePillar={pillar} onPillarChange={setPillar} />
 
       <main className="mx-auto max-w-[1360px] px-5 py-7 md:px-8">
@@ -42,16 +42,16 @@ export default function HomePage() {
         <section className="mb-10">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-xl font-bold tracking-tight text-[#19382F]">
+              <h2 className="text-xl font-bold tracking-tight text-[#172B3A]">
                 Explore Iconic Indian Destinations
               </h2>
-              <p className="text-xs text-[#68746E]">
+              <p className="text-xs text-[#5B6A74]">
                 Zero-cost internal PostGIS guides · Goa, Udaipur, Jaipur & Manali
               </p>
             </div>
             <Link
               href="/search"
-              className="text-xs font-bold text-[#BC654A] hover:underline"
+              className="text-xs font-bold text-[#F36B45] hover:underline"
             >
               Open Split Map View →
             </Link>
@@ -66,7 +66,7 @@ export default function HomePage() {
                     {dest.name}
                   </h3>
                   <p className="mt-1 text-xs text-[#DDDCD3]">{dest.tagline}</p>
-                  <p className="mt-4 text-xs font-semibold text-[#F1DED5] tabular-nums">
+                  <p className="mt-4 text-xs font-semibold text-[#FDE7DF] tabular-nums">
                     From {formatPaiseToInr(dest.startingPricePaise)} / night
                   </p>
                 </Card>
@@ -78,7 +78,7 @@ export default function HomePage() {
         {/* Airbnb-style Stay Grid */}
         <section>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-xl font-bold tracking-tight text-[#19382F]">
+            <h2 className="text-xl font-bold tracking-tight text-[#172B3A]">
               Curated Stays ({filteredStays.length})
             </h2>
             <Link href="/search">
@@ -90,7 +90,7 @@ export default function HomePage() {
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {filteredStays.map((stay) => (
-              <Link key={stay.id} href={`/destinations/${stay.destinationSlug}`}>
+              <Link key={stay.id} href={`/stays/${stay.slug}`}>
                 <Card className="overflow-hidden rounded-[20px] transition hover:shadow-md">
                   <div
                     className={`aspect-[4/3] w-full bg-gradient-to-br ${stay.gradient} p-3.5`}
@@ -99,19 +99,19 @@ export default function HomePage() {
                   </div>
                   <div className="p-4">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-bold text-[#19382F]">
+                      <h3 className="text-sm font-bold text-[#172B3A]">
                         {stay.title}
                       </h3>
                       <span className="text-xs font-bold">
                         ★ {stay.rating.toFixed(2)}
                       </span>
                     </div>
-                    <p className="mt-0.5 text-xs text-[#68746E]">
+                    <p className="mt-0.5 text-xs text-[#5B6A74]">
                       {stay.locationLabel}
                     </p>
-                    <p className="mt-3 text-sm font-bold text-[#19382F] tabular-nums">
+                    <p className="mt-3 text-sm font-bold text-[#172B3A] tabular-nums">
                       {formatPaiseToInr(stay.pricePerNightPaise)}{" "}
-                      <span className="text-xs font-normal text-[#68746E]">
+                      <span className="text-xs font-normal text-[#5B6A74]">
                         / night
                       </span>
                     </p>

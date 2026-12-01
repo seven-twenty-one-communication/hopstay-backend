@@ -31,8 +31,8 @@ export function CategoryRail({
             onClick={() => onSelect(category)}
             className={`shrink-0 rounded-full border px-4 py-2 text-xs font-semibold transition cursor-pointer ${
               active
-                ? "border-[#19382F] bg-[#19382F] text-white"
-                : "border-[#DDDCD3] bg-white text-[#40574F] hover:border-[#19382F]/40"
+                ? "border-[#172B3A] bg-[#172B3A] text-white"
+                : "border-[#DDDCD3] bg-white text-[#2C4558] hover:border-[#172B3A]/40"
             }`}
           >
             {category}

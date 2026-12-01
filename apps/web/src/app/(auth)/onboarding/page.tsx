@@ -79,14 +79,14 @@ export default function OnboardingPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-[#F7F5F0] px-4 py-10">
+    <main className="min-h-screen bg-[#F7F4EF] px-4 py-10">
       <div className="mx-auto max-w-[640px]">
         <div className="mb-6 flex items-center justify-between">
           <Link href="/" className="inline-flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#19382F] font-serif text-lg font-bold italic text-white">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#172B3A] font-serif text-lg font-bold italic text-white">
               t
             </span>
-            <span className="text-[15px] font-bold tracking-tight text-[#19382F]">
+            <span className="text-[15px] font-bold tracking-tight text-[#172B3A]">
               Indian Travelgo
             </span>
           </Link>
@@ -94,17 +94,17 @@ export default function OnboardingPage() {
         </div>
 
         <Card className="rounded-[24px] p-6 sm:p-8">
-          <h1 className="text-2xl font-bold tracking-tight text-[#19382F]">
+          <h1 className="text-2xl font-bold tracking-tight text-[#172B3A]">
             Personalize your Travelgo experience
           </h1>
-          <p className="mt-1 text-sm text-[#68746E]">
+          <p className="mt-1 text-sm text-[#5B6A74]">
             One account can hold multiple roles. You can switch modes anytime.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-6">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#40574F]">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#2C4558]">
                   Full Name
                 </label>
                 <input
@@ -112,17 +112,17 @@ export default function OnboardingPage() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Aarav Sharma"
-                  className="w-full rounded-[12px] border border-[#DDDCD3] bg-white px-3.5 py-2.5 text-sm text-[#19382F] outline-none focus:border-[#19382F]"
+                  className="w-full rounded-[12px] border border-[#DDDCD3] bg-white px-3.5 py-2.5 text-sm text-[#172B3A] outline-none focus:border-[#172B3A]"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#40574F]">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#2C4558]">
                   Preferred Language
                 </label>
                 <select
                   value={preferredLanguage}
                   onChange={(e) => setPreferredLanguage(e.target.value)}
-                  className="w-full rounded-[12px] border border-[#DDDCD3] bg-white px-3.5 py-2.5 text-sm text-[#19382F] outline-none focus:border-[#19382F]"
+                  className="w-full rounded-[12px] border border-[#DDDCD3] bg-white px-3.5 py-2.5 text-sm text-[#172B3A] outline-none focus:border-[#172B3A]"
                 >
                   <option value="en-IN">English (India)</option>
                   <option value="hi-IN">Hindi (हिन्दी)</option>
@@ -131,7 +131,7 @@ export default function OnboardingPage() {
             </div>
 
             <div>
-              <label className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-[#40574F]">
+              <label className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-[#2C4558]">
                 How will you use Indian Travelgo?
               </label>
               <div className="grid gap-3">
@@ -144,22 +144,22 @@ export default function OnboardingPage() {
                       onClick={() => setIntent(id)}
                       className={`flex items-start gap-3.5 rounded-[16px] border p-4 text-left transition cursor-pointer ${
                         selected
-                          ? "border-[#BC654A] bg-[#F1DED5]/45"
-                          : "border-[#DDDCD3] bg-white hover:bg-[#F7F5F0]"
+                          ? "border-[#F36B45] bg-[#FDE7DF]/45"
+                          : "border-[#DDDCD3] bg-white hover:bg-[#F7F4EF]"
                       }`}
                     >
                       <span
                         className={`mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full ${
                           selected
-                            ? "bg-[#BC654A] text-white"
-                            : "bg-[#EBE8DF] text-[#19382F]"
+                            ? "bg-[#F36B45] text-white"
+                            : "bg-[#E5E9E8] text-[#172B3A]"
                         }`}
                       >
                         <Icon className="h-4 w-4" />
                       </span>
                       <div>
-                        <p className="text-sm font-bold text-[#19382F]">{title}</p>
-                        <p className="mt-0.5 text-xs text-[#68746E]">{desc}</p>
+                        <p className="text-sm font-bold text-[#172B3A]">{title}</p>
+                        <p className="mt-0.5 text-xs text-[#5B6A74]">{desc}</p>
                       </div>
                     </button>
                   );
@@ -176,7 +176,7 @@ export default function OnboardingPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <Link
                 href="/"
-                className="text-sm font-semibold text-[#68746E] hover:text-[#19382F]"
+                className="text-sm font-semibold text-[#5B6A74] hover:text-[#172B3A]"
               >
                 Skip for now
               </Link>

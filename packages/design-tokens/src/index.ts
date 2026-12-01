@@ -1,14 +1,26 @@
 export const colors = {
-  ink: "#19382F",
-  inkSoft: "#40574F",
-  paper: "#F7F5F0",
+  // Approved TravelGo Core Brand Palette
+  primary: "#F36B45",
+  primaryAccessible: "#C74723",
+  primarySoft: "#FDE7DF",
+  navy: "#172B3A",
+  navySoft: "#2C4558",
+  cream: "#F7F4EF",
+  softGrey: "#E5E9E8",
   surface: "#FFFFFF",
-  muted: "#EBE8DF",
-  mutedText: "#68746E",
-  terracotta: "#BC654A",
-  terracottaSoft: "#F1DED5",
-  line: "#DDDCD3",
-  success: "#52765B",
+
+  // Semantic aliases for backward compatibility
+  ink: "#172B3A",
+  inkSoft: "#2C4558",
+  paper: "#F7F4EF",
+  muted: "#E5E9E8",
+  mutedText: "#5B6A74",
+  terracotta: "#F36B45",
+  terracottaSoft: "#FDE7DF",
+  line: "#D7DDD9",
+
+  // Status tokens
+  success: "#2E7D5B",
   warning: "#C78A28",
   danger: "#B83A3A",
 } as const;
@@ -40,8 +52,8 @@ export const typography = {
 } as const;
 
 export const elevation = {
-  card: "0 2px 12px rgba(25, 56, 47, 0.06)",
-  floating: "0 8px 28px rgba(25, 56, 47, 0.12)",
+  card: "0 2px 12px rgba(23, 43, 58, 0.06)",
+  floating: "0 8px 28px rgba(23, 43, 58, 0.12)",
 } as const;
 
 export const brand = {

@@ -103,13 +103,13 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F5F0] px-4 py-10">
+    <main className="min-h-screen bg-[#F7F4EF] px-4 py-10">
       <div className="mx-auto max-w-[440px]">
         <Link href="/" className="mb-8 inline-flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#19382F] font-serif text-lg font-bold italic text-white">
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#172B3A] font-serif text-lg font-bold italic text-white">
             t
           </span>
-          <span className="text-[15px] font-bold tracking-tight text-[#19382F]">
+          <span className="text-[15px] font-bold tracking-tight text-[#172B3A]">
             Indian Travelgo
           </span>
         </Link>
@@ -127,7 +127,7 @@ export default function LoginPage() {
 
         {/* Airbnb-style centered auth card */}
         <Card className="rounded-[24px] p-6 sm:p-7">
-          <div className="mb-5 flex rounded-full bg-[#EBE8DF] p-1">
+          <div className="mb-5 flex rounded-full bg-[#E5E9E8] p-1">
             {(["PHONE", "EMAIL"] as OtpChannel[]).map((ch) => (
               <button
                 key={ch}
@@ -139,8 +139,8 @@ export default function LoginPage() {
                 }}
                 className={`flex-1 rounded-full py-2 text-xs font-semibold transition cursor-pointer ${
                   channel === ch
-                    ? "bg-white text-[#19382F] shadow-xs"
-                    : "text-[#68746E]"
+                    ? "bg-white text-[#172B3A] shadow-xs"
+                    : "text-[#5B6A74]"
                 }`}
               >
                 {ch === "PHONE" ? "Phone (+91)" : "Email OTP"}
@@ -151,7 +151,7 @@ export default function LoginPage() {
           {step === "INPUT" ? (
             <form onSubmit={handleRequestOtp} className="space-y-4">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#40574F]">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#2C4558]">
                   {channel === "PHONE" ? "Mobile Number" : "Email Address"}
                 </label>
                 {channel === "PHONE" ? (
@@ -167,7 +167,7 @@ export default function LoginPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     disabled={loading}
                     placeholder="you@example.in"
-                    className="w-full rounded-[12px] border border-[#DDDCD3] bg-white px-4 py-3 text-sm font-medium text-[#19382F] outline-none focus:border-[#19382F] focus:ring-1 focus:ring-[#19382F]"
+                    className="w-full rounded-[12px] border border-[#DDDCD3] bg-white px-4 py-3 text-sm font-medium text-[#172B3A] outline-none focus:border-[#172B3A] focus:ring-1 focus:ring-[#172B3A]"
                   />
                 )}
               </div>
@@ -191,7 +191,7 @@ export default function LoginPage() {
             <form onSubmit={handleVerifyOtp} className="space-y-5">
               <div>
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold text-[#19382F]">
+                  <p className="text-sm font-semibold text-[#172B3A]">
                     Enter 6-digit OTP
                   </p>
                   <button
@@ -201,25 +201,25 @@ export default function LoginPage() {
                       setOtpCode("");
                       setError(null);
                     }}
-                    className="text-xs font-semibold text-[#BC654A] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#F36B45] hover:underline cursor-pointer"
                   >
                     Change
                   </button>
                 </div>
-                <p className="mt-1 text-xs text-[#68746E]">
-                  Sent to <span className="font-semibold text-[#19382F]">{target}</span>
+                <p className="mt-1 text-xs text-[#5B6A74]">
+                  Sent to <span className="font-semibold text-[#172B3A]">{target}</span>
                 </p>
               </div>
 
               <OtpInput value={otpCode} onChange={setOtpCode} disabled={loading} />
 
-              <div className="space-y-2.5 rounded-[14px] bg-[#F7F5F0] p-3.5 text-xs text-[#40574F]">
+              <div className="space-y-2.5 rounded-[14px] bg-[#F7F4EF] p-3.5 text-xs text-[#2C4558]">
                 <label className="flex items-start gap-2.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={acceptTerms}
                     onChange={(e) => setAcceptTerms(e.target.checked)}
-                    className="mt-0.5 accent-[#BC654A]"
+                    className="mt-0.5 accent-[#F36B45]"
                   />
                   <span>I accept the Indian Travelgo Terms of Service.</span>
                 </label>
@@ -228,7 +228,7 @@ export default function LoginPage() {
                     type="checkbox"
                     checked={acceptPrivacy}
                     onChange={(e) => setAcceptPrivacy(e.target.checked)}
-                    className="mt-0.5 accent-[#BC654A]"
+                    className="mt-0.5 accent-[#F36B45]"
                   />
                   <span>
                     I consent to data processing under the Privacy Policy (DPDP Act 2023).
@@ -250,14 +250,14 @@ export default function LoginPage() {
                 {loading ? "Verifying..." : "Verify & Continue"}
               </Button>
 
-              <div className="text-center text-xs text-[#68746E]">
+              <div className="text-center text-xs text-[#5B6A74]">
                 {resendSeconds > 0 ? (
                   <span>Resend OTP in {resendSeconds}s</span>
                 ) : (
                   <button
                     type="button"
                     onClick={handleRequestOtp}
-                    className="font-semibold text-[#19382F] hover:underline cursor-pointer"
+                    className="font-semibold text-[#172B3A] hover:underline cursor-pointer"
                   >
                     Resend OTP
                   </button>
@@ -266,7 +266,7 @@ export default function LoginPage() {
             </form>
           )}
 
-          <div className="mt-5 flex items-center gap-2 border-t border-[#EBE8DF] pt-4 text-xs text-[#68746E]">
+          <div className="mt-5 flex items-center gap-2 border-t border-[#E5E9E8] pt-4 text-xs text-[#5B6A74]">
             <IconShieldCheck className="h-4 w-4 text-[#52765B]" />
             <span>Encrypted OTP verification · Zero spam guarantee</span>
           </div>
