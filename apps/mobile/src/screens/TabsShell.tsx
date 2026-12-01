@@ -5,6 +5,7 @@ import { ActiveRole, ProfileResponse } from "../api/identity";
 import { AskMeScreen } from "./AskMeScreen";
 import { ExploreScreen } from "./ExploreScreen";
 import { MobileTripItem, TripsScreen } from "./TripsScreen";
+import { WishlistScreen } from "./WishlistScreen";
 
 type TabKey = "explore" | "askme" | "wishlist" | "trips" | "profile";
 
@@ -44,14 +45,7 @@ export function TabsShell({
           />
         )}
 
-        {tab === "wishlist" && (
-          <View style={styles.infoCard}>
-            <Text style={styles.infoTitle}>Saved Wishlists</Text>
-            <Text style={styles.infoBody}>
-              Heart stays, scooties, and curated attractions to build your India shortlist.
-            </Text>
-          </View>
-        )}
+        {tab === "wishlist" && <WishlistScreen />}
 
         {tab === "trips" && (
           <TripsScreen
@@ -118,6 +112,24 @@ export function TabsShell({
                 </Pressable>
               )}
             </View>
+
+            {activeRole === "HOST" && (
+              <View style={styles.infoCard}>
+                <Text style={styles.infoTitle}>Host Partner Console</Text>
+                <Text style={styles.infoBody}>
+                  Manage property listings, nightly tariffs, and incoming stay reservations.
+                </Text>
+              </View>
+            )}
+
+            {activeRole === "VEHICLE_PROVIDER" && (
+              <View style={styles.infoCard}>
+                <Text style={styles.infoTitle}>Local Vendor Console (0% Launch Fee)</Text>
+                <Text style={styles.infoBody}>
+                  Manage commercial yellow-plate scooters, bikes, cars, and rental enquiries.
+                </Text>
+              </View>
+            )}
           </View>
         )}
       </ScrollView>

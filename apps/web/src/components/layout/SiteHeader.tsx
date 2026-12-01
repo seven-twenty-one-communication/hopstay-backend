@@ -154,11 +154,39 @@ export function SiteHeader({
                   </div>
                   <div className="border-t border-[#E5E9E8] pt-1.5">
                     <Link
+                      href="/wishlist"
+                      onClick={() => setMenuOpen(false)}
+                      className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F7F4EF]"
+                    >
+                      Saved Wishlist
+                    </Link>
+                    <Link
                       href="/trips"
                       onClick={() => setMenuOpen(false)}
                       className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F7F4EF]"
                     >
                       Trips & Travel Passes
+                    </Link>
+                    <Link
+                      href="/host/dashboard"
+                      onClick={() => setMenuOpen(false)}
+                      className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F7F4EF]"
+                    >
+                      Host Partner Portal
+                    </Link>
+                    <Link
+                      href="/vendor/dashboard"
+                      onClick={() => setMenuOpen(false)}
+                      className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F7F4EF]"
+                    >
+                      Local Vendor Portal
+                    </Link>
+                    <Link
+                      href="/admin/moderation"
+                      onClick={() => setMenuOpen(false)}
+                      className="block rounded-[12px] px-3 py-2 text-sm font-medium text-[#172B3A] hover:bg-[#F7F4EF]"
+                    >
+                      Admin Moderation
                     </Link>
                     <Link
                       href="/account"
