@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_DB: travellgo_db
+          POSTGRES_USER: travellgo_user
+          POSTGRES_PASSWORD: ci_db_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U travellgo_user -d travellgo_db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: backend/**/pom.xml
+      - run: mvn -B -f backend/pom.xml verify
+      - name: Verify production profile fails closed without required settings
+        shell: bash
+        run: |
+          set +e
+          env -u DB_URL -u DB_USERNAME -u DB_PASSWORD -u AWS_ACCESS_KEY_ID \
+            -u AWS_SECRET_ACCESS_KEY -u CORS_ALLOWED_ORIGINS -u JWT_SECRET \
+            -u OTP_EMAIL_FROM -u SES_SMTP_HOST -u SES_SMTP_USERNAME -u SES_SMTP_PASSWORD \
+            -u TWOFACTOR_API_KEY -u TWOFACTOR_SENDER_ID -u TWOFACTOR_OTP_TEMPLATE \
+            SPRING_PROFILES_ACTIVE=prod \
+            java -jar backend/app/target/app-1.0.0-SNAPSHOT.jar \
+            > /tmp/prod-config-missing.log 2>&1
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            echo "Production profile started without required configuration."
+            exit 1
+          fi
+          grep -Eq 'DB_URL|Could not resolve placeholder' /tmp/prod-config-missing.log
+      - name: Smoke-test production profile with local service credentials
+        shell: bash
+        env:
+          SPRING_PROFILES_ACTIVE: prod
+          DB_URL: jdbc:postgresql://localhost:5432/travellgo_db
+          DB_USERNAME: travellgo_user
+          DB_PASSWORD: ci_db_password
+          REDIS_HOST: localhost
+          REDIS_PORT: "6379"
+          AWS_ACCESS_KEY_ID: ci_access_key
+          AWS_SECRET_ACCESS_KEY: ci_secret_key
+          JWT_SECRET: ci_only_jwt_secret_for_local_smoke_testing_not_for_deployment_0000000000000000000000000000000000000000
+          CORS_ALLOWED_ORIGINS: https://travelgo.example
+          OTP_EMAIL_FROM: otp@travelgo.example
+          SES_SMTP_HOST: email-smtp.ap-south-1.amazonaws.com
+          SES_SMTP_USERNAME: ci_only_ses_smtp_username
+          SES_SMTP_PASSWORD: ci_only_ses_smtp_password
+          TWOFACTOR_API_KEY: ci_only_2factor_key
+          TWOFACTOR_SENDER_ID: TRVLGO
+          TWOFACTOR_OTP_TEMPLATE: ci_travelgo_template
+        run: |
+          set -euo pipefail
+          java -jar backend/app/target/app-1.0.0-SNAPSHOT.jar > /tmp/travellgo-prod.log 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://localhost:8080/actuator/health; then
+              exit 0
+            fi
+            if ! kill -0 "$app_pid" 2>/dev/null; then
+              cat /tmp/travellgo-prod.log
+              exit 1
+            fi
+            sleep 2
+          done
+          cat /tmp/travellgo-prod.log
+          exit 1
+
+  clients:
+    name: Web and mobile checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.18.0"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run lint:web
+      - run: npm run typecheck:web
+      - run: npm run typecheck:mobile
+      - run: npm run build:web
+      - run: npm run bundle:mobile
+
+  security:
+    name: Dependency and secret scans
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.18.0"
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=moderate
+      - name: Scan for secrets
+        uses: gitleaks/gitleaks-action@v2
