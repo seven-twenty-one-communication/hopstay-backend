@@ -27,7 +27,7 @@ public class VehicleService {
         String sql = """
                 SELECT id, slug, vehicle_type, title, registration_plate, is_commercial_plate,
                        pickup_hub_label, daily_rate_paise, security_deposit_paise,
-                       helmets_included, latitude, longitude
+                       helmets_included, latitude, longitude, image_url
                 FROM veh_listings
                 WHERE status = 'APPROVED'
                   AND is_commercial_plate = TRUE
@@ -50,7 +50,8 @@ public class VehicleService {
                         rs.getLong("security_deposit_paise"),
                         rs.getInt("helmets_included"),
                         rs.getDouble("latitude"),
-                        rs.getDouble("longitude")),
+                        rs.getDouble("longitude"),
+                        rs.getString("image_url")),
                 t, t, t,
                 q, pattern, pattern);
     }

@@ -28,7 +28,8 @@ public final class LocationDtos {
             long startingPricePaise,
             double latitude,
             double longitude,
-            boolean featured) {
+            boolean featured,
+            String imageUrl) {
     }
 
     public record AttractionItem(

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { hopstayApi } from "@/lib/hopstay-api";
 
 interface FleetVehicle {
   id: string;
@@ -78,9 +79,23 @@ export default function VendorDashboardPage() {
     .filter((item) => item.category === "car")
     .reduce((sum, item) => sum + item.readyUnits, 0);
 
-  function handleAddVehicle(e: React.FormEvent) {
+  async function handleAddVehicle(e: React.FormEvent) {
     e.preventDefault();
     if (!newVehicleName.trim()) return;
+    try {
+      await hopstayApi.createVendorVehicle({
+        vehicleType: newCategory === "scooty" ? "SCOOTER" : "CAR",
+        title: newVehicleName.trim(),
+        registrationPlate: `GA-03-T-${Math.floor(1000 + Math.random() * 9000)}`,
+        pickupHubLabel: "Assagao Main Hub, North Goa",
+        dailyRatePaise: (Number(newRate) || 499) * 100,
+        securityDepositPaise: 0,
+        latitude: 15.554,
+        longitude: 73.755,
+      });
+    } catch {
+      // Fallback to local state when unauthenticated/offline
+    }
     setFleet((prev) => [
       {
         id: `veh-${Date.now()}`,

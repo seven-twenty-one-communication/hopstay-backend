@@ -48,7 +48,8 @@ public class SecurityConfig {
                                 "/api/v1/locations/**",
                                 "/api/v1/stays/**",
                                 "/api/v1/rides",
-                                "/api/v1/askme/chat"
+                                "/api/v1/askme/chat",
+                                "/api/v1/explore/**"
                         ).permitAll()
                         .requestMatchers("/api/v1/admin/**")
                         .hasAnyRole("ADMIN_OPS", "ADMIN_FINANCE", "SUPPORT", "SUPER_ADMIN")

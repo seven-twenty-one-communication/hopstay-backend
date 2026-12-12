@@ -26,7 +26,7 @@ public class StayService {
         String sql = """
                 SELECT id, slug, title, property_type, category_label, location_label,
                        base_price_paise, cleaning_fee_paise, max_guests, trust_badge,
-                       rating_avg, review_count, latitude, longitude
+                       rating_avg, review_count, latitude, longitude, image_url
                 FROM prop_properties
                 WHERE status = 'APPROVED'
                   AND max_guests >= ?
@@ -52,7 +52,8 @@ public class StayService {
                         rs.getDouble("rating_avg"),
                         rs.getInt("review_count"),
                         rs.getDouble("latitude"),
-                        rs.getDouble("longitude")),
+                        rs.getDouble("longitude"),
+                        rs.getString("image_url")),
                 minGuests,
                 q, pattern, pattern,
                 cat, cat, cat, cat);
@@ -63,7 +64,7 @@ public class StayService {
                 SELECT id, slug, title, property_type, category_label, location_label,
                        description, base_price_paise, cleaning_fee_paise, max_guests,
                        bedrooms, bathrooms, amenities, house_rules, cancellation_policy,
-                       trust_badge, rating_avg, review_count, latitude, longitude
+                       trust_badge, rating_avg, review_count, latitude, longitude, image_url
                 FROM prop_properties
                 WHERE slug = ? AND status = 'APPROVED'
                 """;
@@ -85,7 +86,8 @@ public class StayService {
                                 rs.getDouble("rating_avg"),
                                 rs.getInt("review_count"),
                                 rs.getDouble("latitude"),
-                                rs.getDouble("longitude")),
+                                rs.getDouble("longitude"),
+                                rs.getString("image_url")),
                         rs.getString("description"),
                         rs.getInt("bedrooms"),
                         rs.getInt("bathrooms"),

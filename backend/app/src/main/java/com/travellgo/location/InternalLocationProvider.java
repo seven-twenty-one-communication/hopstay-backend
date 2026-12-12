@@ -83,7 +83,7 @@ public class InternalLocationProvider implements LocationProvider {
         String sql = """
                 SELECT d.id, d.name, d.slug, c.name AS city_name, s.name AS state_name,
                        d.tagline, d.best_season, d.starting_price_paise,
-                       d.latitude, d.longitude, d.is_featured
+                       d.latitude, d.longitude, d.is_featured, d.image_url
                 FROM loc_destinations d
                 JOIN loc_cities c ON c.id = d.city_id
                 JOIN loc_states s ON s.id = c.state_id
@@ -102,7 +102,8 @@ public class InternalLocationProvider implements LocationProvider {
                 rs.getLong("starting_price_paise"),
                 rs.getDouble("latitude"),
                 rs.getDouble("longitude"),
-                rs.getBoolean("is_featured")));
+                rs.getBoolean("is_featured"),
+                rs.getString("image_url")));
     }
 
     @Override
@@ -110,7 +111,7 @@ public class InternalLocationProvider implements LocationProvider {
         String sql = """
                 SELECT d.id, d.name, d.slug, c.name AS city_name, s.name AS state_name,
                        d.tagline, d.best_season, d.starting_price_paise,
-                       d.latitude, d.longitude, d.is_featured
+                       d.latitude, d.longitude, d.is_featured, d.image_url
                 FROM loc_destinations d
                 JOIN loc_cities c ON c.id = d.city_id
                 JOIN loc_states s ON s.id = c.state_id
@@ -128,7 +129,8 @@ public class InternalLocationProvider implements LocationProvider {
                 rs.getLong("starting_price_paise"),
                 rs.getDouble("latitude"),
                 rs.getDouble("longitude"),
-                rs.getBoolean("is_featured")), slug);
+                rs.getBoolean("is_featured"),
+                rs.getString("image_url")), slug);
 
         if (results.isEmpty()) {
             throw new ResourceNotFoundException("Destination not found: " + slug);

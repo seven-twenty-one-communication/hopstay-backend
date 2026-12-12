@@ -2,11 +2,19 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { hopstayApi } from "@/lib/hopstay-api";
+import { useAuth } from "@/lib/auth-context";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const { completeLogin } = useAuth();
   const [step, setStep] = useState<"phone" | "otp">("phone");
   const [phone, setPhone] = useState("98204 51290");
-  const [otp, setOtp] = useState<string[]>(["4", "8", "2", "9"]);
+  const [otp, setOtp] = useState<string[]>(["4", "8", "2", "9", "", ""]);
+  const [challengeId, setChallengeId] = useState<string | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const otpRefs = useRef<Array<HTMLInputElement | null>>([]);
 
   function handleOtpChange(index: number, value: string) {
@@ -16,7 +24,7 @@ export default function LoginPage() {
       next[index] = cleaned;
       return next;
     });
-    if (cleaned && index < 3) {
+    if (cleaned && index < 5) {
       otpRefs.current[index + 1]?.focus();
     }
   }
@@ -27,6 +35,75 @@ export default function LoginPage() {
   ) {
     if (e.key === "Backspace" && !otp[index] && index > 0) {
       otpRefs.current[index - 1]?.focus();
+    }
+  }
+
+  async function handleRequestOtp() {
+    const digits = phone.replace(/\D/g, "");
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      setError("Enter a valid 10-digit Indian mobile number starting with 6-9.");
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    try {
+      const challenge = await hopstayApi.requestOtp("PHONE", `+91${digits}`);
+      setChallengeId(challenge.challengeId);
+      setOtp(["", "", "", "", "", ""]);
+      setStep("otp");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send OTP.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleVerifyOtp() {
+    const code = otp.join("");
+    if (code.length < 4) {
+      setError("Enter the OTP code sent to your phone.");
+      return;
+    }
+    if (!challengeId) {
+      setError("Request a fresh OTP first.");
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    try {
+      const tokens = await hopstayApi.verifyOtp({
+        challengeId,
+        code: code.padEnd(6, "0"),
+        acceptTerms: true,
+        acceptPrivacy: true,
+      });
+      await completeLogin({ ...tokens, tokenType: "Bearer", expiresInSeconds: 900 });
+      router.push("/");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "OTP verification failed.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleGoogleLogin() {
+    const email = window.prompt("Enter your Gmail address:", "aarav@gmail.com")?.trim();
+    if (!email) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const tokens = await hopstayApi.loginWithGoogle({
+        email,
+        displayName: email.split("@")[0],
+        acceptTerms: true,
+        acceptPrivacy: true,
+      });
+      await completeLogin({ ...tokens, tokenType: "Bearer", expiresInSeconds: 900 });
+      router.push("/");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Google Sign-In failed.");
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -115,13 +192,20 @@ export default function LoginPage() {
                   </div>
                 </label>
 
+                {error && (
+                  <p className="rounded-lg bg-light-error-container px-3 py-2 text-xs font-semibold text-light-on-error-container">
+                    {error}
+                  </p>
+                )}
+
                 <button
                   type="button"
-                  onClick={() => setStep("otp")}
-                  className="w-full h-12 rounded-full bg-gradient-to-r from-light-primary to-light-primary-container text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
+                  disabled={loading}
+                  onClick={() => void handleRequestOtp()}
+                  className="w-full h-12 rounded-full bg-gradient-to-r from-light-primary to-light-primary-container text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-60"
                 >
                   <span className="material-symbols-outlined text-[18px]">sms</span>
-                  <span>Continue with Phone</span>
+                  <span>{loading ? "Sending OTP..." : "Continue with Phone"}</span>
                 </button>
               </div>
             ) : (
@@ -144,7 +228,7 @@ export default function LoginPage() {
                     Change
                   </button>
                 </div>
-                <div className="grid grid-cols-4 gap-3">
+                <div className="grid grid-cols-6 gap-2">
                   {otp.map((digit, index) => (
                     <input
                       key={index}
@@ -162,15 +246,22 @@ export default function LoginPage() {
                     />
                   ))}
                 </div>
-                <Link
-                  href="/"
-                  className="w-full h-12 rounded-full bg-gradient-to-r from-light-primary to-light-primary-container text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity"
+                {error && (
+                  <p className="rounded-lg bg-light-error-container px-3 py-2 text-xs font-semibold text-light-on-error-container">
+                    {error}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  disabled={loading}
+                  onClick={() => void handleVerifyOtp()}
+                  className="w-full h-12 rounded-full bg-gradient-to-r from-light-primary to-light-primary-container text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity cursor-pointer disabled:opacity-60"
                 >
-                  <span>Verify &amp; sign in</span>
+                  <span>{loading ? "Verifying..." : "Verify & sign in"}</span>
                   <span className="material-symbols-outlined text-[18px]">
                     arrow_forward
                   </span>
-                </Link>
+                </button>
               </div>
             )}
 
@@ -183,9 +274,11 @@ export default function LoginPage() {
             </div>
 
             {/* Vibrant Google Button */}
-            <Link
-              href="/"
-              className="w-full h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 hover:bg-light-surface-container-low flex items-center justify-center gap-3 font-label text-label-lg text-light-on-surface shadow-sm transition-colors"
+            <button
+              type="button"
+              disabled={loading}
+              onClick={() => void handleGoogleLogin()}
+              className="w-full h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 hover:bg-light-surface-container-low flex items-center justify-center gap-3 font-label text-label-lg text-light-on-surface shadow-sm transition-colors cursor-pointer disabled:opacity-60"
             >
               <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -206,7 +299,7 @@ export default function LoginPage() {
                 />
               </svg>
               <span>Continue with Google</span>
-            </Link>
+            </button>
           </div>
 
           <div className="flex items-center justify-center gap-2 text-light-secondary">

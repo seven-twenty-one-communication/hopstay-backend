@@ -21,7 +21,8 @@ public final class StayDtos {
             double ratingAvg,
             int reviewCount,
             double latitude,
-            double longitude) {
+            double longitude,
+            String imageUrl) {
     }
 
     public record StayDetail(

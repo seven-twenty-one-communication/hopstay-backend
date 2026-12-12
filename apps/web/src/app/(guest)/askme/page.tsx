@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
+import { hopstayApi } from "@/lib/hopstay-api";
 
 interface RecommendationCard {
   href: string;
@@ -176,6 +177,9 @@ function buildFollowUpTurn(prompt: string, index: number): ConversationTurn {
 export default function AskMePage() {
   const [turns, setTurns] = useState<ConversationTurn[]>(INITIAL_CONVERSATION);
   const [promptInput, setPromptInput] = useState("");
+  const [sessionId, setSessionId] = useState<string | undefined>(undefined);
+  const [sending, setSending] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   function handleStarterClick(title: string) {
@@ -183,12 +187,49 @@ export default function AskMePage() {
     inputRef.current?.focus();
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const trimmed = promptInput.trim();
-    if (!trimmed) return;
-    setTurns((prev) => [...prev, buildFollowUpTurn(trimmed, prev.length + 1)]);
+    if (!trimmed || sending) return;
     setPromptInput("");
+    setSending(true);
+    setErrorMsg(null);
+    try {
+      const res = await hopstayApi.chatAskMe(trimmed, sessionId);
+      setSessionId(res.sessionId);
+      const cards: RecommendationCard[] = res.verifiedInventoryCards.map((c) => ({
+        href: c.canonicalPath || "/",
+        imageUrl:
+          c.cardType === "RIDE"
+            ? "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=80"
+            : c.cardType === "ATTRACTION"
+            ? "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80"
+            : "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80",
+        imageAlt: c.title,
+        badge: `${c.sourceKind === "VERIFIED_INVENTORY" ? "Verified" : "Catalog"} · ${c.cardType}`,
+        badgeTone: c.cardType === "RIDE" ? "secondary" : "primary",
+        title: c.title,
+        meta:
+          c.pricePaise !== null
+            ? `₹${Math.round(c.pricePaise / 100).toLocaleString("en-IN")}`
+            : c.subtitle,
+        isMonoMeta: c.pricePaise !== null,
+      }));
+      setTurns((prev) => [
+        ...prev,
+        {
+          id: `turn-${prev.length + 1}`,
+          userPrompt: trimmed,
+          aiSummary: res.reply,
+          cards: cards.length > 0 ? cards : buildFollowUpTurn(trimmed, prev.length + 1).cards,
+        },
+      ]);
+    } catch {
+      setErrorMsg("Backend offline — showing grounded offline preview.");
+      setTurns((prev) => [...prev, buildFollowUpTurn(trimmed, prev.length + 1)]);
+    } finally {
+      setSending(false);
+    }
   }
 
   return (

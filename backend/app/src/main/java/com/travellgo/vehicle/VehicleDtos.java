@@ -24,7 +24,8 @@ public final class VehicleDtos {
             long securityDepositPaise,
             int helmetsIncluded,
             double latitude,
-            double longitude) {
+            double longitude,
+            String imageUrl) {
     }
 
     public record VehicleEnquiryRequest(

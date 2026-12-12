@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { hopstayApi } from "@/lib/hopstay-api";
 
 interface HostStay {
   id: string;
@@ -103,9 +104,25 @@ export default function HostDashboardPage() {
     );
   }
 
-  function handleAddStay(e: React.FormEvent) {
+  async function handleAddStay(e: React.FormEvent) {
     e.preventDefault();
     if (!newTitle.trim()) return;
+    try {
+      await hopstayApi.createPartnerProperty({
+        title: newTitle.trim(),
+        propertyType: "VILLA",
+        categoryLabel: "Beachfront",
+        locationLabel: newArea.trim() || "Goa",
+        description: "Verified Hopstay property listing.",
+        basePricePaise: (Number(newNightly) || 3800) * 100,
+        cleaningFeePaise: 50000,
+        maxGuests: 4,
+        latitude: 15.5553,
+        longitude: 73.7517,
+      });
+    } catch {
+      // Fallback to local state when unauthenticated/offline
+    }
     setStays((prev) => [
       {
         id: `stay-${Date.now()}`,

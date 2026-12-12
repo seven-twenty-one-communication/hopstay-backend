@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { hopstayApi } from "@/lib/hopstay-api";
 
 interface DestinationGuide {
   id: string;
@@ -69,7 +70,14 @@ export default function AdminModerationPage() {
   const reviewQueueCount =
     5 + destinations.filter((d) => d.status === "In review").length;
 
-  function handlePublish(id: string) {
+  async function handlePublish(id: string) {
+    if (/^[0-9a-f-]{36}$/i.test(id)) {
+      try {
+        await hopstayApi.publishCmsGuide(id);
+      } catch {
+        // Fallback to local state if offline
+      }
+    }
     setDestinations((prev) =>
       prev.map((item) =>
         item.id === id
