@@ -1,208 +1,320 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { FreeMapAdapter } from "@/components/location/FreeMapAdapter";
-import { Badge, Button, Card } from "@/components/ui/Primitives";
-import { formatPaiseToInr } from "@/lib/location-api";
-import { phase4Api, VehicleSummaryDto } from "@/lib/phase4-api";
+import React, { useState } from "react";
+import Link from "next/link";
 
-const VEHICLE_FILTERS = [
-  { id: "ALL", label: "All Rides" },
-  { id: "SCOOTER", label: "Scooters" },
-  { id: "BIKE", label: "Bikes" },
-  { id: "CAR", label: "Self-Drive Cars" },
-  { id: "LOCAL_TRANSPORT", label: "Local Transport" },
-] as const;
+type VehicleType = "scooty" | "car";
+
+const VEHICLE_DATA: Record<
+  VehicleType,
+  {
+    rate: string;
+    subtotal: string;
+    total: string;
+    ctaLabel: string;
+    pickupHub: string;
+    guideText: string;
+  }
+> = {
+  scooty: {
+    rate: "₹499",
+    subtotal: "₹998",
+    total: "₹998",
+    ctaLabel: "Confirm scooty booking",
+    pickupHub: "Assagao Main Lane Hub (250m)",
+    guideText:
+      "Show your DigiLocker driving license at the Assagao Main Lane Hub to unlock in under 2 minutes. Two clean helmets are stored under the seat.",
+  },
+  car: {
+    rate: "₹1,850",
+    subtotal: "₹3,700",
+    total: "₹3,700",
+    ctaLabel: "Confirm car booking",
+    pickupHub: "Madikeri Hub (600m)",
+    guideText:
+      "Show your DigiLocker driving license at the Madikeri Hub to unlock in under 2 minutes. Unlimited kilometers and 24×7 roadside assistance are included.",
+  },
+};
 
 export default function RidesPage() {
-  const [selectedType, setSelectedType] = useState("ALL");
-  const [rides, setRides] = useState<VehicleSummaryDto[]>([]);
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const [selectedRide, setSelectedRide] = useState<VehicleSummaryDto | null>(null);
-  const [pickupDate, setPickupDate] = useState("2026-12-20");
-  const [daysCount, setDaysCount] = useState(2);
-  const [enquirySent, setEnquirySent] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    void phase4Api.listRides(selectedType).then((data) => {
-      if (active) setRides(data);
-    });
-    return () => {
-      active = false;
-    };
-  }, [selectedType]);
-
-  async function handleEnquire(e: React.FormEvent) {
-    e.preventDefault();
-    if (!selectedRide) return;
-    await phase4Api.enquireRide(selectedRide.id, { pickupDate, daysCount });
-    setEnquirySent(true);
-  }
+  const [selectedVehicle, setSelectedVehicle] = useState<VehicleType>("scooty");
+  const activeData = VEHICLE_DATA[selectedVehicle];
 
   return (
-    <div className="min-h-screen bg-[#F7F4EF]">
-      <SiteHeader activePillar="rides" />
+    <div className="min-h-screen w-full bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
+      {/* Web Header */}
+      <header className="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant">
+        <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              aria-label="Back to discovery"
+              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low"
+            >
+              <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+            </Link>
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+                <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+                  explore
+                </span>
+              </span>
+              <span className="font-headline text-headline-sm text-light-on-surface">Hopstay</span>
+            </Link>
+          </div>
 
-      <main className="mx-auto max-w-[1360px] px-5 py-8 md:px-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <Badge tone="success">0% Initial Vendor Commission · Commercial Yellow-Plate</Badge>
-            <h1 className="mt-2 font-serif text-3xl font-bold text-[#172B3A]">
-              Local Rides & Commercial Rentals
+          <nav aria-label="Global actions" className="flex items-center gap-4 shrink-0">
+            <Link
+              href="/"
+              className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface"
+            >
+              Stays
+            </Link>
+            <Link
+              href="/trips"
+              className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface"
+            >
+              Trips
+            </Link>
+            <Link
+              href="/askme"
+              className="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-light-tertiary px-4 text-light-on-tertiary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary-container"
+            >
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                auto_awesome
+              </span>
+              <span>Ask Me</span>
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      {/* Main Focused Rental Flow */}
+      <main className="max-w-6xl w-full mx-auto px-8 py-8 flex flex-col gap-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <h1 className="font-headline text-headline-lg text-light-on-surface">
+              Book a nearby scooty or car
             </h1>
-            <p className="text-sm text-[#5B6A74]">
-              Verified scooties, motorcycles, self-drive cars, and local shuttles near your stay.
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              Standalone vehicle rental—no stay booking required.
             </p>
           </div>
-        </div>
 
-        <div className="mb-6 flex flex-wrap gap-2">
-          {VEHICLE_FILTERS.map((f) => (
+          <div className="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low p-1 border border-light-outline-variant">
             <button
-              key={f.id}
               type="button"
-              onClick={() => setSelectedType(f.id)}
-              className={`rounded-full border px-4 py-2 text-xs font-semibold transition cursor-pointer ${
-                selectedType === f.id
-                  ? "border-[#172B3A] bg-[#172B3A] text-white"
-                  : "border-[#D7DDD9] bg-white text-[#2C4558]"
+              onClick={() => setSelectedVehicle("scooty")}
+              aria-pressed={selectedVehicle === "scooty"}
+              className={`web-veh-tab inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-lg cursor-pointer transition-colors duration-state-change ease-state-change ${
+                selectedVehicle === "scooty"
+                  ? "bg-light-secondary text-light-on-secondary"
+                  : "text-light-on-surface-variant hover:text-light-on-surface"
               }`}
             >
-              {f.label}
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                two_wheeler
+              </span>
+              <span>Scooties</span>
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => setSelectedVehicle("car")}
+              aria-pressed={selectedVehicle === "car"}
+              className={`web-veh-tab inline-flex items-center gap-2 rounded-full px-4 py-2 font-label text-label-lg cursor-pointer transition-colors duration-state-change ease-state-change ${
+                selectedVehicle === "car"
+                  ? "bg-light-secondary text-light-on-secondary"
+                  : "text-light-on-surface-variant hover:text-light-on-surface"
+              }`}
+            >
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                directions_car
+              </span>
+              <span>Cars</span>
+            </button>
+          </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {rides.map((ride) => (
-              <div key={ride.id} onMouseEnter={() => setActiveId(ride.id)}>
-                <Card
-                  className={`p-5 transition ${
-                    activeId === ride.id ? "ring-2 ring-[#F36B45]" : ""
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <Badge tone="success">Commercial Plate</Badge>
-                    <span className="text-[11px] font-bold text-[#5B6A74]">
-                      {ride.registrationPlate}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-3 text-base font-bold text-[#172B3A]">
-                    {ride.title}
-                  </h2>
-                  <p className="mt-1 text-xs text-[#5B6A74]">
-                    Pickup: {ride.pickupHubLabel}
-                  </p>
-
-                  <div className="mt-4 flex items-center justify-between border-t border-[#E5E9E8] pt-3">
-                    <div>
-                      <p className="text-base font-bold text-[#172B3A] tabular-nums">
-                        {formatPaiseToInr(ride.dailyRatePaise)}
-                        <span className="text-xs font-normal text-[#5B6A74]">
-                          {" "}
-                          / day
-                        </span>
-                      </p>
-                      <p className="text-[11px] text-[#5B6A74]">
-                        Refundable deposit:{" "}
-                        {formatPaiseToInr(ride.securityDepositPaise)}
-                      </p>
-                    </div>
-                    <Button
-                      onClick={() => {
-                        setSelectedRide(ride);
-                        setEnquirySent(false);
-                      }}
-                      className="text-xs"
-                    >
-                      Enquire
-                    </Button>
-                  </div>
-                </Card>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Vehicle Details & Pickup */}
+          <div className="lg:col-span-7 flex flex-col gap-6">
+            <section
+              id="web-veh-scooty"
+              hidden={selectedVehicle !== "scooty"}
+              className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden"
+            >
+              <div className="aspect-[4/3] w-full bg-light-surface-container">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrCHlTlao7U3oLOhnm3xJm6XJ-CWCahOnnsi6qbmv2Bu6MVVcXo0vh6DJW-R_SJ7oVjUB2zUqGVJkEkQtZfKzXFnuadWGGXIhqjpCxQf6NCo-mqsk7QXAINjtUz1y_WbrVHTkChBY4SigfxVDr2k4m4Qlxe4cwab_xP5FAREqPxdF1O1S0bz4Q6FM0pB2WugwAXI2BaeqoVuCRJNFPF7RyVwIWsOfry61fu0_J5wRg_PoaobL4mV5Q33_HYC-Pgk"
+                  alt="Honda Activa 6G parked on sunlit coastal lane"
+                  className="w-full h-full object-cover"
+                />
               </div>
-            ))}
-          </div>
-
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <FreeMapAdapter
-              markers={rides.map((r) => ({
-                id: r.id,
-                title: r.title,
-                subtitle: r.pickupHubLabel,
-                pricePaise: r.dailyRatePaise,
-                latitude: r.latitude,
-                longitude: r.longitude,
-              }))}
-              activeId={activeId}
-              onSelect={setActiveId}
-            />
-          </div>
-        </div>
-
-        {/* Enquiry Modal */}
-        {selectedRide && (
-          <div className="fixed inset-0 z-50 grid place-items-center bg-[#172B3A]/50 p-4">
-            <Card className="w-full max-w-[440px] rounded-[24px] p-6">
-              <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold text-[#172B3A]">
-                  Send Rental Enquiry
+              <div className="p-6 flex flex-col gap-2">
+                <span className="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">
+                  250m from Assagao stays
+                </span>
+                <h2 className="font-headline text-headline-md text-light-on-surface mt-1">
+                  Honda Activa 6G
                 </h2>
-                <button
-                  type="button"
-                  onClick={() => setSelectedRide(null)}
-                  className="text-xs font-bold text-[#F36B45] cursor-pointer"
-                >
-                  Close
-                </button>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  2 ISI helmets included · Automatic transmission · Full tank at pickup · Zero
+                  security deposit
+                </p>
               </div>
-              <p className="mt-1 text-xs text-[#5B6A74]">
-                {selectedRide.title} · {selectedRide.pickupHubLabel}
-              </p>
+            </section>
 
-              {enquirySent ? (
-                <div className="mt-5 rounded-[16px] bg-[#2E7D5B]/10 p-4 text-xs font-semibold text-[#2E7D5B]">
-                  Enquiry submitted! The commercial vendor will confirm availability for{" "}
-                  {pickupDate} ({daysCount} days).
-                </div>
-              ) : (
-                <form onSubmit={handleEnquire} className="mt-4 space-y-4">
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase text-[#5B6A74]">
-                      Pickup Date
-                    </label>
-                    <input
-                      type="date"
-                      value={pickupDate}
-                      onChange={(e) => setPickupDate(e.target.value)}
-                      className="mt-1 w-full rounded-[12px] border border-[#D7DDD9] px-3 py-2 text-sm"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase text-[#5B6A74]">
-                      Rental Days
-                    </label>
-                    <input
-                      type="number"
-                      min={1}
-                      max={30}
-                      value={daysCount}
-                      onChange={(e) => setDaysCount(Number(e.target.value))}
-                      className="mt-1 w-full rounded-[12px] border border-[#D7DDD9] px-3 py-2 text-sm"
-                    />
-                  </div>
-                  <Button type="submit" className="w-full">
-                    Submit Enquiry ({formatPaiseToInr(selectedRide.dailyRatePaise * daysCount)})
-                  </Button>
-                </form>
-              )}
-            </Card>
+            <section
+              id="web-veh-car"
+              hidden={selectedVehicle !== "car"}
+              className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden"
+            >
+              <div className="aspect-[4/3] w-full bg-light-surface-container">
+                <img
+                  src="https://lh3.googleusercontent.com/aida/ALJJyrCS99gkNOhIXXQg1OUEFgJ5ESVeZRaR-3i2FXuZKx9QGlHtx7JSarmNorI1ovlaOrljWE4EAm7EgHfWs8B71ZeI8PqjKN7dlzvEjnwIh_uxeraYpF0a2vuaKZW1grMl6NtgZ3C9C9gb1TUjsUyz-jLVEnuD0KPmQTw1afWH1yzWAsk4LOE1YpULci-SFCZYlTyJWJ9QMPSOgOtdDQpvXg_l_WOxkE9jQQZofxexLOlKLm8I7N2IFmSw6g"
+                  alt="Compact silver hill SUV"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-6 flex flex-col gap-2">
+                <span className="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">
+                  600m from Madikeri hub
+                </span>
+                <h2 className="font-headline text-headline-md text-light-on-surface mt-1">
+                  Compact Hill SUV
+                </h2>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  5 seats · Automatic transmission · Unlimited kilometers · Roadside assistance
+                  included
+                </p>
+              </div>
+            </section>
+
+            {/* AI License & Route Tip */}
+            <section className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-start gap-3">
+              <span
+                className="material-symbols-outlined text-[22px] text-light-tertiary shrink-0 mt-0.5"
+                aria-hidden="true"
+              >
+                auto_awesome
+              </span>
+              <div className="flex flex-col gap-1">
+                <h3 className="font-title text-title-md text-light-on-surface">
+                  Hopstay AI Pickup Guide
+                </h3>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  {activeData.guideText}
+                </p>
+              </div>
+            </section>
           </div>
-        )}
+
+          {/* Right Column: Standalone Rental Summary */}
+          <aside className="lg:col-span-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5 sticky top-24">
+            <div className="flex items-baseline justify-between gap-2">
+              <p
+                id="web-veh-rate"
+                className="font-headline text-headline-md text-light-on-surface tabular-nums"
+              >
+                {activeData.rate}{" "}
+                <span className="font-body text-body-md text-light-on-surface-variant">/ day</span>
+              </p>
+              <span className="font-label text-label-md text-light-secondary">
+                Instant pickup
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+              <div className="p-3 border-r border-b border-light-outline-variant">
+                <span className="block font-label text-label-md text-light-on-surface-variant">
+                  Pickup
+                </span>
+                <span className="font-body text-body-md text-light-on-surface tabular-nums">
+                  12 Dec, 09:00
+                </span>
+              </div>
+              <div className="p-3 border-b border-light-outline-variant">
+                <span className="block font-label text-label-md text-light-on-surface-variant">
+                  Drop-off
+                </span>
+                <span className="font-body text-body-md text-light-on-surface tabular-nums">
+                  14 Dec, 18:00
+                </span>
+              </div>
+              <div className="col-span-2 p-3">
+                <span className="block font-label text-label-md text-light-on-surface-variant">
+                  Pickup hub
+                </span>
+                <span className="font-body text-body-md text-light-on-surface">
+                  {activeData.pickupHub}
+                </span>
+              </div>
+            </div>
+
+            <Link
+              href="/checkout/demo-booking?mode=ride"
+              id="web-veh-cta"
+              className="w-full inline-flex items-center justify-center rounded-full bg-light-secondary px-6 py-3.5 text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90"
+            >
+              <span>{activeData.ctaLabel}</span>
+            </Link>
+
+            <div className="flex flex-col gap-2 pt-3 border-t border-light-outline-variant">
+              <div className="flex items-center justify-between">
+                <span className="font-body text-body-md text-light-on-surface-variant">
+                  2 days rental
+                </span>
+                <span
+                  id="web-veh-subtotal"
+                  className="font-mono text-mono-md text-light-on-surface tabular-nums"
+                >
+                  {activeData.subtotal}
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="font-body text-body-md text-light-on-surface-variant">
+                  Helmets &amp; roadside cover
+                </span>
+                <span className="font-mono text-mono-md text-light-secondary tabular-nums">
+                  Included
+                </span>
+              </div>
+              <div className="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                <span className="font-title text-title-md text-light-on-surface">Total</span>
+                <span
+                  id="web-veh-total"
+                  className="font-mono text-mono-md text-light-on-surface tabular-nums"
+                >
+                  {activeData.total}
+                </span>
+              </div>
+            </div>
+          </aside>
+        </div>
       </main>
+
+      {/* Footer */}
+      <footer className="mt-auto border-t border-light-outline-variant bg-light-surface-container-low">
+        <div className="max-w-7xl mx-auto px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+          <p className="font-body text-body-sm text-light-on-surface-variant">
+            Hopstay · Stays, nearby scooties &amp; cars, and AI trip planning
+          </p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/"
+              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface"
+            >
+              Explore Stays
+            </Link>
+            <Link
+              href="/stays/casa-mariposa-baga"
+              className="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface"
+            >
+              Stay Detail
+            </Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

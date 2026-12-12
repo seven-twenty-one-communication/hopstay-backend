@@ -1,214 +1,617 @@
 "use client";
 
 import React, { useState } from "react";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { Badge, Button, Card } from "@/components/ui/Primitives";
-import { getStoredSession } from "@/lib/api";
+import Link from "next/link";
 
-const API_BASE =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080/api/v1";
-
-interface VendorFleetItem {
+interface FleetVehicle {
   id: string;
-  title: string;
-  vehicleType: string;
-  registrationPlate: string;
-  dailyInr: number;
-  status: string;
+  vehicle: string;
+  category: "scooty" | "car";
+  typeLabel: string;
+  readyUnits: number;
+  totalUnits: number;
+  dailyRateInr: number;
+  checklist: string;
 }
 
+const INITIAL_FLEET: FleetVehicle[] = [
+  {
+    id: "veh-1",
+    vehicle: "Honda Activa 6G",
+    category: "scooty",
+    typeLabel: "Scooty · Automatic",
+    readyUnits: 8,
+    totalUnits: 12,
+    dailyRateInr: 499,
+    checklist: "2 helmets + full tank",
+  },
+  {
+    id: "veh-2",
+    vehicle: "TVS Jupiter 125",
+    category: "scooty",
+    typeLabel: "Scooty · Automatic",
+    readyUnits: 4,
+    totalUnits: 6,
+    dailyRateInr: 549,
+    checklist: "2 helmets + full tank",
+  },
+  {
+    id: "veh-3",
+    vehicle: "Compact Hill SUV",
+    category: "car",
+    typeLabel: "Car · 5 seats",
+    readyUnits: 2,
+    totalUnits: 4,
+    dailyRateInr: 1850,
+    checklist: "Inspected today",
+  },
+  {
+    id: "veh-4",
+    vehicle: "Swift Automatic",
+    category: "car",
+    typeLabel: "Car · 5 seats",
+    readyUnits: 2,
+    totalUnits: 3,
+    dailyRateInr: 1450,
+    checklist: "Inspected today",
+  },
+];
+
 export default function VendorDashboardPage() {
-  const [vehicleType, setVehicleType] = useState("SCOOTER");
-  const [title, setTitle] = useState("");
-  const [registrationPlate, setRegistrationPlate] = useState("");
-  const [pickupHubLabel, setPickupHubLabel] = useState("Baga Main Stand, Goa");
-  const [dailyInr, setDailyInr] = useState(450);
-  const [fleet, setFleet] = useState<VendorFleetItem[]>([
-    {
-      id: "veh-1",
-      title: "Honda Activa 6G",
-      vehicleType: "SCOOTER",
-      registrationPlate: "GA-03-T-4821",
-      dailyInr: 450,
-      status: "APPROVED",
-    },
-  ]);
-  const [msg, setMsg] = useState<string | null>(null);
+  const [activeNav, setActiveNav] = useState<
+    "fleet" | "pickups" | "checklist" | "payouts"
+  >("fleet");
+  const [fleet, setFleet] = useState<FleetVehicle[]>(INITIAL_FLEET);
+  const [pickupHandedOver, setPickupHandedOver] = useState(false);
+  const [returnCompleted, setReturnCompleted] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(false);
 
-  async function handleAddVehicle(e: React.FormEvent) {
+  const [newVehicleName, setNewVehicleName] = useState("");
+  const [newCategory, setNewCategory] = useState<"scooty" | "car">("scooty");
+  const [newUnits, setNewUnits] = useState(4);
+  const [newRate, setNewRate] = useState(550);
+
+  const scootiesReady = fleet
+    .filter((item) => item.category === "scooty")
+    .reduce((sum, item) => sum + item.readyUnits, 0);
+  const carsReady = fleet
+    .filter((item) => item.category === "car")
+    .reduce((sum, item) => sum + item.readyUnits, 0);
+
+  function handleAddVehicle(e: React.FormEvent) {
     e.preventDefault();
-    if (!title.trim() || !registrationPlate.trim()) return;
-
-    const session = getStoredSession();
-    if (session?.accessToken) {
-      try {
-        await fetch(`${API_BASE}/vendor/vehicles`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session.accessToken}`,
-          },
-          body: JSON.stringify({
-            vehicleType,
-            title,
-            registrationPlate,
-            pickupHubLabel,
-            dailyRatePaise: dailyInr * 100,
-            securityDepositPaise: 100000,
-            latitude: 15.554,
-            longitude: 73.755,
-          }),
-        });
-      } catch {
-        // Preview fallback
-      }
-    }
-
+    if (!newVehicleName.trim()) return;
     setFleet((prev) => [
       {
         id: `veh-${Date.now()}`,
-        title,
-        vehicleType,
-        registrationPlate: registrationPlate.toUpperCase(),
-        dailyInr,
-        status: "DRAFT (PENDING PERMIT CHECK)",
+        vehicle: newVehicleName.trim(),
+        category: newCategory,
+        typeLabel:
+          newCategory === "scooty" ? "Scooty · Automatic" : "Car · 5 seats",
+        readyUnits: Number(newUnits) || 1,
+        totalUnits: Number(newUnits) || 1,
+        dailyRateInr: Number(newRate) || 499,
+        checklist:
+          newCategory === "scooty"
+            ? "2 helmets + full tank"
+            : "Inspected today",
       },
       ...prev,
     ]);
-    setTitle("");
-    setRegistrationPlate("");
-    setMsg("Commercial vehicle submitted (₹0 listing fee · 0% initial commission).");
+    setNewVehicleName("");
+    setShowAddModal(false);
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F4EF]">
-      <SiteHeader activePillar="rides" />
+    <div className="min-h-screen w-full bg-light-surface flex flex-col md:flex-row">
+      {/* Sidebar */}
+      <aside className="w-full md:w-64 md:min-h-screen shrink-0 bg-light-surface-container-low border-b md:border-b-0 md:border-r border-light-outline-variant p-6 flex flex-col justify-between gap-8">
+        <div className="flex flex-col gap-8">
+          <Link href="/" className="flex items-center gap-2.5">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary">
+              <span
+                className="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+              >
+                two_wheeler
+              </span>
+            </span>
+            <div className="flex flex-col">
+              <span
+                data-design-text-token="title-md"
+                className="font-title text-title-md text-light-on-surface"
+              >
+                Hopstay Rides
+              </span>
+              <span
+                data-design-text-token="body-sm"
+                className="font-body text-body-sm text-light-on-surface-variant"
+              >
+                Assagao Main Hub
+              </span>
+            </div>
+          </Link>
 
-      <main className="mx-auto max-w-[1100px] px-5 py-8 md:px-8">
-        <div className="mb-6">
-          <Badge tone="success">
-            Local Vendor Portal · Free Initial Listing & 0% Initial Commission
-          </Badge>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-[#172B3A]">
-            Local Rental Vendor Console
-          </h1>
-          <p className="text-xs text-[#5B6A74]">
-            Separate onboarding for scooters, bikes, cars & local transport. Free initial onboarding is an initial launch policy, not permanent.
-          </p>
+          <nav
+            aria-label="Rental provider navigation"
+            className="flex flex-col gap-1.5"
+          >
+            <a
+              href="#fleet"
+              onClick={() => setActiveNav("fleet")}
+              className={`flex items-center gap-3 rounded-full px-4 py-2.5 font-label text-label-lg transition-colors ${
+                activeNav === "fleet"
+                  ? "bg-light-secondary text-light-on-secondary"
+                  : "text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"
+              }`}
+            >
+              <span
+                className="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+              >
+                garage
+              </span>
+              <span data-design-text-token="label-lg">Fleet overview</span>
+            </a>
+            <a
+              href="#pickups"
+              onClick={() => setActiveNav("pickups")}
+              className={`flex items-center gap-3 rounded-full px-4 py-2.5 font-label text-label-lg transition-colors ${
+                activeNav === "pickups"
+                  ? "bg-light-secondary text-light-on-secondary"
+                  : "text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"
+              }`}
+            >
+              <span
+                className="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+              >
+                key
+              </span>
+              <span data-design-text-token="label-lg">
+                Pickups &amp; returns
+              </span>
+            </a>
+            <a
+              href="#checklist"
+              onClick={() => setActiveNav("checklist")}
+              className={`flex items-center gap-3 rounded-full px-4 py-2.5 font-label text-label-lg transition-colors ${
+                activeNav === "checklist"
+                  ? "bg-light-secondary text-light-on-secondary"
+                  : "text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"
+              }`}
+            >
+              <span
+                className="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+              >
+                fact_check
+              </span>
+              <span data-design-text-token="label-lg">Helmet &amp; fuel</span>
+            </a>
+            <a
+              href="#payouts"
+              onClick={() => setActiveNav("payouts")}
+              className={`flex items-center gap-3 rounded-full px-4 py-2.5 font-label text-label-lg transition-colors ${
+                activeNav === "payouts"
+                  ? "bg-light-secondary text-light-on-secondary"
+                  : "text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface"
+              }`}
+            >
+              <span
+                className="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+              >
+                payments
+              </span>
+              <span data-design-text-token="label-lg">Earnings</span>
+            </a>
+          </nav>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
-          <Card className="rounded-[24px] p-6">
-            <h2 className="text-lg font-bold text-[#172B3A]">
-              Add Commercial Vehicle (Free Listing)
-            </h2>
-            <form onSubmit={handleAddVehicle} className="mt-4 space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#5B6A74]">
-                    Vehicle Type
-                  </label>
-                  <select
-                    value={vehicleType}
-                    onChange={(e) => setVehicleType(e.target.value)}
-                    className="mt-1 w-full rounded-[12px] border border-[#D7DDD9] bg-white px-3 py-2 text-sm"
-                  >
-                    <option value="SCOOTER">Scooter / Scooty</option>
-                    <option value="BIKE">Motorcycle</option>
-                    <option value="CAR">Self-Drive Car</option>
-                    <option value="LOCAL_TRANSPORT">Local Transport</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#5B6A74]">
-                    Daily Rate (₹)
-                  </label>
-                  <input
-                    type="number"
-                    min={200}
-                    value={dailyInr}
-                    onChange={(e) => setDailyInr(Number(e.target.value))}
-                    className="mt-1 w-full rounded-[12px] border border-[#D7DDD9] px-3 py-2 text-sm"
-                  />
-                </div>
-              </div>
+        <Link
+          href="/rides"
+          className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-1 hover:bg-light-surface-container transition-colors"
+        >
+          <span
+            data-design-text-token="label-md"
+            className="font-label text-label-md text-light-secondary"
+          >
+            Hub distance
+          </span>
+          <p
+            data-design-text-token="body-sm"
+            className="font-body text-body-sm text-light-on-surface-variant"
+          >
+            250m from Laterite Garden Villa · 14 stays within 500m
+          </p>
+        </Link>
+      </aside>
 
+      {/* Main Content */}
+      <main className="flex-1 p-6 md:p-8 flex flex-col gap-8">
+        {/* Header */}
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <h1
+              data-design-text-token="headline-lg"
+              className="font-headline text-headline-lg text-light-on-surface"
+            >
+              Scooty &amp; Car Provider Portal
+            </h1>
+            <p
+              data-design-text-token="body-md"
+              className="font-body text-body-md text-light-on-surface-variant"
+            >
+              Track fleet availability, daily rates, DigiLocker KYC handovers,
+              and hub earnings.
+            </p>
+          </div>
+          <button
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            onClick={() => setShowAddModal(true)}
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-light-secondary px-5 py-2.5 text-light-on-secondary font-label text-label-lg hover:opacity-90 cursor-pointer"
+          >
+            <span
+              className="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+            >
+              add
+            </span>
+            <span data-design-text-token="label-lg">Add vehicle</span>
+          </button>
+        </header>
+
+        {/* KPI Cards */}
+        <section
+          id="payouts"
+          aria-label="Fleet metrics"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+        >
+          <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-1">
+            <span
+              data-design-text-token="label-md"
+              className="font-label text-label-md text-light-on-surface-variant"
+            >
+              On road today
+            </span>
+            <span
+              data-design-text-token="headline-md"
+              className="font-headline text-headline-md text-light-on-surface tabular-nums"
+            >
+              {18 + (pickupHandedOver ? 1 : 0) - (returnCompleted ? 1 : 0)}
+            </span>
+          </div>
+          <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-1">
+            <span
+              data-design-text-token="label-md"
+              className="font-label text-label-md text-light-on-surface-variant"
+            >
+              Scooties ready
+            </span>
+            <span
+              data-design-text-token="headline-md"
+              className="font-headline text-headline-md text-light-secondary tabular-nums"
+            >
+              {scootiesReady}
+            </span>
+          </div>
+          <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-1">
+            <span
+              data-design-text-token="label-md"
+              className="font-label text-label-md text-light-on-surface-variant"
+            >
+              Cars ready
+            </span>
+            <span
+              data-design-text-token="headline-md"
+              className="font-headline text-headline-md text-light-secondary tabular-nums"
+            >
+              {carsReady}
+            </span>
+          </div>
+          <div className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-1">
+            <span
+              data-design-text-token="label-md"
+              className="font-label text-label-md text-light-on-surface-variant"
+            >
+              Weekly payout
+            </span>
+            <span
+              data-design-text-token="headline-md"
+              className="font-headline text-headline-md text-light-on-surface tabular-nums"
+            >
+              ₹38,450
+            </span>
+          </div>
+        </section>
+
+        {/* Fleet Inventory Table */}
+        <section
+          id="fleet"
+          className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden"
+        >
+          <div className="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between">
+            <h2
+              data-design-text-token="headline-sm"
+              className="font-headline text-headline-sm text-light-on-surface"
+            >
+              Fleet &amp; daily rates
+            </h2>
+            <span
+              id="checklist"
+              data-design-text-token="body-sm"
+              className="font-body text-body-sm text-light-on-surface-variant"
+            >
+              {fleet.length} vehicle models
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th className="px-6 py-3 font-label text-label-md text-light-on-surface-variant">
+                    Vehicle
+                  </th>
+                  <th className="px-6 py-3 font-label text-label-md text-light-on-surface-variant">
+                    Type
+                  </th>
+                  <th className="px-6 py-3 font-label text-label-md text-light-on-surface-variant">
+                    Units ready
+                  </th>
+                  <th className="px-6 py-3 font-label text-label-md text-light-on-surface-variant">
+                    Daily rate
+                  </th>
+                  <th className="px-6 py-3 font-label text-label-md text-light-on-surface-variant">
+                    Checklist
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-light-outline-variant">
+                {fleet.map((item) => (
+                  <tr key={item.id}>
+                    <td className="px-6 py-4 font-title text-title-md text-light-on-surface">
+                      {item.vehicle}
+                    </td>
+                    <td className="px-6 py-4 font-body text-body-md text-light-on-surface-variant">
+                      {item.typeLabel}
+                    </td>
+                    <td className="px-6 py-4 font-mono text-mono-sm text-light-on-surface tabular-nums">
+                      {item.readyUnits} / {item.totalUnits}
+                    </td>
+                    <td className="px-6 py-4 font-mono text-mono-sm text-light-on-surface tabular-nums">
+                      ₹{item.dailyRateInr.toLocaleString("en-IN")}
+                    </td>
+                    <td className="px-6 py-4">
+                      <span className="rounded-full bg-light-secondary-container px-3 py-1 font-label text-label-md text-light-on-secondary-container">
+                        {item.checklist}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Today's Pickups & Returns */}
+        <section
+          id="pickups"
+          className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4"
+        >
+          <div className="flex items-baseline justify-between gap-2">
+            <h2
+              data-design-text-token="headline-sm"
+              className="font-headline text-headline-sm text-light-on-surface"
+            >
+              Today&apos;s pickups &amp; returns
+            </h2>
+            <span
+              data-design-text-token="body-sm"
+              className="font-body text-body-sm text-light-on-surface-variant"
+            >
+              DigiLocker KYC verified
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded bg-light-surface-container-low border border-light-outline-variant p-4 flex items-center justify-between gap-3">
               <div>
-                <label className="block text-[10px] font-bold uppercase text-[#5B6A74]">
-                  Vehicle Model / Title
+                <span
+                  data-design-text-token="label-md"
+                  className="font-label text-label-md text-light-secondary"
+                >
+                  Pickup · 09:00 AM
+                </span>
+                <h3
+                  data-design-text-token="title-md"
+                  className="font-title text-title-md text-light-on-surface"
+                >
+                  Arjun Verma — Honda Activa 6G
+                </h3>
+                <p
+                  data-design-text-token="body-sm"
+                  className="font-body text-body-sm text-light-on-surface-variant"
+                >
+                  {pickupHandedOver
+                    ? "Keys handed over · 2 days (₹998)"
+                    : "DL Verified · 2 days (₹998)"}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPickupHandedOver((prev) => !prev)}
+                className={`rounded-full px-4 py-2 font-label text-label-md shrink-0 cursor-pointer transition-colors ${
+                  pickupHandedOver
+                    ? "bg-light-secondary-container text-light-on-secondary-container"
+                    : "bg-light-secondary text-light-on-secondary hover:opacity-90"
+                }`}
+              >
+                {pickupHandedOver ? "Handed over" : "Hand over keys"}
+              </button>
+            </div>
+            <div className="rounded bg-light-surface-container-low border border-light-outline-variant p-4 flex items-center justify-between gap-3">
+              <div>
+                <span
+                  data-design-text-token="label-md"
+                  className="font-label text-label-md text-light-primary"
+                >
+                  Return · 06:00 PM
+                </span>
+                <h3
+                  data-design-text-token="title-md"
+                  className="font-title text-title-md text-light-on-surface"
+                >
+                  Sneha Patel — Compact Hill SUV
+                </h3>
+                <p
+                  data-design-text-token="body-sm"
+                  className="font-body text-body-sm text-light-on-surface-variant"
+                >
+                  {returnCompleted
+                    ? "Fuel check passed · 3 days (₹5,550)"
+                    : "Fuel check pending · 3 days (₹5,550)"}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReturnCompleted((prev) => !prev)}
+                className={`rounded-full px-4 py-2 font-label text-label-md shrink-0 cursor-pointer transition-colors ${
+                  returnCompleted
+                    ? "bg-light-secondary-container text-light-on-secondary-container"
+                    : "bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container"
+                }`}
+              >
+                {returnCompleted ? "Returned" : "Complete return"}
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Add Vehicle Modal */}
+      {showAddModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="add-vehicle-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+        >
+          <div className="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5 shadow-xl">
+            <div className="flex items-center justify-between">
+              <h2
+                id="add-vehicle-title"
+                className="font-headline text-headline-sm text-light-on-surface"
+              >
+                Add vehicle to fleet
+              </h2>
+              <button
+                type="button"
+                onClick={() => setShowAddModal(false)}
+                aria-label="Close modal"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-light-surface-container text-light-on-surface-variant cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[20px]">
+                  close
+                </span>
+              </button>
+            </div>
+
+            <form onSubmit={handleAddVehicle} className="flex flex-col gap-4">
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="veh-name"
+                  className="font-label text-label-md text-light-on-surface"
+                >
+                  Vehicle model
                 </label>
                 <input
+                  id="veh-name"
                   type="text"
                   required
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
+                  value={newVehicleName}
+                  onChange={(e) => setNewVehicleName(e.target.value)}
                   placeholder="e.g., Suzuki Access 125"
-                  className="mt-1 w-full rounded-[12px] border border-[#D7DDD9] px-3.5 py-2 text-sm"
+                  className="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-secondary"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#5B6A74]">
-                    Commercial Plate No.
+              <div className="grid grid-cols-3 gap-3">
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="veh-cat"
+                    className="font-label text-label-md text-light-on-surface"
+                  >
+                    Category
+                  </label>
+                  <select
+                    id="veh-cat"
+                    value={newCategory}
+                    onChange={(e) =>
+                      setNewCategory(e.target.value as "scooty" | "car")
+                    }
+                    className="rounded border border-light-outline-variant bg-light-surface px-2.5 py-2 font-body text-body-md text-light-on-surface focus:outline-none focus:border-light-secondary"
+                  >
+                    <option value="scooty">Scooty</option>
+                    <option value="car">Car</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="veh-units"
+                    className="font-label text-label-md text-light-on-surface"
+                  >
+                    Units
                   </label>
                   <input
-                    type="text"
-                    required
-                    value={registrationPlate}
-                    onChange={(e) => setRegistrationPlate(e.target.value)}
-                    placeholder="GA-03-T-9102"
-                    className="mt-1 w-full rounded-[12px] border border-[#D7DDD9] px-3 py-2 text-sm uppercase"
+                    id="veh-units"
+                    type="number"
+                    min={1}
+                    max={50}
+                    value={newUnits}
+                    onChange={(e) => setNewUnits(Number(e.target.value))}
+                    className="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-md text-light-on-surface focus:outline-none focus:border-light-secondary"
                   />
                 </div>
-                <div>
-                  <label className="block text-[10px] font-bold uppercase text-[#5B6A74]">
-                    Pickup Hub
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="veh-rate"
+                    className="font-label text-label-md text-light-on-surface"
+                  >
+                    Rate (₹)
                   </label>
                   <input
-                    type="text"
-                    value={pickupHubLabel}
-                    onChange={(e) => setPickupHubLabel(e.target.value)}
-                    className="mt-1 w-full rounded-[12px] border border-[#D7DDD9] px-3 py-2 text-sm"
+                    id="veh-rate"
+                    type="number"
+                    min={200}
+                    value={newRate}
+                    onChange={(e) => setNewRate(Number(e.target.value))}
+                    className="rounded border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-md text-light-on-surface focus:outline-none focus:border-light-secondary"
                   />
                 </div>
               </div>
 
-              {msg && (
-                <p className="text-xs font-semibold text-[#2E7D5B]">{msg}</p>
-              )}
-
-              <Button type="submit" className="w-full">
-                Submit Vehicle (₹0 Listing Fee)
-              </Button>
+              <div className="flex items-center justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAddModal(false)}
+                  className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-container cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="rounded-full bg-light-secondary px-5 py-2 font-label text-label-lg text-light-on-secondary hover:opacity-90 cursor-pointer"
+                >
+                  Save vehicle
+                </button>
+              </div>
             </form>
-          </Card>
-
-          <div className="space-y-4">
-            <h2 className="text-lg font-bold text-[#172B3A]">
-              Fleet Inventory ({fleet.length})
-            </h2>
-            {fleet.map((v) => (
-              <Card key={v.id} className="p-5">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="text-sm font-bold text-[#172B3A]">{v.title}</h3>
-                    <p className="text-xs text-[#5B6A74]">
-                      {v.vehicleType} · Plate: {v.registrationPlate}
-                    </p>
-                  </div>
-                  <Badge tone={v.status === "APPROVED" ? "success" : "warning"}>
-                    {v.status}
-                  </Badge>
-                </div>
-                <p className="mt-3 text-sm font-bold text-[#172B3A] tabular-nums">
-                  ₹{v.dailyInr.toLocaleString("en-IN")} / day
-                </p>
-              </Card>
-            ))}
           </div>
         </div>
-      </main>
+      )}
     </div>
   );
 }

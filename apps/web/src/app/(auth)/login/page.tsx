@@ -1,313 +1,224 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { identityApi, OtpChannel } from "@/lib/api";
-import { useAuth } from "@/lib/auth-context";
-import {
-  Badge,
-  Button,
-  Card,
-  OtpInput,
-  PhoneInput,
-} from "@/components/ui/Primitives";
-import { IconArrowRight, IconShieldCheck } from "@/components/ui/Icons";
 
 export default function LoginPage() {
-  const router = useRouter();
-  const { completeLogin, isAuthenticated } = useAuth();
+  const [step, setStep] = useState<"phone" | "otp">("phone");
+  const [phone, setPhone] = useState("98204 51290");
+  const [otp, setOtp] = useState<string[]>(["4", "8", "2", "9"]);
+  const otpRefs = useRef<Array<HTMLInputElement | null>>([]);
 
-  const [channel, setChannel] = useState<OtpChannel>("PHONE");
-  const [phoneDigits, setPhoneDigits] = useState("");
-  const [email, setEmail] = useState("");
-  const [step, setStep] = useState<"INPUT" | "OTP">("INPUT");
-  const [challengeId, setChallengeId] = useState<string | null>(null);
-  const [otpCode, setOtpCode] = useState("");
-  const [resendSeconds, setResendSeconds] = useState(0);
-  const [acceptTerms, setAcceptTerms] = useState(true);
-  const [acceptPrivacy, setAcceptPrivacy] = useState(true);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (isAuthenticated) {
-      router.replace("/account");
-    }
-  }, [isAuthenticated, router]);
-
-  useEffect(() => {
-    if (resendSeconds <= 0) return;
-    const timer = setInterval(() => setResendSeconds((s) => Math.max(0, s - 1)), 1000);
-    return () => clearInterval(timer);
-  }, [resendSeconds]);
-
-  const target =
-    channel === "PHONE" ? `+91${phoneDigits}` : email.trim().toLowerCase();
-
-  const canRequest =
-    channel === "PHONE"
-      ? /^[6-9]\d{9}$/.test(phoneDigits)
-      : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-
-  async function handleRequestOtp(e: React.FormEvent) {
-    e.preventDefault();
-    if (!canRequest) {
-      setError(
-        channel === "PHONE"
-          ? "Enter a valid 10-digit Indian mobile number starting with 6–9."
-          : "Enter a valid email address."
-      );
-      return;
-    }
-    setLoading(true);
-    setError(null);
-    try {
-      const challenge = await identityApi.requestOtp(channel, target);
-      setChallengeId(challenge.challengeId);
-      setStep("OTP");
-      setResendSeconds(30);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not send OTP.");
-    } finally {
-      setLoading(false);
+  function handleOtpChange(index: number, value: string) {
+    const cleaned = value.replace(/\D/g, "").slice(-1);
+    setOtp((prev) => {
+      const next = [...prev];
+      next[index] = cleaned;
+      return next;
+    });
+    if (cleaned && index < 3) {
+      otpRefs.current[index + 1]?.focus();
     }
   }
 
-  async function handleVerifyOtp(e: React.FormEvent) {
-    e.preventDefault();
-    if (!challengeId || otpCode.length !== 6) {
-      setError("Enter the 6-digit OTP sent to you.");
-      return;
-    }
-    if (!acceptTerms || !acceptPrivacy) {
-      setError("Please accept Terms & Privacy Policy (DPDP Act 2023) to continue.");
-      return;
-    }
-    setLoading(true);
-    setError(null);
-    try {
-      const tokens = await identityApi.verifyOtp({
-        challengeId,
-        code: otpCode,
-        acceptTerms,
-        acceptPrivacy,
-      });
-      await completeLogin(tokens);
-      router.push("/onboarding");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Invalid or expired OTP.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleGoogleLogin() {
-    const gmail =
-      email.trim().toLowerCase() ||
-      window.prompt("Enter your Gmail address for Google Sign-In:", "traveller@gmail.com") ||
-      "";
-    if (!gmail) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const tokens = await identityApi.loginWithGoogle({
-        email: gmail,
-        displayName: gmail.split("@")[0],
-        acceptTerms,
-        acceptPrivacy,
-      });
-      await completeLogin(tokens);
-      router.push("/onboarding");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Google Sign-In failed.");
-    } finally {
-      setLoading(false);
+  function handleOtpKeyDown(
+    index: number,
+    e: React.KeyboardEvent<HTMLInputElement>
+  ) {
+    if (e.key === "Backspace" && !otp[index] && index > 0) {
+      otpRefs.current[index - 1]?.focus();
     }
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F4EF] px-4 py-10">
-      <div className="mx-auto max-w-[440px]">
-        <Link href="/" className="mb-8 inline-flex items-center gap-2.5">
-          <span className="grid h-8 w-8 place-items-center rounded-full bg-[#172B3A] font-serif text-lg font-bold italic text-white">
-            t
-          </span>
-          <span className="text-[15px] font-bold tracking-tight text-[#172B3A]">
-            Indian Travelgo
-          </span>
-        </Link>
+    <div className="min-h-screen w-full grid grid-cols-1 lg:grid-cols-12 items-stretch bg-light-surface text-light-on-surface font-body antialiased">
+      {/* Left Vibrant Visual Panel */}
+      <div className="lg:col-span-6 relative overflow-hidden bg-light-primary min-h-[420px] flex flex-col justify-between p-10">
+        <img
+          src="https://lh3.googleusercontent.com/aida/ALJJyrBLLGFVw0d5mcoOTPJFeM0mPWqEvTGc6AxFPhLUCYcmuUwcY4Z1uQxw_2BkN5BqHjXramXpiRjmpSJMy3YBz-4oNMCwkUgk8o-DEF2w6aN0fPGfnioZgxg03vKq5VJ6iSoVBQanbhcyzh3y2VWf2UOov4FCXq6h6LY269L18AxHsty8tkBaHQwwHpTG3a83QJDYVLQ-Xd1nhxUWthnLKMKiGW3XQqAstBveMxxC5c2aDzB1XVKntQ8aM2w"
+          alt="Sunlit Goa coastal fort and palms"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-light-on-background/90 via-light-primary/35 to-light-on-background/30" />
 
-        {/* Scapia-inspired matte dark welcome banner */}
-        <Card dark className="mb-5 p-6">
-          <Badge tone="terracotta">Stay · Explore · Ride</Badge>
-          <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">
-            Welcome to Indian Travelgo
-          </h1>
-          <p className="mt-1.5 text-sm text-[#DDDCD3]">
-            One account for heritage stays, verified yellow-plate rides, and grounded local discovery.
+        <div className="relative z-10 flex items-center justify-between">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-light-surface-container-lowest/95 backdrop-blur text-light-on-surface shadow-sm"
+          >
+            <span className="w-2.5 h-2.5 rounded-full bg-light-primary" />
+            <span className="font-headline text-headline-sm">Hopstay</span>
+          </Link>
+          <span className="px-3.5 py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">
+            <span>Verified Stays &amp; Rides</span>
+          </span>
+        </div>
+
+        <div className="relative z-10 space-y-4 max-w-lg">
+          <div className="flex flex-wrap gap-2">
+            <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur text-white font-label text-label-sm">
+              Goa
+            </span>
+            <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur text-white font-label text-label-sm">
+              Manali
+            </span>
+            <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur text-white font-label text-label-sm">
+              Coorg
+            </span>
+            <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur text-white font-label text-label-sm">
+              Udaipur
+            </span>
+          </div>
+          <h2 className="font-headline text-headline-lg text-white text-balance">
+            Stays, local rides, and AI trip guides in one place
+          </h2>
+          <p className="font-body text-body-lg text-white/90">
+            Sign in with your phone or Google to unlock zero-deposit scooties and instant DigiLocker check-in.
           </p>
-        </Card>
+        </div>
+      </div>
 
-        {/* Airbnb-style centered auth card */}
-        <Card className="rounded-[24px] p-6 sm:p-7">
-          <div className="mb-5 flex rounded-full bg-[#E5E9E8] p-1">
-            {(["PHONE", "EMAIL"] as OtpChannel[]).map((ch) => (
-              <button
-                key={ch}
-                type="button"
-                disabled={step === "OTP"}
-                onClick={() => {
-                  setChannel(ch);
-                  setError(null);
-                }}
-                className={`flex-1 rounded-full py-2 text-xs font-semibold transition cursor-pointer ${
-                  channel === ch
-                    ? "bg-white text-[#172B3A] shadow-xs"
-                    : "text-[#5B6A74]"
-                }`}
-              >
-                {ch === "PHONE" ? "Phone (+91)" : "Email OTP"}
-              </button>
-            ))}
+      {/* Right Auth Card */}
+      <div className="lg:col-span-6 flex flex-col items-center justify-center p-10 bg-light-surface">
+        <div className="w-full max-w-md space-y-6">
+          <div className="space-y-1.5">
+            <h1 className="font-headline text-headline-lg text-light-on-surface">
+              Welcome back
+            </h1>
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              Use your phone number or Google account to continue.
+            </p>
           </div>
 
-          {step === "INPUT" ? (
-            <form onSubmit={handleRequestOtp} className="space-y-4">
-              <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#2C4558]">
-                  {channel === "PHONE" ? "Mobile Number" : "Email Address"}
+          <div className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/80 p-7 shadow-sm space-y-5">
+            {/* Phone Step */}
+            {step === "phone" ? (
+              <div className="space-y-4">
+                <label className="block space-y-1.5">
+                  <span className="font-label text-label-md text-light-on-surface">
+                    Phone number
+                  </span>
+                  <div className="flex items-center gap-2.5">
+                    <div className="h-12 px-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/80 flex items-center shrink-0">
+                      <span className="font-label text-label-lg text-light-on-surface">
+                        IN +91
+                      </span>
+                    </div>
+                    <input
+                      id="web-phone-input"
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="10-digit mobile number"
+                      className="w-full h-12 px-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant/80 font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0 focus:outline-none"
+                    />
+                  </div>
                 </label>
-                {channel === "PHONE" ? (
-                  <PhoneInput
-                    value={phoneDigits}
-                    onChange={setPhoneDigits}
-                    disabled={loading}
-                  />
-                ) : (
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    disabled={loading}
-                    placeholder="you@example.in"
-                    className="w-full rounded-[12px] border border-[#DDDCD3] bg-white px-4 py-3 text-sm font-medium text-[#172B3A] outline-none focus:border-[#172B3A] focus:ring-1 focus:ring-[#172B3A]"
-                  />
-                )}
+
+                <button
+                  type="button"
+                  onClick={() => setStep("otp")}
+                  className="w-full h-12 rounded-full bg-gradient-to-r from-light-primary to-light-primary-container text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[18px]">sms</span>
+                  <span>Continue with Phone</span>
+                </button>
               </div>
-
-              {error && (
-                <p className="rounded-[12px] bg-[#B83A3A]/10 px-3.5 py-2.5 text-xs font-medium text-[#B83A3A]">
-                  {error}
-                </p>
-              )}
-
-              <Button
-                type="submit"
-                disabled={loading}
-                className="w-full py-3 text-sm"
-              >
-                {loading ? "Sending OTP..." : "Continue"}
-                <IconArrowRight className="h-4 w-4" />
-              </Button>
-            </form>
-          ) : (
-            <form onSubmit={handleVerifyOtp} className="space-y-5">
-              <div>
+            ) : (
+              /* OTP Step */
+              <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold text-[#172B3A]">
-                    Enter 6-digit OTP
-                  </p>
+                  <div>
+                    <div className="font-headline text-title-md text-light-on-surface">
+                      Verify OTP
+                    </div>
+                    <div className="font-body text-body-sm text-light-on-surface-variant">
+                      4-digit code sent to +91 {phone || "98204 51290"}
+                    </div>
+                  </div>
                   <button
                     type="button"
-                    onClick={() => {
-                      setStep("INPUT");
-                      setOtpCode("");
-                      setError(null);
-                    }}
-                    className="text-xs font-semibold text-[#F36B45] hover:underline cursor-pointer"
+                    onClick={() => setStep("phone")}
+                    className="font-label text-label-md text-light-primary hover:underline cursor-pointer"
                   >
                     Change
                   </button>
                 </div>
-                <p className="mt-1 text-xs text-[#5B6A74]">
-                  Sent to <span className="font-semibold text-[#172B3A]">{target}</span>
-                </p>
-              </div>
-
-              <OtpInput value={otpCode} onChange={setOtpCode} disabled={loading} />
-
-              <div className="space-y-2.5 rounded-[14px] bg-[#F7F4EF] p-3.5 text-xs text-[#2C4558]">
-                <label className="flex items-start gap-2.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={acceptTerms}
-                    onChange={(e) => setAcceptTerms(e.target.checked)}
-                    className="mt-0.5 accent-[#F36B45]"
-                  />
-                  <span>I accept the Indian Travelgo Terms of Service.</span>
-                </label>
-                <label className="flex items-start gap-2.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={acceptPrivacy}
-                    onChange={(e) => setAcceptPrivacy(e.target.checked)}
-                    className="mt-0.5 accent-[#F36B45]"
-                  />
-                  <span>
-                    I consent to data processing under the Privacy Policy (DPDP Act 2023).
+                <div className="grid grid-cols-4 gap-3">
+                  {otp.map((digit, index) => (
+                    <input
+                      key={index}
+                      ref={(el) => {
+                        otpRefs.current[index] = el;
+                      }}
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={1}
+                      aria-label={`OTP digit ${index + 1}`}
+                      value={digit}
+                      onChange={(e) => handleOtpChange(index, e.target.value)}
+                      onKeyDown={(e) => handleOtpKeyDown(index, e)}
+                      className="h-12 text-center rounded-lg bg-light-surface-container-low border border-light-primary font-mono text-mono-md text-light-on-surface focus:ring-0 focus:outline-none"
+                    />
+                  ))}
+                </div>
+                <Link
+                  href="/"
+                  className="w-full h-12 rounded-full bg-gradient-to-r from-light-primary to-light-primary-container text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity"
+                >
+                  <span>Verify &amp; sign in</span>
+                  <span className="material-symbols-outlined text-[18px]">
+                    arrow_forward
                   </span>
-                </label>
+                </Link>
               </div>
+            )}
 
-              {error && (
-                <p className="rounded-[12px] bg-[#B83A3A]/10 px-3.5 py-2.5 text-xs font-medium text-[#B83A3A]">
-                  {error}
-                </p>
-              )}
+            <div className="flex items-center gap-3">
+              <div className="h-px flex-1 bg-light-outline-variant/70" />
+              <span className="font-body text-body-sm text-light-on-surface-variant">
+                or
+              </span>
+              <div className="h-px flex-1 bg-light-outline-variant/70" />
+            </div>
 
-              <Button
-                type="submit"
-                disabled={loading || otpCode.length !== 6}
-                className="w-full py-3 text-sm"
-              >
-                {loading ? "Verifying..." : "Verify & Continue"}
-              </Button>
-
-              <div className="text-center text-xs text-[#5B6A74]">
-                {resendSeconds > 0 ? (
-                  <span>Resend OTP in {resendSeconds}s</span>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={handleRequestOtp}
-                    className="font-semibold text-[#172B3A] hover:underline cursor-pointer"
-                  >
-                    Resend OTP
-                  </button>
-                )}
-              </div>
-            </form>
-          )}
-
-          <div className="mt-5 border-t border-[#E5E9E8] pt-4">
-            <Button
-              type="button"
-              variant="outline"
-              disabled={loading}
-              onClick={() => void handleGoogleLogin()}
-              className="w-full py-2.5 text-xs"
+            {/* Vibrant Google Button */}
+            <Link
+              href="/"
+              className="w-full h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 hover:bg-light-surface-container-low flex items-center justify-center gap-3 font-label text-label-lg text-light-on-surface shadow-sm transition-colors"
             >
-              Continue with Google / Gmail
-            </Button>
+              <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+                />
+              </svg>
+              <span>Continue with Google</span>
+            </Link>
           </div>
 
-          <div className="mt-4 flex items-center gap-2 border-t border-[#E5E9E8] pt-4 text-xs text-[#5B6A74]">
-            <IconShieldCheck className="h-4 w-4 text-[#52765B]" />
-            <span>Encrypted OTP verification · Zero spam guarantee</span>
+          <div className="flex items-center justify-center gap-2 text-light-secondary">
+            <span className="material-symbols-outlined text-[18px]">
+              verified_user
+            </span>
+            <span className="font-label text-label-md">
+              Instant DigiLocker KYC · Zero-deposit scooties
+            </span>
           </div>
-        </Card>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }

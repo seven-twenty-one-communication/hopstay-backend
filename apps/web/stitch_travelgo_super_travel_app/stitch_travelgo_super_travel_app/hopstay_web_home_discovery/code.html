@@ -1,0 +1,998 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hopstay Web — Home &amp; Discovery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#A6331B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C84B31',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#2C694E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEECB',
+        'light-on-secondary-container': '#316E52',
+        'light-tertiary': '#00647D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007F9D',
+        'light-on-tertiary-container': '#FAFDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FDDBD4',
+        'light-on-surface-variant': '#58413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB9',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB4A4',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640D00',
+        'dark-primary-container': '#C84B31',
+        'dark-on-primary-container': '#FFFBFF',
+        'dark-secondary': '#95D4B3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#12533A',
+        'dark-on-secondary-container': '#87C6A5',
+        'dark-tertiary': '#77D2F3',
+        'dark-on-tertiary': '#003544',
+        'dark-tertiary-container': '#007F9D',
+        'dark-on-tertiary-container': '#FAFDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#58413C',
+        'dark-on-surface-variant': '#E0BFB9',
+        'dark-outline': '#A78A84',
+        'dark-outline-variant': '#58413C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#AA361E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Reddit+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-light-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Web App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Hopstay</span>
+        </a>
+
+        <!-- Mode Switcher Tabs -->
+        <!-- COMPONENT: tabs-with-icon -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <div role="tablist" aria-label="Hopstay booking modes" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low p-1 border border-light-outline-variant">
+            <button role="tab" id="web-tab-stays" aria-selected="true" aria-controls="web-panel-stays" tabindex="0" data-mode="stays" class="web-mode-tab inline-flex items-center gap-2 rounded-full bg-light-primary px-4 py-2 text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">villa</span>
+              <span data-design-text-token="label-lg">Stays</span>
+            </button>
+            <button role="tab" id="web-tab-scooties" aria-selected="false" aria-controls="web-panel-scooties" tabindex="-1" data-mode="scooties" class="web-mode-tab inline-flex items-center gap-2 rounded-full px-4 py-2 text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">two_wheeler</span>
+              <span data-design-text-token="label-lg">Scooties</span>
+            </button>
+            <button role="tab" id="web-tab-cars" aria-selected="false" aria-controls="web-panel-cars" tabindex="-1" data-mode="cars" class="web-mode-tab inline-flex items-center gap-2 rounded-full px-4 py-2 text-light-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_car</span>
+              <span data-design-text-token="label-lg">Cars</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Actions -->
+        <nav aria-label="Global actions" class="flex items-center gap-4 shrink-0">
+          <a href="../explore-destination-web/HopstayWebExplore.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Explore</a>
+          <a href="../trips-saved-web/HopstayWebTrips.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Trips</a>
+          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../ai-ask-me-web/HopstayWebAskAI.html" id="web-ai-header-btn" class="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-light-tertiary px-4 text-light-on-tertiary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Ask Me</span>
+          </a>
+          <a data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="../profile-web/HopstayWebProfile.html" aria-label="Account and profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl w-full mx-auto px-8 py-8 flex flex-col gap-10">
+
+      <!-- Split Hero: Search Bar + Compact AI Ask Me Banner -->
+      <section aria-label="Search and AI assistant" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-2">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Stays with scooties &amp; cars nearby
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+              Book curated weekend stays and pick up a helmet-ready scooty or SUV steps away whenever you want.
+            </p>
+          </div>
+
+          <!-- COMPONENT: searchbar-standard -->
+          <div class="flex flex-col gap-3">
+            <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex flex-wrap md:flex-nowrap items-center w-full rounded-full bg-light-surface-container-low border border-light-outline-variant p-2 pl-5 gap-3 focus-within:border-light-primary">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+              <input id="web-search-input" type="search" aria-label="Search destination" placeholder="Search Goa, Manali, Jaipur, Udaipur, Coorg..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+              <button type="submit" aria-label="Search stays" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary px-5 py-2.5 text-light-on-primary font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg">Search</span>
+              </button>
+            </form>
+
+            <!-- Check-in / Check-out / Guests Bar -->
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5">
+                <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Check-in</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">12 Dec</span>
+              </div>
+              <div class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5">
+                <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">event</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Check-out</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">14 Dec</span>
+              </div>
+              <button type="button" id="web-chip-guests" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low border border-light-outline-variant px-3.5 py-1.5 hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">group</span>
+                <span data-design-text-token="label-md" id="web-guests-label" class="font-label text-label-md text-light-on-surface">2 guests</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Ask Me Card -->
+        <div class="lg:col-span-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[22px] text-light-tertiary" aria-hidden="true">auto_awesome</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Ask Hopstay AI</h2>
+            </div>
+            <a href="../ai-ask-me-web/HopstayWebAskAI.html" data-design-text-token="label-md" class="rounded-full bg-light-surface-container-low px-3 py-1 font-label text-label-md text-light-tertiary hover:bg-light-tertiary-container hover:text-light-on-tertiary-container transition-colors">
+              Open chat →
+            </a>
+          </div>
+
+          <!-- COMPONENT: searchbar-with-suggestions -->
+          <form data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" class="flex flex-col gap-3">
+            <div class="flex items-center rounded-full bg-light-surface-container-low border border-light-tertiary p-1.5 pl-4 gap-2">
+              <input id="web-ai-input" type="search" aria-label="Ask Hopstay AI" placeholder="Ask me: Quiet Goa stay + scooty under ₹500..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+              <button type="submit" id="web-ai-submit" class="inline-flex items-center justify-center rounded-full bg-light-tertiary px-4 py-2 text-light-on-tertiary font-label text-label-md shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-tertiary-container">
+                <span data-design-text-token="label-md">Ask Me</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-reply="Recommended: Laterite Garden Villa in Assagao (₹4,200/night) with a Honda Activa 6G (₹499/day) 250m away." class="web-ai-chip rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-body text-body-sm text-light-on-surface-variant hover:border-light-tertiary hover:text-light-on-surface">
+                <span data-design-text-token="body-sm">3-day Goa villa + scooty</span>
+              </button>
+              <button type="button" data-reply="Recommended: Mistwood Estate Cabin in Madikeri (₹5,600/night) with a Compact Hill SUV (₹1,850/day) 600m away." class="web-ai-chip rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-body text-body-sm text-light-on-surface-variant hover:border-light-tertiary hover:text-light-on-surface">
+                <span data-design-text-token="body-sm">Coorg cabin + hill SUV</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="web-ai-response" class="hidden rounded bg-light-surface-container-low p-3 border border-light-outline-variant">
+            <p id="web-ai-response-text" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+              Recommended: Laterite Garden Villa in Assagao (₹4,200/night) with a Honda Activa 6G (₹499/day) 250m away.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel: Stays -->
+      <section id="web-panel-stays" role="tabpanel" aria-labelledby="web-tab-stays" class="flex flex-col gap-12">
+
+        <!-- Explore Destinations -->
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Explore Destinations</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Click a city to filter stays, spots, and food — or open the full guide</p>
+            </div>
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline shrink-0">View all guides →</a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 items-stretch">
+            <a href="#web-stays-grid" data-filter-city="goa" class="web-dest-card group flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLLGFVw0d5mcoOTPJFeM0mPWqEvTGc6AxFPhLUCYcmuUwcY4Z1uQxw_2BkN5BqHjXramXpiRjmpSJMy3YBz-4oNMCwkUgk8o-DEF2w6aN0fPGfnioZgxg03vKq5VJ6iSoVBQanbhcyzh3y2VWf2UOov4FCXq6h6LY269L18AxHsty8tkBaHQwwHpTG3a83QJDYVLQ-Xd1nhxUWthnLKMKiGW3XQqAstBveMxxC5c2aDzB1XVKntQ8aM2w" alt="Sunlit palms and coast in Goa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-3.5 flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Goa</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Beaches · Cafés · Villas</p>
+              </div>
+            </a>
+
+            <a href="#web-stays-grid" data-filter-city="manali" class="web-dest-card group flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFVd4ZEwNe_lhLo1QlXzc8bxDTQKuMSjbHB1VKCPHti7fqHg0UrT2v8IAUm49Ua5R84-v1D_hVnamYSMYMcsoMSOk1qBTpGuZeYz79ATWjFH77DnngaPLXg8PkNk7pbFYaCktqYVkozkzGFy0x8EPkc9U5FkqBtzNYpa28RfLo5YXtx4dGBmBpdOUZkNc09wKp2Ut9ToJCoSDkXWYcURBk1lyqUUcRc_LqIMwDuqoxe53liJCxZOXQ8guv9w" alt="Pine forest and mountain chalets in Manali" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-3.5 flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Manali</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Peaks · Trails · Chalets</p>
+              </div>
+            </a>
+
+            <a href="#web-stays-grid" data-filter-city="jaipur" class="web-dest-card group flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf3LwN_XDAnf18bFHnol8CcdZbZ_Uo2NiGxsWQvfWABIqoqEBc24BDUMcyyXyMxahhq5Fs81BmciDmzr0foFyp2f7XUhmKUr2aJB4dpnG2njogasL__cLQYmZJRbx5DD01dFOhG5GmQ_NYFlc23L33JQRKX1KXC0Z2ALmdf_OSecAX5-eMVe2PbIfJUlGdWBKXAl-5nRQL-3hgerxYz5FbEiKabJrLYZ8Z2pKHfgYAb9t9BBD7x6UiPUsURg" alt="Warm sandstone palace arches in Jaipur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-3.5 flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Jaipur</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Forts · Bazaars · Havelis</p>
+              </div>
+            </a>
+
+            <a href="#web-stays-grid" data-filter-city="udaipur" class="web-dest-card group flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMteOCqQOmeVnPA7tPtkqe8gs3GMuIYcvQ9hCm20juWur5INrC5iDvHQV1io-ajL65i-diKSjqOvEm64Ax1ujBY93jj7yRnx0XbYyzyc3no_FGlnnvY4M52wQoEzGwDXKYcwmNAPtQWzN2RlE2bwiPi1GJHatJEEM-pbr_kf4ogaLT_FubAnYho33MvKLm9_tHU-4GYuz40cXOPb_CPY2Q-Ehi4aA3gzR2iw6i0ZqVmpxPQ-me1ROnotWtU9o" alt="Lakeside sandstone haveli in Udaipur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-3.5 flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Udaipur</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lakes · Palaces · Rooftops</p>
+              </div>
+            </a>
+
+            <a href="#web-stays-grid" data-filter-city="coorg" class="web-dest-card group flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors duration-state-change ease-state-change">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtolk3Bzi917OFnkoGS7O5hC1erBi55YR-2erKuApWpco1ZehgRolNRaAhehf8yj6NlL26sB07LkziIZmiyDKrqnF9LISSbtEp0Dlj5I35zHT7nDTpNHzvSvfdknRaUHNv2MFbSLy54CBtSLF_1OFRJuOavN_9pkX29OpbiPhCkrDd_GOPOO7L41_1Ph8ECcehYIyhKPOxB4YhBe0bBIFvG4Hp9cZgPPSdN7uBN4FfwOSb-f83Uq3ffRg" alt="Misty coffee estate cabin in Coorg" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+              </div>
+              <div class="p-3.5 flex flex-col gap-0.5">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Coorg</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Estates · Falls · Cabins</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stays Grid -->
+        <div id="web-stays-grid" class="flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Curated weekend stays</h2>
+              <span id="web-filter-status" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Showing 4 verified stays across all destinations</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by destination">
+              <button type="button" data-filter-city="all" class="web-city-pill rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 font-label text-label-md transition-colors">All</button>
+              <button type="button" data-filter-city="goa" class="web-city-pill rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:border-light-primary transition-colors">Goa</button>
+              <button type="button" data-filter-city="manali" class="web-city-pill rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:border-light-primary transition-colors">Manali</button>
+              <button type="button" data-filter-city="jaipur" class="web-city-pill rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:border-light-primary transition-colors">Jaipur</button>
+              <button type="button" data-filter-city="udaipur" class="web-city-pill rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:border-light-primary transition-colors">Udaipur</button>
+              <button type="button" data-filter-city="coorg" class="web-city-pill rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-3.5 py-1.5 font-label text-label-md hover:border-light-primary transition-colors">Coorg</button>
+            </div>
+          </div>
+
+          <div id="web-stays-empty" class="hidden rounded-lg bg-light-surface-container-low border border-light-outline-variant p-6 flex items-center justify-between gap-4">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">No stays matched that destination filter yet. Explore the full destination guide or reset filters.</p>
+            <button type="button" id="web-reset-filter-btn" class="rounded-full bg-light-primary px-4 py-2 text-light-on-primary font-label text-label-md shrink-0">Show all stays</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <!-- Stay 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-city="goa" class="filterable-card filterable-stay h-full flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-outline">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <a href="../stay-detail-web/HopstayWebStayDetail.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV4ZBvwzsgupampeElnACHXP3mtGkdaWEYGv0y-EKLB26QnJb6p-kN3AqiYDUVOzoTnmQeJ8FECgZYXAxJ3upURynhFbB54ti5zY5QBD1AVISnTr3fEm63vPzBiNrdPmcnTJYyAIcG3zsuTizC6fSQR-TRqHcqEYlLP9IZflzQ8CWyMvQ5zV1A50B1mWcPmgAOVAeeXq-kkHQck8sqGRqnKqCVmVi1PLB-UwtVWhVtlHmUDaF4kNaG" alt="Sunlit laterite stone villa in North Goa" class="w-full h-full object-cover">
+                </a>
+                <button type="button" aria-label="Save Laterite Garden Villa to wishlist" aria-pressed="false" class="wishlist-btn absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface hover:text-light-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span data-design-text-token="label-md" class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-secondary border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">two_wheeler</span>
+                  12 scooties · 500m
+                </span>
+              </div>
+              <a href="../stay-detail-web/HopstayWebStayDetail.html" class="p-4 flex flex-col justify-between flex-1 gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Laterite Garden Villa</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Assagao, North Goa</p>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">4.94</span>
+                  </div>
+                </header>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                    ₹4,200 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ night</span>
+                  </p>
+                  <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-secondary">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    Available
+                  </span>
+                </div>
+              </a>
+            </article>
+
+            <!-- Stay 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-city="coorg" class="filterable-card filterable-stay h-full flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-outline">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <a href="../stay-detail-web/HopstayWebStayDetail.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtolk3Bzi917OFnkoGS7O5hC1erBi55YR-2erKuApWpco1ZehgRolNRaAhehf8yj6NlL26sB07LkziIZmiyDKrqnF9LISSbtEp0Dlj5I35zHT7nDTpNHzvSvfdknRaUHNv2MFbSLy54CBtSLF_1OFRJuOavN_9pkX29OpbiPhCkrDd_GOPOO7L41_1Ph8ECcehYIyhKPOxB4YhBe0bBIFvG4Hp9cZgPPSdN7uBN4FfwOSb-f83Uq3ffRg" alt="Timber hillside cabin in Coorg coffee plantation" class="w-full h-full object-cover">
+                </a>
+                <button type="button" aria-label="Save Mistwood Estate Cabin to wishlist" aria-pressed="false" class="wishlist-btn absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface hover:text-light-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span data-design-text-token="label-md" class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-secondary border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">directions_car</span>
+                  6 cars · 800m
+                </span>
+              </div>
+              <a href="../stay-detail-web/HopstayWebStayDetail.html" class="p-4 flex flex-col justify-between flex-1 gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mistwood Estate Cabin</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Madikeri, Coorg</p>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">4.88</span>
+                  </div>
+                </header>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                    ₹5,600 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ night</span>
+                  </p>
+                  <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-secondary">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    Available
+                  </span>
+                </div>
+              </a>
+            </article>
+
+            <!-- Stay 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-city="manali" class="filterable-card filterable-stay h-full flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-outline">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <a href="../stay-detail-web/HopstayWebStayDetail.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFVd4ZEwNe_lhLo1QlXzc8bxDTQKuMSjbHB1VKCPHti7fqHg0UrT2v8IAUm49Ua5R84-v1D_hVnamYSMYMcsoMSOk1qBTpGuZeYz79ATWjFH77DnngaPLXg8PkNk7pbFYaCktqYVkozkzGFy0x8EPkc9U5FkqBtzNYpa28RfLo5YXtx4dGBmBpdOUZkNc09wKp2Ut9ToJCoSDkXWYcURBk1lyqUUcRc_LqIMwDuqoxe53liJCxZOXQ8guv9w" alt="Cedar mountain chalet in Old Manali" class="w-full h-full object-cover">
+                </a>
+                <button type="button" aria-label="Save Deodar Ridge Chalet to wishlist" aria-pressed="false" class="wishlist-btn absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface hover:text-light-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span data-design-text-token="label-md" class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-secondary border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">two_wheeler</span>
+                  9 scooties · 400m
+                </span>
+              </div>
+              <a href="../stay-detail-web/HopstayWebStayDetail.html" class="p-4 flex flex-col justify-between flex-1 gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Deodar Ridge Chalet</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Old Manali, Himachal</p>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">4.91</span>
+                  </div>
+                </header>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                    ₹3,850 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ night</span>
+                  </p>
+                  <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-secondary">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    Available
+                  </span>
+                </div>
+              </a>
+            </article>
+
+            <!-- Stay 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-city="udaipur" class="filterable-card filterable-stay h-full flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-colors duration-state-change ease-state-change hover:border-light-outline">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <a href="../stay-detail-web/HopstayWebStayDetail.html" class="block w-full h-full">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMteOCqQOmeVnPA7tPtkqe8gs3GMuIYcvQ9hCm20juWur5INrC5iDvHQV1io-ajL65i-diKSjqOvEm64Ax1ujBY93jj7yRnx0XbYyzyc3no_FGlnnvY4M52wQoEzGwDXKYcwmNAPtQWzN2RlE2bwiPi1GJHatJEEM-pbr_kf4ogaLT_FubAnYho33MvKLm9_tHU-4GYuz40cXOPb_CPY2Q-Ehi4aA3gzR2iw6i0ZqVmpxPQ-me1ROnotWtU9o" alt="Sunlit sandstone courtyard haveli in Udaipur" class="w-full h-full object-cover">
+                </a>
+                <button type="button" aria-label="Save Surya Courtyard Haveli to wishlist" aria-pressed="false" class="wishlist-btn absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant text-light-on-surface hover:text-light-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                </button>
+                <span data-design-text-token="label-md" class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-secondary border border-light-outline-variant">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">two_wheeler</span>
+                  14 scooties · 300m
+                </span>
+              </div>
+              <a href="../stay-detail-web/HopstayWebStayDetail.html" class="p-4 flex flex-col justify-between flex-1 gap-3">
+                <header class="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Surya Courtyard Haveli</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pichola, Udaipur</p>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">4.96</span>
+                  </div>
+                </header>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                    ₹4,900 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ night</span>
+                  </p>
+                  <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-light-secondary">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                    Available
+                  </span>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+
+        <!-- Must Visit -->
+        <div id="web-section-must-visit" class="flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Must Visit</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Beaches, forts, viewpoints, and hidden gems near your stay</p>
+            </div>
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline shrink-0">Explore spots →</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="goa" class="filterable-card flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUO0WUs-I5lHS7h7worWhpB92DBKbaoKlas1vSdY92O_XJTnqPj2zWuk1bf4dcWSEbG1XwIAckdLTFjnI6ZTYSkF3sQ8BCKQO9JVVDJN9G2Emonf5bHzJ4NvDnwO2TSqZ6Dtcda6Yvc4IigZwbcxkqGVujMqHPTUzdzp3f9Q__1XKVXYLKO2EoqLf7jxpdolR30g1FFRSUHbqud3LR5P0zNu697KDnorDpeJQ2VeEfrbkqjTcFMu0PBAglNJo5" alt="Dudhsagar Falls in Goa" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-secondary border border-light-outline-variant">Waterfall</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dudhsagar Falls</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mollem, Goa · Morning jeep trail</p>
+              </div>
+            </a>
+
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="jaipur" class="filterable-card flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf3LwN_XDAnf18bFHnol8CcdZbZ_Uo2NiGxsWQvfWABIqoqEBc24BDUMcyyXyMxahhq5Fs81BmciDmzr0foFyp2f7XUhmKUr2aJB4dpnG2njogasL__cLQYmZJRbx5DD01dFOhG5GmQ_NYFlc23L33JQRKX1KXC0Z2ALmdf_OSecAX5-eMVe2PbIfJUlGdWBKXAl-5nRQL-3hgerxYz5FbEiKabJrLYZ8Z2pKHfgYAb9t9BBD7x6UiPUsURg" alt="Nahargarh Fort sunset overlook in Jaipur" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-primary border border-light-outline-variant">Fort &amp; Viewpoint</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Nahargarh Sunset Ridge</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Jaipur · Golden hour city panorama</p>
+              </div>
+            </a>
+
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="goa" class="filterable-card flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLLGFVw0d5mcoOTPJFeM0mPWqEvTGc6AxFPhLUCYcmuUwcY4Z1uQxw_2BkN5BqHjXramXpiRjmpSJMy3YBz-4oNMCwkUgk8o-DEF2w6aN0fPGfnioZgxg03vKq5VJ6iSoVBQanbhcyzh3y2VWf2UOov4FCXq6h6LY269L18AxHsty8tkBaHQwwHpTG3a83QJDYVLQ-Xd1nhxUWthnLKMKiGW3XQqAstBveMxxC5c2aDzB1XVKntQ8aM2w" alt="Kakolem hidden cove beach in South Goa" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-tertiary border border-light-outline-variant">Hidden Gem</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kakolem Secret Cove</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">South Goa · Quiet cliffside beach</p>
+              </div>
+            </a>
+
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="coorg" class="filterable-card flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtolk3Bzi917OFnkoGS7O5hC1erBi55YR-2erKuApWpco1ZehgRolNRaAhehf8yj6NlL26sB07LkziIZmiyDKrqnF9LISSbtEp0Dlj5I35zHT7nDTpNHzvSvfdknRaUHNv2MFbSLy54CBtSLF_1OFRJuOavN_9pkX29OpbiPhCkrDd_GOPOO7L41_1Ph8ECcehYIyhKPOxB4YhBe0bBIFvG4Hp9cZgPPSdN7uBN4FfwOSb-f83Uq3ffRg" alt="Mandalpatti misty viewpoint in Coorg" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-secondary border border-light-outline-variant">Viewpoint</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mandalpatti Peak</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Coorg · 4x4 ridge sunrise</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Must Try Dining -->
+        <div id="web-section-dining" class="flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Must Try Dining</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Breakfast cafés, coastal lunches, candlelit dinners, and local specialities</p>
+            </div>
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline shrink-0">All food picks →</a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="goa" class="filterable-card flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrANgCjAa47ZmhaB4aB7pHFPWqimIAAxpGK1rAL3jeaYz62lNHehngV-YRnbDmzojUhb2-N7qUurG3qk68qP9bwAcZWMP6_s4iaRtfiMl-JJYqg53hOinDDotPg7aqExYGW5NIHWly8j9pcmFSM7lFlet2OiA8BFCIZos3B71CeENzns97NyWYweWl3kYMdd00bo80m-sw2ePw_8OmEYBPdZmMoBBJDmkhtdkauyxZVSeW7zBTkvalVqOw" alt="Garden breakfast café in Assagao" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-primary border border-light-outline-variant">Breakfast Café</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Baba Au Rhum</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Anjuna · Sourdough, croissants &amp; cold brew</p>
+              </div>
+            </a>
+
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="goa" class="filterable-card flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRQay6zORY9mz-kMLvAz4vOMTR9bGD7zGBfWjU1I7QDl1hILduGwgTK6Cxy7Wo_EIAiiucbryh0tPwpm63u-7TG842JUtNRwsE_Of_Q-gQaCI-SRbXZxf6Tsu2LWp_RTK6VIX5FyLwECcFH-Fh8oVNIe-Guma-R_mUxzzac7wBpf5i2RX4ixzLmcrYWqaY8gRh-HCrK8OxXP6Yx2zUwC4onaz1gLwqKKwmVUcZvB4c_iVJ3eWitHV0YRPF" alt="Heritage courtyard lunch spot in Goa" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-secondary border border-light-outline-variant">Lunch</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Gunpowder Assagao</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Assagao · Coastal thalis &amp; toddy curries</p>
+              </div>
+            </a>
+
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="udaipur" class="filterable-card flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMteOCqQOmeVnPA7tPtkqe8gs3GMuIYcvQ9hCm20juWur5INrC5iDvHQV1io-ajL65i-diKSjqOvEm64Ax1ujBY93jj7yRnx0XbYyzyc3no_FGlnnvY4M52wQoEzGwDXKYcwmNAPtQWzN2RlE2bwiPi1GJHatJEEM-pbr_kf4ogaLT_FubAnYho33MvKLm9_tHU-4GYuz40cXOPb_CPY2Q-Ehi4aA3gzR2iw6i0ZqVmpxPQ-me1ROnotWtU9o" alt="Lakeside rooftop dinner in Udaipur" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-tertiary border border-light-outline-variant">Dinner</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ambrai Terrace</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pichola · Candlelit Rajasthani laal maas</p>
+              </div>
+            </a>
+
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="jaipur" class="filterable-card flex flex-col rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:border-light-primary transition-colors">
+              <div class="relative aspect-[4/3] w-full overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDf3LwN_XDAnf18bFHnol8CcdZbZ_Uo2NiGxsWQvfWABIqoqEBc24BDUMcyyXyMxahhq5Fs81BmciDmzr0foFyp2f7XUhmKUr2aJB4dpnG2njogasL__cLQYmZJRbx5DD01dFOhG5GmQ_NYFlc23L33JQRKX1KXC0Z2ALmdf_OSecAX5-eMVe2PbIfJUlGdWBKXAl-5nRQL-3hgerxYz5FbEiKabJrLYZ8Z2pKHfgYAb9t9BBD7x6UiPUsURg" alt="Traditional kachori and lassi stall in Jaipur" class="w-full h-full object-cover">
+                <span data-design-text-token="label-md" class="absolute top-3 left-3 rounded-full bg-light-surface-container-lowest/95 px-2.5 py-1 font-label text-label-md text-light-primary border border-light-outline-variant">Local Food</span>
+              </div>
+              <div class="p-4 flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Old City Pyaaz Kachori</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Jaipur · Spiced kachori &amp; clay-cup lassi</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Curated Experiences -->
+        <div id="web-section-experiences" class="flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Curated Experiences</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Host-led rides, estate walks, and sunset rituals</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="goa" class="filterable-card flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 gap-4 hover:border-light-primary transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-md text-light-on-secondary-container">Scooty Loop · 3 hrs</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-1">Assagao to Chapora Sunrise Ride</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Quiet palm-lined backroads ending with filter coffee by the fort.</p>
+                </div>
+                <span class="material-symbols-outlined text-[24px] text-light-secondary shrink-0" aria-hidden="true">two_wheeler</span>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹950 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ person</span></p>
+            </a>
+
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="coorg" class="filterable-card flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 gap-4 hover:border-light-primary transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-primary-container px-2.5 py-0.5 font-label text-label-md text-light-on-primary-container">Estate Walk · 2 hrs</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-1">Coorg Coffee &amp; Pepper Walk</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Guided bean-to-cup tasting inside a 1940s Madikeri plantation.</p>
+                </div>
+                <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">local_cafe</span>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,200 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ person</span></p>
+            </a>
+
+            <a href="../explore-destination-web/HopstayWebExplore.html" data-city="udaipur" class="filterable-card flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 gap-4 hover:border-light-primary transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-tertiary-container px-2.5 py-0.5 font-label text-label-md text-light-on-tertiary-container">Couples · Sunset</span>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-1">Pichola Acoustic Courtyard Evening</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Private lakeside terrace chai and folk strings at dusk.</p>
+                </div>
+                <span class="material-symbols-outlined text-[24px] text-light-tertiary shrink-0" aria-hidden="true">music_note</span>
+              </div>
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹1,800 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ couple</span></p>
+            </a>
+          </div>
+        </div>
+
+        <!-- Separate Nearby Scooty & Car Rentals Strip -->
+        <div class="flex flex-col gap-5">
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Rent a scooty or car nearby</h2>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Book separately from your stay</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- Vehicle 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 gap-4">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">
+                    250m from Assagao stays
+                  </span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mt-1">Honda Activa 6G</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2 helmets included · Automatic · Self pickup</p>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHlTlao7U3oLOhnm3xJm6XJ-CWCahOnnsi6qbmv2Bu6MVVcXo0vh6DJW-R_SJ7oVjUB2zUqGVJkEkQtZfKzXFnuadWGGXIhqjpCxQf6NCo-mqsk7QXAINjtUz1y_WbrVHTkChBY4SigfxVDr2k4m4Qlxe4cwab_xP5FAREqPxdF1O1S0bz4Q6FM0pB2WugwAXI2BaeqoVuCRJNFPF7RyVwIWsOfry61fu0_J5wRg_PoaobL4mV5Q33_HYC-Pgk" alt="White scooter parked on sunlit lane" class="w-28 h-20 rounded object-cover shrink-0">
+              </div>
+              <footer class="flex items-center justify-between pt-4 border-t border-light-outline-variant">
+                <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                  ₹499 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ day</span>
+                </p>
+                <a href="../rental-booking-web/HopstayWebRentalBooking.html" class="inline-flex items-center justify-center rounded-full bg-light-secondary px-5 py-2.5 text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                  <span data-design-text-token="label-lg">Book scooty</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Vehicle 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 gap-4">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">
+                    600m from Madikeri hub
+                  </span>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mt-1">Compact Hill SUV</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">5 seats · Automatic · Unlimited km</p>
+                </div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCS99gkNOhIXXQg1OUEFgJ5ESVeZRaR-3i2FXuZKx9QGlHtx7JSarmNorI1ovlaOrljWE4EAm7EgHfWs8B71ZeI8PqjKN7dlzvEjnwIh_uxeraYpF0a2vuaKZW1grMl6NtgZ3C9C9gb1TUjsUyz-jLVEnuD0KPmQTw1afWH1yzWAsk4LOE1YpULci-SFCZYlTyJWJ9QMPSOgOtdDQpvXg_l_WOxkE9jQQZofxexLOlKLm8I7N2IFmSw6g" alt="Silver compact SUV parked on scenic hill road" class="w-28 h-20 rounded object-cover shrink-0">
+              </div>
+              <footer class="flex items-center justify-between pt-4 border-t border-light-outline-variant">
+                <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                  ₹1,850 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ day</span>
+                </p>
+                <a href="../rental-booking-web/HopstayWebRentalBooking.html" class="inline-flex items-center justify-center rounded-full bg-light-secondary px-5 py-2.5 text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+                  <span data-design-text-token="label-lg">Book car</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel: Scooties (hidden by default) -->
+      <section id="web-panel-scooties" role="tabpanel" aria-labelledby="web-tab-scooties" hidden class="flex flex-col gap-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Nearby scooty rentals</h2>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Independent booking · 2 helmets included</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">
+                  250m from Assagao stays
+                </span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mt-1">Honda Activa 6G</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2 helmets · Automatic · Self pickup</p>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHlTlao7U3oLOhnm3xJm6XJ-CWCahOnnsi6qbmv2Bu6MVVcXo0vh6DJW-R_SJ7oVjUB2zUqGVJkEkQtZfKzXFnuadWGGXIhqjpCxQf6NCo-mqsk7QXAINjtUz1y_WbrVHTkChBY4SigfxVDr2k4m4Qlxe4cwab_xP5FAREqPxdF1O1S0bz4Q6FM0pB2WugwAXI2BaeqoVuCRJNFPF7RyVwIWsOfry61fu0_J5wRg_PoaobL4mV5Q33_HYC-Pgk" alt="White scooter parked on sunlit lane" class="w-28 h-20 rounded object-cover shrink-0">
+            </div>
+            <footer class="flex items-center justify-between pt-4 border-t border-light-outline-variant">
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                ₹499 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ day</span>
+              </p>
+              <button type="button" class="inline-flex items-center justify-center rounded-full bg-light-secondary px-5 py-2.5 text-light-on-secondary font-label text-label-lg">
+                <span data-design-text-token="label-lg">Book scooty</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Panel: Cars (hidden by default) -->
+      <section id="web-panel-cars" role="tabpanel" aria-labelledby="web-tab-cars" hidden class="flex flex-col gap-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Nearby car rentals</h2>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Independent booking · Unlimited km</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 gap-4">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">
+                  600m from Madikeri hub
+                </span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mt-1">Compact Hill SUV</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">5 seats · Automatic · Unlimited km</p>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCS99gkNOhIXXQg1OUEFgJ5ESVeZRaR-3i2FXuZKx9QGlHtx7JSarmNorI1ovlaOrljWE4EAm7EgHfWs8B71ZeI8PqjKN7dlzvEjnwIh_uxeraYpF0a2vuaKZW1grMl6NtgZ3C9C9gb1TUjsUyz-jLVEnuD0KPmQTw1afWH1yzWAsk4LOE1YpULci-SFCZYlTyJWJ9QMPSOgOtdDQpvXg_l_WOxkE9jQQZofxexLOlKLm8I7N2IFmSw6g" alt="Silver compact SUV parked on scenic hill road" class="w-28 h-20 rounded object-cover shrink-0">
+            </div>
+            <footer class="flex items-center justify-between pt-4 border-t border-light-outline-variant">
+              <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+                ₹1,850 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ day</span>
+              </p>
+              <button type="button" class="inline-flex items-center justify-center rounded-full bg-light-secondary px-5 py-2.5 text-light-on-secondary font-label text-label-lg">
+                <span data-design-text-token="label-lg">Book car</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hopstay · Stays, nearby scooties &amp; cars, and AI trip planning</p>
+        <div class="flex items-center gap-6">
+          <a href="#stays" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Stays</a>
+          <a href="#scooties" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Scooty Rentals</a>
+          <a href="#cars" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Car Rentals</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.web-mode-tab');
+      const panels = {
+        stays: document.getElementById('web-panel-stays'),
+        scooties: document.getElementById('web-panel-scooties'),
+        cars: document.getElementById('web-panel-cars')
+      };
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const mode = tab.getAttribute('data-mode');
+          tabs.forEach(function (t) {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', String(isSelected));
+            t.setAttribute('tabindex', isSelected ? '0' : '-1');
+            t.classList.toggle('bg-light-primary', isSelected);
+            t.classList.toggle('text-light-on-primary', isSelected);
+            t.classList.toggle('text-light-on-surface-variant', !isSelected);
+          });
+          Object.keys(panels).forEach(function (key) {
+            if (key === mode) {
+              panels[key].removeAttribute('hidden');
+            } else {
+              panels[key].setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      const aiResponse = document.getElementById('web-ai-response');
+      const aiResponseText = document.getElementById('web-ai-response-text');
+      const aiChips = document.querySelectorAll('.web-ai-chip');
+      const aiForm = document.querySelector('[data-component-id="searchbar-with-suggestions"]');
+
+      if (aiForm && aiResponse) {
+        aiForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          aiResponse.classList.remove('hidden');
+        });
+      }
+      aiChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const reply = chip.getAttribute('data-reply');
+          if (reply && aiResponseText) {
+            aiResponseText.textContent = reply;
+          }
+          if (aiResponse) aiResponse.classList.remove('hidden');
+        });
+      });
+
+      const guestChip = document.getElementById('web-chip-guests');
+      const guestLabel = document.getElementById('web-guests-label');
+      const guestOptions = ['2 guests', '3 guests', '4 guests', '1 guest'];
+      let guestIndex = 0;
+      if (guestChip && guestLabel) {
+        guestChip.addEventListener('click', function () {
+          guestIndex = (guestIndex + 1) % guestOptions.length;
+          guestLabel.textContent = guestOptions[guestIndex];
+        });
+      }
+
+      document.querySelectorAll('.wishlist-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          const next = !pressed;
+          btn.setAttribute('aria-pressed', String(next));
+          btn.classList.toggle('text-light-primary', next);
+          btn.classList.toggle('text-light-on-surface', !next);
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.style.fontVariationSettings = next ? "'FILL' 1" : "'FILL' 0";
+          }
+        });
+      });
+
+      const cityPills = document.querySelectorAll('.web-city-pill');
+      const destCards = document.querySelectorAll('.web-dest-card');
+      const filterableCards = document.querySelectorAll('.filterable-card');
+      const filterableStays = document.querySelectorAll('.filterable-stay');
+      const filterStatus = document.getElementById('web-filter-status');
+      const staysEmpty = document.getElementById('web-stays-empty');
+      const resetFilterBtn = document.getElementById('web-reset-filter-btn');
+      const searchForm = document.querySelector('[data-component-id="searchbar-standard"]');
+      const searchInput = document.getElementById('web-search-input');
+      const optionalSections = [
+        document.getElementById('web-section-must-visit'),
+        document.getElementById('web-section-dining'),
+        document.getElementById('web-section-experiences')
+      ];
+
+      function applyDestinationFilter(cityOrQuery) {
+        const raw = (cityOrQuery || 'all').trim().toLowerCase();
+        const knownCities = ['goa', 'manali', 'jaipur', 'udaipur', 'coorg'];
+        const matchedCity = knownCities.find(function (c) { return raw === c || raw.indexOf(c) !== -1; });
+        const mode = raw === '' || raw === 'all' ? 'all' : (matchedCity || raw);
+
+        cityPills.forEach(function (pill) {
+          const isMatch = pill.getAttribute('data-filter-city') === mode;
+          pill.classList.toggle('bg-light-primary', isMatch);
+          pill.classList.toggle('text-light-on-primary', isMatch);
+          pill.classList.toggle('bg-light-surface-container-low', !isMatch);
+          pill.classList.toggle('text-light-on-surface-variant', !isMatch);
+          pill.classList.toggle('border', !isMatch);
+          pill.classList.toggle('border-light-outline-variant', !isMatch);
+        });
+
+        destCards.forEach(function (card) {
+          const isMatch = card.getAttribute('data-filter-city') === mode;
+          card.classList.toggle('border-light-primary', isMatch);
+          card.classList.toggle('ring-1', isMatch);
+          card.classList.toggle('ring-light-primary', isMatch);
+        });
+
+        filterableCards.forEach(function (card) {
+          const cardCity = (card.getAttribute('data-city') || '').toLowerCase();
+          const cardText = (card.textContent || '').toLowerCase();
+          const visible = mode === 'all' || cardCity === mode || (!matchedCity && cardText.indexOf(mode) !== -1);
+          card.classList.toggle('hidden', !visible);
+        });
+
+        let visibleStays = 0;
+        filterableStays.forEach(function (stay) {
+          if (!stay.classList.contains('hidden')) visibleStays += 1;
+        });
+
+        if (staysEmpty) {
+          staysEmpty.classList.toggle('hidden', visibleStays > 0);
+        }
+
+        if (filterStatus) {
+          if (mode === 'all') {
+            filterStatus.textContent = 'Showing ' + visibleStays + ' verified stays across all destinations';
+          } else {
+            const label = mode.charAt(0).toUpperCase() + mode.slice(1);
+            filterStatus.textContent = 'Showing ' + visibleStays + ' verified ' + (visibleStays === 1 ? 'stay' : 'stays') + ' for ' + label;
+          }
+        }
+
+        optionalSections.forEach(function (sec) {
+          if (!sec) return;
+          const anyVisible = Array.prototype.some.call(sec.querySelectorAll('.filterable-card'), function (c) {
+            return !c.classList.contains('hidden');
+          });
+          sec.classList.toggle('hidden', !anyVisible);
+        });
+      }
+
+      cityPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const city = pill.getAttribute('data-filter-city') || 'all';
+          if (searchInput) searchInput.value = city === 'all' ? '' : city.charAt(0).toUpperCase() + city.slice(1);
+          applyDestinationFilter(city);
+        });
+      });
+
+      destCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          const city = card.getAttribute('data-filter-city') || 'all';
+          if (searchInput) searchInput.value = city.charAt(0).toUpperCase() + city.slice(1);
+          applyDestinationFilter(city);
+        });
+      });
+
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          applyDestinationFilter(searchInput.value);
+        });
+        searchInput.addEventListener('input', function () {
+          if (searchInput.value.trim() === '') applyDestinationFilter('all');
+        });
+      }
+
+      if (resetFilterBtn) {
+        resetFilterBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          applyDestinationFilter('all');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
