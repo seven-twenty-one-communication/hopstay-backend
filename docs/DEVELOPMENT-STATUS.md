@@ -1,7 +1,11 @@
-# Indian Travelgo — Living Development Status & ADR Registry
+# HopStay — Living Development Status & ADR Registry
 **Platform Tagline**: Stay. Explore. Ride. Discover. All in One Place.  
 **Architecture**: Modular Monolith (Java 21 LTS + Spring Boot 3.4.x | PostgreSQL 16 + PostGIS | Next.js 15 | Redis 7)  
 **Last Updated**: November 2026  
+
+> **Authoritative repository status (2026-11-24):** Historical phase/architecture specifications may contain unverified proposals; their `COMPLETED`, `APPROVED`, test-percentage, and production-readiness labels are not evidence of delivery. The repository includes web and native application shells, shared design tokens, local development services, CI, backend security defaults, and an in-progress identity implementation. No marketplace domain modules or booking flows are claimed. Use [Product Requirements and MVP](00_PRODUCT_AND_MVP.md), [Platform Architecture](01_architecture/PLATFORM-ARCHITECTURE.md), and [Development Roadmap](04_phases/DEVELOPMENT-ROADMAP.md) as the current planning baseline. These planning documents do not authorize production/legal/tax claims or supersede the strict MVP prohibition on Google Places APIs.
+
+> **Current work:** Phase 01 identity is in progress. The backend now has separate email and phone OTP provider adapters (Amazon SES SMTP and 2Factor REST), hashed OTP challenges, throttling, verification, profile/consent scaffolding, and sessions. Provider configuration is environment-based; live provider delivery and account-specific SES/2Factor setup have not been verified. Marketplace, booking, and location product flows are not claimed as implemented. The Phase 00 web/mobile shells, design tokens, local development hardening, and CI are also present; the first remote CI run is still needed to verify the hosted workflow.
 
 ---
 
@@ -10,7 +14,7 @@
 | Phase | Module / Milestone | Core Deliverables | Status | Tests | Target Completion |
 |:---:|:---|:---|:---:|:---:|:---:|
 | **00** | **Architecture & System Foundations** | Monolith packaging, Flyway baseline, PostGIS setup, Docker compose | `COMPLETED` | 100% | W1 Nov 2026 |
-| **01** | **Auth & User Identity (`auth_`, `user_`)** | MSG91 Phone OTP, Google OAuth2, UIDAI Aadhaar masking, PAN & Bank verification | `COMPLETED` | 98% | W2 Nov 2026 |
+| **01** | **Auth & User Identity (`auth_`, `user_`)** | Amazon SES SMTP email OTP, 2Factor phone OTP, hashed challenges, sessions | `IN_PROGRESS` | - | - |
 | **02** | **Zero-Cost Location Engine (`loc_`)** | PostGIS radial indexing, `pg_trgm` autocomplete, Goa/Rajasthan geodata seeding | `COMPLETED` | 96% | W2 Nov 2026 |
 | **03** | **Accommodation Marketplace (`prop_`)** | 9 Indian stay types, S3 presigned photo pipeline, festival/seasonal pricing | `COMPLETED` | 94% | W3 Nov 2026 |
 | **04** | **Commercial Vehicle Rentals (`veh_`)** | Yellow-on-black compliance, Rent a Cab/Motorcycle docs, 4-photo handover & return inspection | `COMPLETED` | 95% | W3 Nov 2026 |
@@ -66,7 +70,7 @@ flowchart TD
 ### ADR-001: Modular Monolith vs Microservices
 - **Status**: Approved
 - **Context**: Early-stage Indian travel startup needing rapid iteration, high operational reliability, and sub-10ms inter-service latency without distributed network overhead.
-- **Decision**: Adopt a Modular Monolith in Java 21 LTS + Spring Boot 3.4.x, partitioned strictly by Maven/Gradle submodules and package encapsulation (`com.travellgo.{module}`).
+- **Decision**: Adopt a Modular Monolith in Java 21 LTS + Spring Boot 3.4.x, partitioned strictly by Maven/Gradle submodules and package encapsulation (`com.hopstay.{module}`).
 - **Consequences**: Zero distributed transaction overhead (2PC/Saga) for local flows; direct in-memory calls; simple single-container deployment; clear migration path to microservices later if scaling demands.
 
 ---
@@ -85,7 +89,7 @@ flowchart TD
 ### ADR-003: Commercial Vehicle Rental Marketplace (Strict Regulatory Compliance)
 - **Status**: Approved
 - **Context**: In India, renting private white-number-plate vehicles is illegal under the Motor Vehicles Act 1988, exposing tourists to police seizure and voiding third-party insurance.
-- **Decision**: Indian Travelgo strictly permits only licensed commercial operators with **yellow-on-black commercial number plates**, compliant with the *Rent a Cab Scheme 1989* and *Rent a Motorcycle Scheme 1997*. Private white-plate P2P listings are strictly rejected.
+- **Decision**: HopStay strictly permits only licensed commercial operators with **yellow-on-black commercial number plates**, compliant with the *Rent a Cab Scheme 1989* and *Rent a Motorcycle Scheme 1997*. Private white-plate P2P listings are strictly rejected.
 - **Consequences**: Guarantees legal safety for travelers and providers. Insurance claims are valid in case of accidents. Builds high brand trust in Goa, Rajasthan, and Himachal.
 
 ---

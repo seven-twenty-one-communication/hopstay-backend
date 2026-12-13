@@ -1,4 +1,4 @@
-# Indian Travelgo — Edge Cases & Failure Scenarios
+# HopStay — Edge Cases & Failure Scenarios
 
 **Document Status:** Testing & QA Specification  
 **Purpose:** Enumerate high-risk real-world Indian travel, network, concurrency, payment, and AI edge cases and define exact expected UI + backend behaviour.
@@ -42,6 +42,6 @@
 
 | # | Scenario | Expected Backend Behaviour | Expected Frontend Behaviour |
 |---|---|---|---|
-| **EC-13** | **Ask Me AI provider times out (> 10s) or returns malformed JSON** | Backend catches provider failure, queries deterministic top-rated stays/destinations from PostGIS, returns structured fallback blocks. | User receives valid stay cards with subtle banner `"Showing curated TravelGo stays while smart assistant reconnects."` |
+| **EC-13** | **Ask Me AI provider times out (> 10s) or returns malformed JSON** | Backend catches provider failure, queries deterministic top-rated stays/destinations from PostGIS, returns structured fallback blocks. | User receives valid stay cards with subtle banner `"Showing curated HopStay stays while smart assistant reconnects."` |
 | **EC-14** | **Ask Me user asks for `"illegal white-plate bike rental in Goa"`** | Grounded prompt/policy rejects private P2P listings; returns only verified commercial yellow-plate vendors or policy explanation. | Displays verified commercial rental vendors (`0%` initial platform commission) with compliance badge. |
 | **EC-15** | **Local vendor attempts onboarding with private white number plate** | `422 COMMERCIAL_PLATE_REQUIRED` | Inline error explains Indian Motor Vehicles Act commercial plate requirement and blocks submission cleanly. |

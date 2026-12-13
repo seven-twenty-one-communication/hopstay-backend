@@ -6,7 +6,7 @@
 
 ## 1. Screen Purpose
 
-Present complete, trustworthy, verified information for a single TravelGo accommodation listing (`/stays/[slug]`)—including high-resolution photo gallery, host profile, amenities, house rules, cancellation policy, approximate neighbourhood map, verified guest reviews, and a live server-quoted sticky booking rail—converting browsing travellers into checkout holds.
+Present complete, trustworthy, verified information for a single HopStay accommodation listing (`/stays/[slug]`)—including high-resolution photo gallery, host profile, amenities, house rules, cancellation policy, approximate neighbourhood map, verified guest reviews, and a live server-quoted sticky booking rail—converting browsing travellers into checkout holds.
 
 ## 2. Target User
 
@@ -36,7 +36,7 @@ Present complete, trustworthy, verified information for a single TravelGo accomm
      - **House Rules & Safety:** Check-in `2:00 PM`, Check-out `11:00 AM`, Govt ID required at physical hotel/homestay check-in (standard hospitality check-in rule, *not* mandatory online KYC at registration), Quiet hours, Pet/Smoking rules.
      - **Cancellation Policy Summary:** Clear plain-language tiers (e.g., *Free cancellation up to 48 hours before check-in; 50% refund up to 24 hours*).
      - **Verified Guest Reviews:** Overall star rating, 6 sub-score bars (`Cleanliness`, `Accuracy`, `Check-in`, `Communication`, `Location`, `Value`), and paginated verified-stay review cards with host replies.
-     - **Neighbourhood & Location Map:** Leaflet + OSM display-only map showing **approximate circle radius** (`500m` privacy radius before booking; exact pin unlocked in `/trips` after booking confirmation) + straight-line distances to curated TravelGo POIs (e.g., *Anjuna Beach — ~1.2 km*, *Nearest Local Scooter Hub — ~600 m*).
+     - **Neighbourhood & Location Map:** Leaflet + OSM display-only map showing **approximate circle radius** (`500m` privacy radius before booking; exact pin unlocked in `/trips` after booking confirmation) + straight-line distances to curated HopStay POIs (e.g., *Anjuna Beach — ~1.2 km*, *Nearest Local Scooter Hub — ~600 m*).
    - **Right Column (Desktop `>=1280px` Sticky Booking Rail, `#FFFFFF`, `16px` radius, `shadow-floating`):**
      - Price header: `₹6,400` `/ night` (`tabular-nums`) + rating summary.
      - Check-in / Check-out date selector + Guest stepper (`Adults`, `Children`, `Infants`).
@@ -55,7 +55,7 @@ Present complete, trustworthy, verified information for a single TravelGo accomm
 - `RoomSelectorCards` (for properties with multiple bookable room categories).
 - `AmenitiesModal` (grouped by Essentials, Outdoors, Kitchen, Safety).
 - `ReviewsSection` + `ReviewDetailModal`.
-- `ApproximateLocationMap` (Leaflet circle marker + nearby curated TravelGo POIs).
+- `ApproximateLocationMap` (Leaflet circle marker + nearby curated HopStay POIs).
 
 ## 6. User Interactions
 
@@ -90,7 +90,7 @@ Present complete, trustworthy, verified information for a single TravelGo accomm
 
 ## 11. Empty State
 
-- **0 Reviews yet:** Displays `"New on TravelGo — No verified guest reviews yet"` badge cleanly without hiding property details.
+- **0 Reviews yet:** Displays `"New on HopStay — No verified guest reviews yet"` badge cleanly without hiding property details.
 - **Selected dates unavailable:** Sticky Rail displays `#F36B45` notice `"Selected dates are unavailable. Try shifting dates or choosing another room type."` + quick button `Show next available dates`.
 
 ## 12. Error State

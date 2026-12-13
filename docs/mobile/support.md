@@ -16,7 +16,7 @@ Provide travellers fast, reassuring resolution for urgent check-in problems, pay
 - Tapping **Help & Support** tile on **Profile & Settings** (`ProfileTab`).
 - Tapping the **Help (`?`) icon** inside **Booking Details** (`TripsTab` — auto-attaches `bookingId` & `bookingReference`).
 - Tapping **Contact Support** on **Payment Failure** screen.
-- Deep link `travellgo://support?bookingId={id}`.
+- Deep link `hopstay://support?bookingId={id}`.
 
 ## 4. Layout & Visual Hierarchy
 
@@ -38,13 +38,13 @@ Provide travellers fast, reassuring resolution for urgent check-in problems, pay
    - `Account & OTP Login`
    - `Safety & Trust`
 5. **Contact Support Section (`#F7F4EF` Warm Cream card, `16px` radius):**
-   - Headline: *"Still need help? Talk to TravelGo Support"*
+   - Headline: *"Still need help? Talk to HopStay Support"*
    - Primary CTA (`#F36B45`, `48px` height): `Raise a Support Ticket` (opens structured Contact Support form).
    - Secondary Options:
      - `Urgent Check-In Helpline (7 AM – 11 PM IST)` -> Phone dialer (`tel:+91...` placeholder configured via remote config).
-     - `Email Support` -> `support@travellgo.com` (mailto or copy).
+     - `Email Support` -> `support@hopstay.com` (mailto or copy).
 6. **Grievance Redressal Footer (Indian Consumer Protection / E-Commerce Rules):**
-   - Concise collapsible disclosure listing Grievance Officer name/designation, email (`grievance@travellgo.com`), and response SLA (`48h` acknowledgement, `15–30` days resolution per Indian IT/E-Commerce norms).
+   - Concise collapsible disclosure listing Grievance Officer name/designation, email (`grievance@hopstay.com`), and response SLA (`48h` acknowledgement, `15–30` days resolution per Indian IT/E-Commerce norms).
 
 ### 4.2 Contact Support / Raise Ticket Screen
 1. **Select Related Booking (Optional dropdown for signed-in users; pre-filled if from `BookingDetails`):**
@@ -106,7 +106,7 @@ All Support endpoints below are **Proposed API Contract (Not Yet Implemented)**:
   - *"No support tickets yet — we're here whenever you need us."* + `Browse FAQs`.
 
 ## 12. Error State
-- **Ticket Submission Failure (Offline / 5xx):** Keep all typed text and selected attachments intact! Show Crimson error bar: *"Couldn't submit your ticket right now. Retry or call our helpline / email support@travellgo.com."*
+- **Ticket Submission Failure (Offline / 5xx):** Keep all typed text and selected attachments intact! Show Crimson error bar: *"Couldn't submit your ticket right now. Retry or call our helpline / email support@hopstay.com."*
 - **Attachment Too Large (`> 5 MB` or unsupported format):** Inline warning `"Please select a JPG/PNG screenshot under 5 MB."`
 
 ## 13. Success State
@@ -120,7 +120,7 @@ All Support endpoints below are **Proposed API Contract (Not Yet Implemented)**:
 
 ## 15. Accessibility
 - FAQ accordions announce expanded/collapsed state cleanly.
-- Urgent helpline button labelled `"Call TravelGo urgent check-in helpline"`.
+- Urgent helpline button labelled `"Call HopStay urgent check-in helpline"`.
 - Form validation errors focus the first invalid field and announce via live region.
 
 ## 16. Responsive Behaviour

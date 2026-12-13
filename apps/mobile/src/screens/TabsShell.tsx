@@ -1,282 +1,217 @@
-import React, { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { colors, radii, spacing } from "@travellgo/design-tokens";
+import React, { createContext, useContext, useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { MaterialIcons } from "@expo/vector-icons";
 import { ActiveRole, ProfileResponse } from "../api/identity";
-import { AskMeScreen } from "./AskMeScreen";
+import { StaySummary, VehicleSummary } from "../api/marketplace";
+import { stitchColors, stitchTypography } from "../theme/stitch";
+import { HomeScreen } from "./HomeScreen";
 import { ExploreScreen } from "./ExploreScreen";
-import { MobileTripItem, TripsScreen } from "./TripsScreen";
+import { StayDetailScreen } from "./StayDetailScreen";
+import { RentalBookingScreen } from "./RentalBookingScreen";
+import { CheckoutScreen } from "./CheckoutScreen";
+import { TripsScreen } from "./TripsScreen";
+import { AskMeScreen } from "./AskMeScreen";
+import { ProfileScreen } from "./ProfileScreen";
 import { WishlistScreen } from "./WishlistScreen";
 
-type TabKey = "explore" | "askme" | "wishlist" | "trips" | "profile";
+export type TabKey = "explore" | "askme" | "wishlist" | "trips" | "profile";
+type Route =
+  | { screen: "Home" }
+  | { screen: "Explore"; params: { slug: string; checkInDate?: string; checkOutDate?: string; guestsCount?: number } }
+  | { screen: "StayDetail"; params: { slug: string; checkInDate?: string; checkOutDate?: string; guestsCount?: number } }
+  | { screen: "RentalBooking"; params: { vehicle?: VehicleSummary; pickupDate?: string; returnDate?: string } }
+  | { screen: "Checkout"; params: { stay?: StaySummary; checkInDate?: string; checkOutDate?: string; guestsCount?: number } };
+type NavigateArgs =
+  | ["Home"]
+  | ["Explore", { slug: string; checkInDate?: string; checkOutDate?: string; guestsCount?: number }]
+  | ["StayDetail", { slug: string; checkInDate?: string; checkOutDate?: string; guestsCount?: number }]
+  | ["RentalBooking", { vehicle?: VehicleSummary; pickupDate?: string; returnDate?: string }]
+  | ["Checkout", { stay?: StaySummary; checkInDate?: string; checkOutDate?: string; guestsCount?: number }];
+
+interface NavigationValue {
+  navigate: (...args: NavigateArgs) => void;
+  goBack: () => void;
+  selectTab: (tab: TabKey) => void;
+}
+
+export const NavigationContext = createContext<NavigationValue>({
+  navigate: () => undefined,
+  goBack: () => undefined,
+  selectTab: () => undefined,
+});
+
+export const useAppNavigation = () => useContext(NavigationContext);
 
 export function TabsShell({
   profile,
   activeRole,
   onChangeRole,
+  accessToken,
   onOpenAuth,
   onSignOut,
+  onRetryProfile,
 }: {
   profile: ProfileResponse | null;
   activeRole: ActiveRole;
   onChangeRole: (role: ActiveRole) => void;
+  accessToken: string | null;
   onOpenAuth: () => void;
-  onSignOut: () => void;
+  onSignOut: () => Promise<void>;
+  onRetryProfile: () => void;
 }) {
   const [tab, setTab] = useState<TabKey>("explore");
-  const [trips, setTrips] = useState<MobileTripItem[]>([]);
+  const [screenStack, setScreenStack] = useState<Route[]>([{ screen: "Home" }]);
+  const currentRoute = screenStack[screenStack.length - 1];
+  const isRootTab = screenStack.length === 1;
 
-  const tabs: Array<{ key: TabKey; label: string }> = [
-    { key: "explore", label: "Explore" },
-    { key: "askme", label: "Ask Me" },
-    { key: "wishlist", label: "Wishlist" },
-    { key: "trips", label: "Trips" },
-    { key: "profile", label: "Profile" },
+  const navigate: NavigationValue["navigate"] = (...args) => {
+    let route: Route;
+    switch (args[0]) {
+      case "Home":
+        route = { screen: "Home" };
+        break;
+      case "Explore":
+        route = { screen: "Explore", params: args[1] };
+        break;
+      case "StayDetail":
+        route = { screen: "StayDetail", params: args[1] };
+        break;
+      case "RentalBooking":
+        route = { screen: "RentalBooking", params: args[1] };
+        break;
+      case "Checkout":
+        route = { screen: "Checkout", params: args[1] };
+        break;
+    }
+    setTab("explore");
+    setScreenStack((stack) => [...stack, route]);
+  };
+
+  const goBack = () => {
+    setScreenStack((stack) => (stack.length > 1 ? stack.slice(0, -1) : stack));
+  };
+
+  const selectTab = (nextTab: TabKey) => {
+    setTab(nextTab);
+    setScreenStack([{ screen: "Home" }]);
+  };
+
+  const renderExploreTab = () => {
+    switch (currentRoute.screen) {
+      case "Explore":
+        return (
+          <ExploreScreen
+            slug={currentRoute.params.slug}
+            checkInDate={currentRoute.params.checkInDate}
+            checkOutDate={currentRoute.params.checkOutDate}
+            guestsCount={currentRoute.params.guestsCount}
+          />
+        );
+      case "StayDetail":
+        return (
+          <StayDetailScreen
+            slug={currentRoute.params.slug}
+            checkInDate={currentRoute.params.checkInDate}
+            checkOutDate={currentRoute.params.checkOutDate}
+            guestsCount={currentRoute.params.guestsCount}
+            accessToken={accessToken}
+            onRequireAuth={onOpenAuth}
+          />
+        );
+      case "RentalBooking":
+        return (
+          <RentalBookingScreen
+            vehicle={currentRoute.params.vehicle}
+            pickupDate={currentRoute.params.pickupDate}
+            returnDate={currentRoute.params.returnDate}
+            accessToken={accessToken}
+            onRequireAuth={onOpenAuth}
+          />
+        );
+      case "Checkout":
+        return (
+          <CheckoutScreen
+            stay={currentRoute.params.stay}
+            checkInDate={currentRoute.params.checkInDate}
+            checkOutDate={currentRoute.params.checkOutDate}
+            guestsCount={currentRoute.params.guestsCount}
+            accessToken={accessToken}
+            onRequireAuth={onOpenAuth}
+          />
+        );
+      case "Home":
+      default:
+        return <HomeScreen accessToken={accessToken} />;
+    }
+  };
+
+  const tabs: Array<{ key: TabKey; label: string; icon: keyof typeof MaterialIcons.glyphMap }> = [
+    { key: "explore", label: "Explore", icon: "explore" },
+    { key: "askme", label: "Ask Me", icon: "auto-awesome" },
+    { key: "wishlist", label: "Wishlist", icon: "favorite" },
+    { key: "trips", label: "Trips", icon: "luggage" },
+    { key: "profile", label: "Profile", icon: "person" },
   ];
 
   return (
-    <View style={styles.root}>
-      <ScrollView contentContainerStyle={styles.content}>
-        {tab === "explore" && (
-          <ExploreScreen
-            onBooked={(trip) => {
-              setTrips((prev) => [trip, ...prev]);
-              setTab("trips");
-            }}
-          />
-        )}
+    <NavigationContext.Provider value={{ navigate, goBack, selectTab }}>
+      <View style={styles.root}>
+        <View style={styles.content}>
+          {tab === "explore" ? renderExploreTab() : null}
+          {tab === "wishlist" ? (
+            <WishlistScreen accessToken={accessToken} onRequireAuth={onOpenAuth} />
+          ) : null}
+          {tab === "trips" ? (
+            <TripsScreen accessToken={accessToken} onRequireAuth={onOpenAuth} />
+          ) : null}
+          {tab === "askme" ? <AskMeScreen /> : null}
+          {tab === "profile" ? (
+            <ProfileScreen
+              accessToken={accessToken}
+              profile={profile}
+              activeRole={activeRole}
+              onChangeRole={onChangeRole}
+              onOpenAuth={onOpenAuth}
+              onSignOut={onSignOut}
+              onRetryProfile={onRetryProfile}
+            />
+          ) : null}
+        </View>
 
-        {tab === "wishlist" && <WishlistScreen />}
-
-        {tab === "trips" && (
-          <TripsScreen
-            trips={trips}
-            onCancelTrip={(id) =>
-              setTrips((prev) =>
-                prev.map((t) =>
-                  t.id === id ? { ...t, status: "CANCELLED" } : t
-                )
-              )
-            }
-          />
-        )}
-
-        {tab === "askme" && <AskMeScreen />}
-
-        {tab === "profile" && (
-          <View style={styles.profileWrap}>
-            <View style={styles.darkCard}>
-              <Text style={styles.badge}>ACTIVE MODE: {activeRole}</Text>
-              <Text style={styles.darkTitle}>
-                {profile?.displayName ?? "Guest Explorer"}
-              </Text>
-              <Text style={styles.darkBody}>
-                {profile?.phone ?? profile?.email ?? "Sign in with +91 OTP to sync trips & partner tools."}
-              </Text>
-            </View>
-
-            <View style={styles.infoCard}>
-              <Text style={styles.infoTitle}>Switch Role Mode</Text>
-              <View style={styles.roleRow}>
-                {(["GUEST", "HOST", "VEHICLE_PROVIDER"] as ActiveRole[]).map((r) => (
-                  <Pressable
-                    key={r}
-                    onPress={() => onChangeRole(r)}
-                    style={[
-                      styles.roleChip,
-                      activeRole === r && styles.roleChipActive,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.roleChipText,
-                        activeRole === r && styles.roleChipTextActive,
-                      ]}
-                    >
-                      {r === "GUEST"
-                        ? "Traveller"
-                        : r === "HOST"
-                        ? "Host"
-                        : "Ride Partner"}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-
-              {profile ? (
-                <Pressable onPress={onSignOut} style={styles.signOutBtn}>
-                  <Text style={styles.signOutText}>Sign out</Text>
+        {isRootTab ? (
+          <View style={styles.tabBar}>
+            {tabs.map(({ key, label, icon }) => {
+              const active = tab === key;
+              return (
+                <Pressable
+                  key={key}
+                  onPress={() => selectTab(key)}
+                  style={styles.tabItem}
+                  accessibilityRole="tab"
+                  accessibilityLabel={label}
+                  accessibilityState={{ selected: active }}
+                >
+                  <MaterialIcons
+                    name={icon}
+                    size={22}
+                    color={active ? stitchColors.primaryAccessible : stitchColors.onSurfaceVariant}
+                  />
+                  <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{label}</Text>
                 </Pressable>
-              ) : (
-                <Pressable onPress={onOpenAuth} style={styles.signInBtn}>
-                  <Text style={styles.signInText}>Log in or sign up</Text>
-                </Pressable>
-              )}
-            </View>
-
-            {activeRole === "HOST" && (
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>Host Partner Console</Text>
-                <Text style={styles.infoBody}>
-                  Manage property listings, nightly tariffs, and incoming stay reservations.
-                </Text>
-              </View>
-            )}
-
-            {activeRole === "VEHICLE_PROVIDER" && (
-              <View style={styles.infoCard}>
-                <Text style={styles.infoTitle}>Local Vendor Console (0% Launch Fee)</Text>
-                <Text style={styles.infoBody}>
-                  Manage commercial yellow-plate scooters, bikes, cars, and rental enquiries.
-                </Text>
-              </View>
-            )}
+              );
+            })}
           </View>
-        )}
-      </ScrollView>
-
-      {/* Airbnb-style 5-Tab Bottom Bar */}
-      <View style={styles.tabBar}>
-        {tabs.map(({ key, label }) => {
-          const active = tab === key;
-          return (
-            <Pressable
-              key={key}
-              onPress={() => setTab(key)}
-              style={styles.tabItem}
-            >
-              <View
-                style={[styles.tabDot, active && styles.tabDotActive]}
-              />
-              <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>
-                {label}
-              </Text>
-            </Pressable>
-          );
-        })}
+        ) : null}
       </View>
-    </View>
+    </NavigationContext.Provider>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.paper },
-  content: { padding: spacing.md, paddingBottom: spacing.xxl },
-  searchPill: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: colors.line,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: 12,
-    marginBottom: spacing.md,
-  },
-  searchTitle: { fontSize: 14, fontWeight: "700", color: colors.ink },
-  searchSub: { fontSize: 12, color: colors.mutedText, marginTop: 2 },
-  pillarRow: {
-    flexDirection: "row",
-    gap: spacing.sm,
-    marginBottom: spacing.md,
-  },
-  pillarBtn: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: colors.line,
-    paddingVertical: 10,
-    alignItems: "center",
-  },
-  pillarBtnActive: {
-    backgroundColor: colors.ink,
-    borderColor: colors.ink,
-  },
-  pillarText: { fontSize: 13, fontWeight: "600", color: colors.inkSoft },
-  pillarTextActive: { color: colors.surface },
-  darkCard: {
-    backgroundColor: colors.ink,
-    borderRadius: radii.pass,
-    padding: spacing.lg,
-  },
-  badge: {
-    color: colors.terracottaSoft,
-    fontSize: 11,
-    fontWeight: "700",
-    letterSpacing: 1,
-  },
-  darkTitle: {
-    marginTop: spacing.sm,
-    color: colors.surface,
-    fontSize: 20,
-    fontWeight: "700",
-  },
-  darkBody: {
-    marginTop: spacing.xs,
-    color: colors.line,
-    fontSize: 13,
-    lineHeight: 20,
-  },
-  infoCard: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    borderColor: colors.line,
-    padding: spacing.lg,
-  },
-  infoTitle: { fontSize: 17, fontWeight: "700", color: colors.ink },
-  infoBody: {
-    marginTop: spacing.xs,
-    fontSize: 13,
-    lineHeight: 20,
-    color: colors.inkSoft,
-  },
-  profileWrap: { gap: spacing.md },
-  roleRow: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 12 },
-  roleChip: {
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: colors.line,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-  },
-  roleChipActive: {
-    backgroundColor: colors.terracottaSoft,
-    borderColor: colors.terracotta,
-  },
-  roleChipText: { fontSize: 12, fontWeight: "600", color: colors.ink },
-  roleChipTextActive: { color: colors.terracotta },
-  signInBtn: {
-    marginTop: spacing.md,
-    backgroundColor: colors.terracotta,
-    borderRadius: radii.pill,
-    paddingVertical: 12,
-    alignItems: "center",
-  },
-  signInText: { color: colors.surface, fontSize: 14, fontWeight: "700" },
-  signOutBtn: {
-    marginTop: spacing.md,
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: colors.danger,
-    paddingVertical: 10,
-    alignItems: "center",
-  },
-  signOutText: { color: colors.danger, fontSize: 13, fontWeight: "700" },
-  tabBar: {
-    flexDirection: "row",
-    borderTopWidth: 1,
-    borderTopColor: colors.line,
-    backgroundColor: colors.surface,
-    paddingVertical: 10,
-    paddingHorizontal: spacing.sm,
-  },
-  tabItem: { flex: 1, alignItems: "center", gap: 4 },
-  tabDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: "transparent",
-  },
-  tabDotActive: { backgroundColor: colors.terracotta },
-  tabLabel: { fontSize: 11, fontWeight: "600", color: colors.mutedText },
-  tabLabelActive: { color: colors.terracotta, fontWeight: "700" },
+  root: { flex: 1, backgroundColor: stitchColors.surface },
+  content: { flex: 1 },
+  tabBar: { minHeight: 62, flexDirection: "row", backgroundColor: stitchColors.surfaceContainerLowest, borderTopWidth: 1, borderTopColor: stitchColors.outlineVariant, paddingHorizontal: 6, paddingVertical: 6 },
+  tabItem: { flex: 1, minHeight: 48, alignItems: "center", justifyContent: "center", paddingVertical: 2 },
+  tabLabel: { ...stitchTypography.labelSm, color: stitchColors.onSurfaceVariant, marginTop: 3 },
+  tabLabelActive: { color: stitchColors.primaryAccessible },
 });

@@ -1,16 +1,20 @@
 # Phase 01: Authentication & Identity Management
 
-**Status**: `READY_FOR_DEV`  
+**Status**: `IN_PROGRESS`  
 **Phase ID**: `PHASE-01`  
 **Target Completion**: Sprint 1  
 **Document Reference**: `PHASE-01-AUTH-IDENTITY`  
-**Module Scope**: `com.travellgo.auth`, Spring Security 6, Redis Token Store, Fast2SMS DLT Client  
+**Module Scope**: `com.hopstay.auth`, Spring Security 6, PostgreSQL OTP challenges, Amazon SES SMTP, 2Factor SMS API
+
+> **Implementation status:** Phase 01 is in progress. The original proposal below is historical and includes unimplemented password, Redis OTP, Fast2SMS, and OAuth features. The implemented OTP contract uses `POST /api/v1/auth/otp/request` and `/api/v1/auth/otp/verify`; email is sent only through SES SMTP and phone OTP only through 2Factor. Configure provider credentials and the HopStay sender ID/template before live delivery. See `docs/03_api/API-DOCUMENTATION.md` for current request shapes.
+>
+> Provider registration requirements and the post-development live-delivery checklist are documented in [`docs/05_operations/OTP-PROVIDER-SETUP-AND-POST-DEV-TESTING.md`](../05_operations/OTP-PROVIDER-SETUP-AND-POST-DEV-TESTING.md).
 
 ---
 
 ## 1. Objective
 
-Implement an enterprise-grade, dual-channel authentication and identity subsystem for the **Indian Travelgo** platform. The subsystem must provide friction-free onboarding tailored to the Indian market, supporting both traditional email/password credentials and fast, passwordless Indian mobile OTP (One-Time Password) verification compliant with Telecom Regulatory Authority of India (TRAI) DLT guidelines. The session architecture utilizes short-lived 15-minute cryptographically signed JWT access tokens paired with 7-day stateful, rotating refresh tokens stored in PostgreSQL and tracked in Redis with automated theft/reuse detection and cascading revocation.
+Implement an enterprise-grade, dual-channel authentication and identity subsystem for the **HopStay** platform. The subsystem must provide friction-free onboarding tailored to the Indian market, supporting both traditional email/password credentials and fast, passwordless Indian mobile OTP (One-Time Password) verification compliant with Telecom Regulatory Authority of India (TRAI) DLT guidelines. The session architecture utilizes short-lived 15-minute cryptographically signed JWT access tokens paired with 7-day stateful, rotating refresh tokens stored in PostgreSQL and tracked in Redis with automated theft/reuse detection and cascading revocation.
 
 ---
 
@@ -20,9 +24,10 @@ Implement an enterprise-grade, dual-channel authentication and identity subsyste
 * **Dual Authentication Channels**:
   * Email + Argon2id / BCrypt password registration and login with email verification.
   * Indian Mobile Number (`+91[6-9]\d{9}`) passwordless login and registration via 6-digit cryptographic OTP.
-* **TRAI DLT-Compliant SMS Integration**:
-  * Fast2SMS DLT gateway integration via Spring `WebClient` with template ID routing, sender ID (`TRVLGO`), and message entity headers.
-  * Redis-backed OTP throttling: Max 3 OTP requests per 10 minutes per phone/IP, 60-second cooldown between resends, and 5-minute OTP TTL.
+* **SMS and Email OTP Delivery**:
+  * Email delivery through Spring `JavaMailSender` and Amazon SES SMTP; SMTP credentials are supplied through environment variables and are not AWS IAM credentials.
+  * Indian phone delivery through the 2Factor REST API using the registered HopStay sender ID and DLT template name.
+  * OTP challenges are stored as keyed hashes in PostgreSQL, expire after 5 minutes, allow at most 5 verification attempts, and enforce a 60-second resend cooldown and per-target/IP rate limits.
 * **Token Session Management**:
   * 15-minute stateless JWT access tokens signed with HMAC-SHA512 (`HS512`) containing claims: `userId`, `email`, `phone`, `roles` (`ROLE_GUEST`, `ROLE_HOST`, `ROLE_VEHICLE_PROVIDER`, `ROLE_ADMIN`), and `tokenFamilyId`.
   * 7-day stateful rotating refresh tokens stored in `auth_refresh_tokens`.
@@ -47,8 +52,8 @@ Implement an enterprise-grade, dual-channel authentication and identity subsyste
 * **Common Kernel**: `ApiResponse`, `ErrorResponse`, `PhoneUtil`, and `BaseAuditEntity` accessible via Maven dependency.
 * **Configuration Secrets**: Environment variables configured in `.env`:
   * `JWT_SECRET_KEY` (Min 64-char hex / 512-bit key)
-  * `FAST2SMS_API_KEY` (Fast2SMS DLT portal token)
-  * `FAST2SMS_DLT_TEMPLATE_ID` (Registered 6-digit OTP DLT message template)
+  * `SES_SMTP_HOST`, `SES_SMTP_PORT`, `SES_SMTP_USERNAME`, `SES_SMTP_PASSWORD`, and `OTP_EMAIL_FROM` (SES SMTP endpoint, dedicated SMTP credentials, and verified sender address)
+  * `TWOFACTOR_API_KEY`, `TWOFACTOR_SENDER_ID`, and `TWOFACTOR_OTP_TEMPLATE` (2Factor account credentials and registered HopStay SMS settings)
 
 ---
 
@@ -56,13 +61,11 @@ Implement an enterprise-grade, dual-channel authentication and identity subsyste
 
 ### 4.1 Mobile OTP Lifecycle & TRAI DLT Rules
 1. **Phone Normalization**: Any entered phone number must pass through `PhoneUtil.formatE164()` before processing.
-2. **OTP Generation**: Cryptographically secure 6-digit numeric token (`SecureRandom`) generated and stored in Redis under key `otp:verify:{phone}` with a 300-second (5-minute) TTL.
+2. **OTP Generation**: Cryptographically secure 6-digit numeric token (`SecureRandom`) generated and stored only as an HMAC hash in the PostgreSQL challenge record for 300 seconds (5 minutes).
 3. **Throttling & Abuse Prevention**:
-   * Rate Limit Key: `otp:rate:{phone}` tracking attempts. Max 3 requests per 10 minutes.
-   * Cooldown Key: `otp:cooldown:{phone}` with 60-second TTL. User cannot request another OTP until cooldown expires.
-   * Verification Attempts: Key `otp:attempts:{phone}` incremented on failure. If failures exceed 3, invalidate the OTP immediately.
-4. **Fast2SMS DLT Payload**: Messages must match the approved TRAI DLT template text:
-   `"Your Indian Travelgo verification code is {#var#}. Valid for 5 minutes. Do not share this OTP with anyone. - TRVLGO"`
+   * Per-target and per-IP rate limits are enforced from OTP challenge records; resend cooldown is 60 seconds.
+   * Verification attempts are counted against each challenge; invalidate the challenge after 5 failures.
+4. **2Factor DLT Payload**: SMS uses the configured HopStay sender ID and registered template name. The six-digit code is sent as the `VAR1` template parameter using the 2Factor transactional SMS endpoint.
 
 ### 4.2 Refresh Token Rotation & Theft Detection
 1. When a client authenticates, a new `token_family_id` (UUID) is created alongside the initial refresh token.
@@ -99,7 +102,7 @@ The User module listens asynchronously via `@TransactionalEventListener(phase = 
 -- ============================================================================
 -- Migration: V2__create_auth_tables.sql
 -- Description: Create Identity, Roles, Credentials, and Refresh Token Tables
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- Module: auth-module
 -- ============================================================================
 
@@ -200,7 +203,7 @@ CREATE INDEX idx_auth_otp_logs_mobile_created ON auth_otp_logs (mobile_number, c
 
 ## 6. Backend Tasks (Implementation Checklist)
 
-- [ ] Implement JPA Entities in `com.travellgo.auth.domain.entity`:
+- [ ] Implement JPA Entities in `com.hopstay.auth.domain.entity`:
   - `AuthUser.java` (extending `BaseAuditEntity`)
   - `AuthRole.java`
   - `AuthRefreshToken.java`
@@ -224,7 +227,7 @@ CREATE INDEX idx_auth_otp_logs_mobile_created ON auth_otp_logs (mobile_number, c
   - Wire `JwtAuthenticationFilter` before `UsernamePasswordAuthenticationFilter`.
   - Expose `/api/v1/auth/**` as public endpoints.
   - Require `ROLE_HOST` for `/api/v1/host/**`, `ROLE_VEHICLE_PROVIDER` for `/api/v1/provider/**`, `ROLE_ADMIN` for `/api/v1/admin/**`.
-- [ ] Implement REST Controllers in `com.travellgo.auth.controller`:
+- [ ] Implement REST Controllers in `com.hopstay.auth.controller`:
   - `AuthController.java`:
     - `POST /api/v1/auth/otp/send`
     - `POST /api/v1/auth/otp/verify`
@@ -408,7 +411,7 @@ CREATE INDEX idx_auth_otp_logs_mobile_created ON auth_otp_logs (mobile_number, c
 ## 13. Completion Checklist
 
 - [ ] `V2__create_auth_tables.sql` script written and tested against PostgreSQL 16.
-- [ ] JPA entities, repositories, and DTOs compiled in `com.travellgo.auth`.
+- [ ] JPA entities, repositories, and DTOs compiled in `com.hopstay.auth`.
 - [ ] Fast2SMS DLT client implemented and error handled.
 - [ ] Redis OTP cooldown and attempt counter operational.
 - [ ] JWT provider and rotating refresh token engine verified with automated tests.

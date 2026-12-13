@@ -6,15 +6,15 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.travellgo</groupId>
-        <artifactId>travellgo-backend</artifactId>
+        <groupId>com.hopstay</groupId>
+        <artifactId>hopstay-backend</artifactId>
         <version>1.0.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>common</artifactId>
     <name>common</name>
-    <description>Shared Kernel, DTOs, Utilities, and Base Entities for TravellGo Monolith</description>
+    <description>Shared Kernel, DTOs, Utilities, and Base Entities for HopStay Monolith</description>
 
     <dependencies>
         <!-- Jakarta Validation -->

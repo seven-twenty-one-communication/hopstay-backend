@@ -35,7 +35,7 @@ Give authenticated travellers a single authoritative hub (`/trips` and `/trips/[
 2. **2-Column Detail Layout (Desktop):**
    - **Left Column:**
      - **Digital Check-In Pass & Unlocked Location:** Exact street address, host check-in instructions/door code (if provided), internal Leaflet pin with `Open in Maps` link (hand-off URL, zero paid Places API).
-     - **Host / Support Contact Card:** Approved in-app/masked contact channel for host & 24×7 TravelGo trip support.
+     - **Host / Support Contact Card:** Approved in-app/masked contact channel for host & 24×7 HopStay trip support.
      - **Cancellation & Modification Card:** Shows exact active cancellation tier (e.g., *"Cancel before 16 Dec 2:00 PM for 100% refund of ₹21,504"*).
      - **Cancellation & Refund Timeline (when cancelled):** 3-step live tracker (`Cancellation Confirmed` → `Refund Initiated to Original Method` → `Refund Credited · UTR/Ref #...`).
    - **Right Column (Financial & Invoice Summary):**
@@ -89,7 +89,7 @@ Give authenticated travellers a single authoritative hub (`/trips` and `/trips/[
 
 ## 12. Error State
 
-- API error loading trips shows `"Unable to fetch your trips right now."` + `Retry` button + offline/support hotline note (`"Need urgent check-in help? Call TravelGo Support"`).
+- API error loading trips shows `"Unable to fetch your trips right now."` + `Retry` button + offline/support hotline note (`"Need urgent check-in help? Call HopStay Support"`).
 - Cancellation failure (`409` or policy cutoff passed mid-session): refreshes quote and explains updated refund rule clearly.
 
 ## 13. Success State

@@ -1,4 +1,4 @@
-# TravelGo Animation and Interactions
+# HopStay Animation and Interactions
 
 **Philosophy:** Inspired by Scapia's fluid polish and Airbnb's responsive clarity—**purposeful, 60fps, hardware-accelerated, zero gratuitous bloat.**  
 **Rule:** Animate **only** `transform` and `opacity` (plus GPU-composited layout transitions where safe); never animate `width`, `height`, `top`, or `left` on scroll-heavy lists.

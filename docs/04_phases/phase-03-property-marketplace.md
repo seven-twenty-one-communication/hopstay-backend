@@ -4,13 +4,13 @@
 **Phase ID**: `PHASE-03`  
 **Target Completion**: Sprint 3  
 **Document Reference**: `PHASE-03-PROPERTY-MARKETPLACE`  
-**Module Scope**: `com.travellgo.property`, Accommodation Inventory, Seasonal Pricing, Media Pipeline  
+**Module Scope**: `com.hopstay.property`, Accommodation Inventory, Seasonal Pricing, Media Pipeline  
 
 ---
 
 ## 1. Objective
 
-Build the core accommodation marketplace engine for **Indian Travelgo**, tailored specifically for the Indian hospitality sector. The subsystem supports 9 distinct Indian accommodation types (Haveli, Houseboat, Homestay, Heritage Palace, Villa, Farmhouse, Plantation Stay, Cottage, Eco-Resort), an intuitive 8-step progressive host listing wizard, a presigned direct-to-S3 photo pipeline enforcing minimum 5 high-resolution photos with 1 designated primary cover photo, dynamic seasonal and festival pricing rules (Diwali, Holi, New Year, Durga Puja, Peak Summer), Indian cultural house rules (Vegetarian-only kitchen, Shoes-off, No alcohol, Unmarried couples policy), and an administrative listing moderation state machine.
+Build the core accommodation marketplace engine for **HopStay**, tailored specifically for the Indian hospitality sector. The subsystem supports 9 distinct Indian accommodation types (Haveli, Houseboat, Homestay, Heritage Palace, Villa, Farmhouse, Plantation Stay, Cottage, Eco-Resort), an intuitive 8-step progressive host listing wizard, a presigned direct-to-S3 photo pipeline enforcing minimum 5 high-resolution photos with 1 designated primary cover photo, dynamic seasonal and festival pricing rules (Diwali, Holi, New Year, Durga Puja, Peak Summer), Indian cultural house rules (Vegetarian-only kitchen, Shoes-off, No alcohol, Unmarried couples policy), and an administrative listing moderation state machine.
 
 ---
 
@@ -54,7 +54,7 @@ Build the core accommodation marketplace engine for **Indian Travelgo**, tailore
 
 ## 3. Prerequisites
 
-* **Phase 00, 01 & 02**: Modular monolith scaffolded; User verified with `ROLE_HOST`; MinIO bucket `travellgo-property-photos` configured with public read access.
+* **Phase 00, 01 & 02**: Modular monolith scaffolded; User verified with `ROLE_HOST`; MinIO bucket `hopstay-property-photos` configured with public read access.
 * **Flyway `V1__extensions.sql`**: Active `postgis` extension (`GEOMETRY(Point, 4326)`).
 
 ---
@@ -112,7 +112,7 @@ stateDiagram-v2
 -- ============================================================================
 -- Migration: V4__create_property_tables.sql
 -- Description: Stays Inventory, Indian Stay Archetypes, Media, Pricing & Rules
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- Module: property-module
 -- ============================================================================
 
@@ -243,7 +243,7 @@ CREATE TABLE prop_house_rules (
 
 ## 6. Backend Tasks (Implementation Checklist)
 
-- [ ] Implement JPA Entities in `com.travellgo.property.domain.entity`:
+- [ ] Implement JPA Entities in `com.hopstay.property.domain.entity`:
   - `Property.java` (with PostGIS `Point location` mapped via Hibernate Spatial)
   - `PropertyPhoto.java`
   - `PropertyAmenity.java`
@@ -254,7 +254,7 @@ CREATE TABLE prop_house_rules (
   - `PropertyPhotoRepository.java`
   - `PropertySeasonalPriceRepository.java`
 - [ ] Implement S3 Presigned URL Service for Property Photos:
-  - Generate upload URLs pointing to `travellgo-property-photos` bucket.
+  - Generate upload URLs pointing to `hopstay-property-photos` bucket.
   - Enforce max 15MB file limit and supported image formats.
 - [ ] Implement Property Management Service `PropertyListingService`:
   - Slug generator (e.g. `rajasthani-royal-haveli-jaipur-` + random 6-hex).

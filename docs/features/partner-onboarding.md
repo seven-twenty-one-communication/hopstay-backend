@@ -10,7 +10,7 @@
 
 ## 1. Feature Overview & Separation Rules
 
-Accommodation Partner Onboarding converts an authenticated TravelGo user into a verified Accommodation Host (`ROLE_HOST`) capable of publishing homestays, villas, heritage havelis, eco-cottages, hostels, and boutique hotels on Indian Travelgo.
+Accommodation Partner Onboarding converts an authenticated HopStay user into a verified Accommodation Host (`ROLE_HOST`) capable of publishing homestays, villas, heritage havelis, eco-cottages, hostels, and boutique hotels on HopStay.
 
 ### Critical Separation & Compliance Rules
 1. **Strictly SEPARATE from Local Vendor Onboarding:**
@@ -19,7 +19,7 @@ Accommodation Partner Onboarding converts an authenticated TravelGo user into a 
    - Ordinary travellers (`ROLE_GUEST`) NEVER submit Aadhaar/PAN/selfie.
    - Accommodation Partners undergo structured partner & payout verification **before** their properties can move to `PUBLISHED`, aligned with Indian tax/payout compliance (e.g., PAN / Bank Account verification for INR payouts, GSTIN if registered, and property ownership/authorization proof). Payment-provider payout compliance is handled via verified payout onboarding where legally applicable.
 3. **Commercial Terms Transparency (Proposed / Open Commission):**
-   - Accommodation stays are TravelGo's primary revenue vertical.
+   - Accommodation stays are HopStay's primary revenue vertical.
    - **Commission Rate Status:** An **8% accommodation commission** has been previously proposed, and the exact final commission rate is **STILL TO BE FINALIZED** (`PROPOSED / OPEN`). During onboarding, partners review and accept the currently active platform partner terms version without misleading fixed promises.
 4. **Document Upload != Verification:** Uploading documents transitions partner status to `SUBMITTED_FOR_REVIEW`, never `VERIFIED`. Only an audited admin review (`APPROVE` / `REQUEST_CHANGES` / `REJECT`) grants `VERIFIED_HOST` status.
 
@@ -31,7 +31,7 @@ Accommodation Partner Onboarding converts an authenticated TravelGo user into a 
 flowchart TD
     A["Authenticated User taps 'List Your Stay / Become a Host' in Profile Tab"] --> B["Dedicated Accommodation Partner Welcome: Explain Stay Hosting, Payouts & Proposed/Configurable Commission Terms"]
     B --> C["Step 1: Host Profile & Property Business Type (Individual Homeowner / Registered Hospitality Business)"]
-    C --> D["Step 2: Contact & Property Address Details (Bound to Internal TravelGo City/Locality)"]
+    C --> D["Step 2: Contact & Property Address Details (Bound to Internal HopStay City/Locality)"]
     D --> E["Step 3: Scoped Host Verification & Payout Details (PAN/Tax Info, Bank IFSC/Account for INR Payouts, Property Authorization/Utility Proof)"]
     E --> F{"Client & Server Format Validation"}
     F -- "Invalid IFSC / PAN Format / Missing Mandatory Proof" --> F1["Inline Field Error in #F36B45 -> Stay on Step 3"]

@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — Functional Requirements
+# HopStay (HopStay) — Functional Requirements
 
 **Document Status:** Approved Functional Specification  
 **Last Updated:** December 1, 2026  
@@ -19,13 +19,13 @@
 
 ---
 
-## FR-02: TravelGo-Owned Location & Discovery Engine (Zero Google Places)
+## FR-02: HopStay-Owned Location & Discovery Engine (Zero Google Places)
 
 | ID | Requirement | Priority | Notes / Constraints |
 |---|---|---|---|
-| **FR-02.1** | Autocomplete MUST query TravelGo's internal PostgreSQL catalog (`pg_trgm` + PostGIS) for states, cities, localities, landmarks, beaches, monuments, and approved stays. | P0 (MVP) | **Zero calls** to Google Places Autocomplete, Details, or Nearby Search. |
+| **FR-02.1** | Autocomplete MUST query HopStay's internal PostgreSQL catalog (`pg_trgm` + PostGIS) for states, cities, localities, landmarks, beaches, monuments, and approved stays. | P0 (MVP) | **Zero calls** to Google Places Autocomplete, Details, or Nearby Search. |
 | **FR-02.2** | Search results support bounding-box (`bbox`) and radial (`lat`, `lng`, `radiusKm`) spatial queries via PostGIS. | P0 (MVP) | Straight-line coordinate distance must be labelled clearly as approximate distance, not road travel time. |
-| **FR-02.3** | Web maps render via Leaflet with an attributed OSM-compatible tile source; Mobile maps render via native Google Maps SDK display-only bindings. | P0 (MVP) | All map markers originate exclusively from TravelGo backend API responses. |
+| **FR-02.3** | Web maps render via Leaflet with an attributed OSM-compatible tile source; Mobile maps render via native Google Maps SDK display-only bindings. | P0 (MVP) | All map markers originate exclusively from HopStay backend API responses. |
 | **FR-02.4** | Curated destination guides and nearby POIs (beaches, forts, cafés, rental hubs) include provenance metadata, category tags, coordinates, and freshness timestamps. | P0 (MVP) / Stage B | Deterministic `nearby` endpoint serves both Explore UI and Ask Me AI retrieval. |
 
 ---
@@ -87,8 +87,8 @@
 
 | ID | Requirement | Priority | Notes / Constraints |
 |---|---|---|---|
-| **FR-08.1** | *Ask Me* accepts natural-language trip queries (e.g., *"3-day relaxed North Goa stay under ₹5,000/night near quiet beaches"*) and resolves destination entities against TravelGo's internal database. | Stage B | Accessible from the 2nd bottom navigation tab (`Ask Me`). |
-| **FR-08.2** | *Ask Me* MUST ground all stay, rental, and POI references in retrieved TravelGo backend records and MUST NEVER invent prices, availability, ratings, or booking confirmations. | Stage B | Strict anti-hallucination prompt & schema validation. |
+| **FR-08.1** | *Ask Me* accepts natural-language trip queries (e.g., *"3-day relaxed North Goa stay under ₹5,000/night near quiet beaches"*) and resolves destination entities against HopStay's internal database. | Stage B | Accessible from the 2nd bottom navigation tab (`Ask Me`). |
+| **FR-08.2** | *Ask Me* MUST ground all stay, rental, and POI references in retrieved HopStay backend records and MUST NEVER invent prices, availability, ratings, or booking confirmations. | Stage B | Strict anti-hallucination prompt & schema validation. |
 | **FR-08.3** | *Ask Me* returns **structured renderable JSON blocks** alongside conversational prose: verified Stay Cards, Curated POI Cards, Itinerary Day Blocks, Clarifying Question Chips, and canonical deep links (`/stays/{slug}`, `/destinations/{slug}`). | Stage B | Distinguishes clearly between `VERIFIED_INVENTORY` (live DB) and `CURATED_SUGGESTION` (editorial/AI framing). |
 | **FR-08.4** | When query parameters (dates, budget, party size, destination) are missing or no inventory matches, *Ask Me* asks concise clarifying questions or transparently states the inventory gap. | Stage B | User can clear or delete conversation history. |
 

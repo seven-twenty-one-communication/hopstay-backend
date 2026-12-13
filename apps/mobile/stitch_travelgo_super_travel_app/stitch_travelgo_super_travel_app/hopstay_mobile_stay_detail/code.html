@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hopstay Mobile — Stay Detail</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#A6331B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C84B31',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#2C694E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEECB',
+        'light-on-secondary-container': '#316E52',
+        'light-tertiary': '#00647D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007F9D',
+        'light-on-tertiary-container': '#FAFDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FDDBD4',
+        'light-on-surface-variant': '#58413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB9',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB4A4',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640D00',
+        'dark-primary-container': '#C84B31',
+        'dark-on-primary-container': '#FFFBFF',
+        'dark-secondary': '#95D4B3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#12533A',
+        'dark-on-secondary-container': '#87C6A5',
+        'dark-tertiary': '#77D2F3',
+        'dark-on-tertiary': '#003544',
+        'dark-tertiary-container': '#007F9D',
+        'dark-on-tertiary-container': '#FAFDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#58413C',
+        'dark-on-surface-variant': '#E0BFB9',
+        'dark-outline': '#A78A84',
+        'dark-outline-variant': '#58413C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#AA361E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Reddit+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-3">
+      <a href="../home-discovery-mobile/TravelGoMobileHome.html" aria-label="Back to discovery" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Laterite Garden Villa</span>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Save to wishlist" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]">favorite</span>
+      </button>
+    </header>
+
+    <main class="px-4 pt-4 flex flex-col gap-6">
+
+      <!-- Photo Gallery -->
+      <section aria-label="Property photos" class="grid grid-cols-1 gap-2">
+        <div class="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-light-surface-container border border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV4ZBvwzsgupampeElnACHXP3mtGkdaWEYGv0y-EKLB26QnJb6p-kN3AqiYDUVOzoTnmQeJ8FECgZYXAxJ3upURynhFbB54ti5zY5QBD1AVISnTr3fEm63vPzBiNrdPmcnTJYyAIcG3zsuTizC6fSQR-TRqHcqEYlLP9IZflzQ8CWyMvQ5zV1A50B1mWcPmgAOVAeeXq-kkHQck8sqGRqnKqCVmVi1PLB-UwtVWhVtlHmUDaF4kNaG" alt="Sunlit laterite stone villa exterior with plunge pool in Assagao" class="w-full h-full object-cover">
+          <span data-design-text-token="label-md" class="absolute bottom-3 right-3 rounded-full bg-light-surface-container-lowest/95 px-3 py-1 font-label text-label-md text-light-on-surface border border-light-outline-variant tabular-nums">1 / 2</span>
+        </div>
+        <div class="aspect-[4/3] w-full rounded-lg overflow-hidden bg-light-surface-container border border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRQay6zORY9mz-kMLvAz4vOMTR9bGD7zGBfWjU1I7QDl1hILduGwgTK6Cxy7Wo_EIAiiucbryh0tPwpm63u-7TG842JUtNRwsE_Of_Q-gQaCI-SRbXZxf6Tsu2LWp_RTK6VIX5FyLwECcFH-Fh8oVNIe-Guma-R_mUxzzac7wBpf5i2RX4ixzLmcrYWqaY8gRh-HCrK8OxXP6Yx2zUwC4onaz1gLwqKKwmVUcZvB4c_iVJ3eWitHV0YRPF" alt="Boutique sunlit bedroom with teak four-poster bed and open veranda" class="w-full h-full object-cover">
+        </div>
+      </section>
+
+      <!-- Title, Rating & Host -->
+      <section class="flex flex-col gap-4 pb-5 border-b border-light-outline-variant">
+        <div class="flex flex-col gap-1.5">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">Laterite Garden Villa</h1>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">4.94</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">(48 reviews)</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Assagao, North Goa</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 rounded-lg bg-light-surface-container-low p-3 border border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrClhg9VPfsQcf7e2aPMSDUWLkE0Hy3HdpdpAihTINimZ1m9gH96dmzQQDd1ZGkvk_2l5WOZpbfYnsiFWgZ59tqDwm_R04C9jVKr-xc4qRlB222JhI_LkNTDgHyf758TI8DRiF_0ARZN4-N8dwMs79D6N86YvwHiQJEVfzVU3bVHlx5k_oVj7AdDnyvSToHjbwDpr3S_qTgN-VmdjZopwKNpzC08FzAZn7hlHCNCW54gdZrXFB3q9WOVvzY3QQ" alt="Host Ananya" class="w-11 h-11 rounded-full object-cover shrink-0">
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Hosted by Ananya</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Superhost · 4 yrs · Replies in 10 min</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Amenities -->
+      <section class="flex flex-col gap-3 pb-5 border-b border-light-outline-variant">
+        <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">What this stay offers</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex items-center gap-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant p-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">pool</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Private plunge pool</span>
+          </div>
+          <div class="flex items-center gap-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant p-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">wifi</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">150 Mbps fiber</span>
+          </div>
+          <div class="flex items-center gap-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant p-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">kitchen</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Equipped kitchen</span>
+          </div>
+          <div class="flex items-center gap-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant p-3">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">key</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Self check-in</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Separate Nearby Scooties & Cars -->
+      <section class="flex flex-col gap-3 pb-5 border-b border-light-outline-variant">
+        <div class="flex items-baseline justify-between gap-2">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Nearby rides</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Optional · Book separately</span>
+        </div>
+
+        <!-- Scooty Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="flex flex-col justify-between rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-label-md text-light-on-secondary-container">
+                250m from villa gate
+              </span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-1">Honda Activa 6G</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2 helmets · Automatic · Self pickup</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHlTlao7U3oLOhnm3xJm6XJ-CWCahOnnsi6qbmv2Bu6MVVcXo0vh6DJW-R_SJ7oVjUB2zUqGVJkEkQtZfKzXFnuadWGGXIhqjpCxQf6NCo-mqsk7QXAINjtUz1y_WbrVHTkChBY4SigfxVDr2k4m4Qlxe4cwab_xP5FAREqPxdF1O1S0bz4Q6FM0pB2WugwAXI2BaeqoVuCRJNFPF7RyVwIWsOfry61fu0_J5wRg_PoaobL4mV5Q33_HYC-Pgk" alt="White scooter parked near villa" class="w-20 h-16 rounded object-cover shrink-0">
+          </div>
+          <footer class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+            <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+              ₹499 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ day</span>
+            </p>
+            <a href="../rental-booking-mobile/HopstayMobileRentalBooking.html" class="inline-flex items-center justify-center rounded-full bg-light-secondary px-4 py-2 text-light-on-secondary font-label text-label-md transition-colors duration-state-change ease-state-change hover:opacity-90">
+              <span data-design-text-token="label-md">Book scooty</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Ask Hopstay AI Local Guide -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-light-tertiary" aria-hidden="true">auto_awesome</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ask Hopstay AI about this area</h2>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          Get instant answers on Vagator beach distance, scooty parking, or morning cafes nearby.
+        </p>
+        <button type="button" id="mob-detail-ai-btn" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-tertiary px-4 py-2.5 text-light-on-tertiary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-tertiary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md">Ask about Assagao</span>
+        </button>
+        <div id="mob-detail-ai-reply" class="hidden rounded bg-light-surface-container-low p-3 border border-light-outline-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">
+            Anjuna &amp; Vagator beaches are an 8-minute scooty ride (3.2 km) via Mapusa-Anjuna Rd. Free shaded scooty parking is available inside the villa gate.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Booking Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex flex-col">
+        <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">
+          ₹4,200 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ night</span>
+        </p>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">12–14 Dec · 2 guests</span>
+      </div>
+      <a href="../checkout-mobile/HopstayMobileCheckout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center rounded-full bg-light-primary px-6 py-3 text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+        <span data-design-text-token="label-lg">Reserve stay</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mob-detail-ai-btn');
+      const reply = document.getElementById('mob-detail-ai-reply');
+      if (btn && reply) {
+        btn.addEventListener('click', function () {
+          reply.classList.toggle('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

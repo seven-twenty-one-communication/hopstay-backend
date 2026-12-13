@@ -1,23 +1,23 @@
-# Indian Travelgo — Scapia + Airbnb UI/UX Design System
+# HopStay — Scapia + Airbnb UI/UX Design System
 
 **Scope:** Mobile App (`apps/mobile` — React Native / Expo) & Web App (`apps/web` — Next.js 16 + Tailwind CSS 4)  
-**Shared Tokens:** `packages/design-tokens/src/index.ts` (`@travellgo/design-tokens`)  
+**Shared Tokens:** `packages/design-tokens/src/index.ts` (`@hopstay/design-tokens`)  
 **Target Timeline:** December 2026  
 
 ---
 
 ## 1. Design Philosophy: Scapia × Airbnb Synthesis
 
-Indian Travelgo blends the two strongest modern travel UX paradigms into one cohesive Indian marketplace (**"Stay. Explore. Ride. Discover. All in One Place."**):
+HopStay blends the two strongest modern travel UX paradigms into one cohesive Indian marketplace (**"Stay. Explore. Ride. Discover. All in One Place."**):
 
-| Inspiration Source | What We Adopt | How Indian Travelgo Adapts It |
+| Inspiration Source | What We Adopt | How HopStay Adapts It |
 |---|---|---|
 | **Airbnb (Homes, Experiences, Services)** | Content-first white/warm-paper canvas, `14px–20px` rounded photo cards, collapsing search pill, tri-pillar top switcher, sticky desktop booking rail, mobile bottom action bar, 5-tab mobile bottom nav, heart wishlist micro-interaction. | Tri-pillar switcher becomes **Stays · Rides · Explore**. Cards surface Indian trust signals (*Verified Commercial Plate*, *Couples Welcome*, *Pure Veg*, *Guest Favourite*). |
 | **Scapia (Fintech + Travel Lifestyle)** | Aspirational minimalism, matte dark-charcoal/forest hero & trip-pass cards, quick-action grid, AI-curated itinerary cards, clean itemized ledger/price breakdown, bottom-sheet progressive disclosure. | Trip confirmation & vehicle handover rendered as sleek **Scapia-style Digital Travel Passes**. Price/tax (GST 9(5), deposit escrow) & AskMe AI use clean Scapia-style card drawers instead of cluttered forms. |
 
 ---
 
-## 2. Design Tokens (`@travellgo/design-tokens`)
+## 2. Design Tokens (`@hopstay/design-tokens`)
 
 We preserve the existing warm editorial brand palette in `packages/design-tokens/src/index.ts` and extend it with Scapia-inspired dark-surface tokens and Airbnb-inspired elevation/radius tokens:
 
@@ -81,7 +81,7 @@ We preserve the existing warm editorial brand palette in `packages/design-tokens
   - `/(provider)` — `/provider/fleet`, `/provider/handovers`, `/provider/earnings`
   - `/(admin)` — `/admin/kyc`, `/admin/moderation`, `/admin/commissions`, `/admin/disputes`
 - **Desktop Header (Airbnb Pattern):**
-  - Left: Indian Travelgo wordmark.
+  - Left: HopStay wordmark.
   - Center: Tri-pillar switcher (`Stays` · `Rides` · `Explore`) above the expandable Search Pill (`Where` | `Check-in / Out` | `Guests / Riders` + Search CTA). Collapses to a compact pill on scroll.
   - Right: `Become a Host / Partner` link + `AskMe AI` pill + User Menu pill.
 - **Responsive Breakpoints:** Mobile-first `375px`, Tablet `768px`, Desktop `1280px` (split 60/40 list+map), Wide `1440px` (max-width `1360px` container).
@@ -90,7 +90,7 @@ We preserve the existing warm editorial brand palette in `packages/design-tokens
 
 ## 4. Core Shared UI Primitives
 
-Build once as matching APIs in `apps/web/src/components/ui/` and `apps/mobile/src/components/ui/` consuming `@travellgo/design-tokens`:
+Build once as matching APIs in `apps/web/src/components/ui/` and `apps/mobile/src/components/ui/` consuming `@hopstay/design-tokens`:
 
 1. `SearchPill` — Collapsing 3-segment search bar (triggers Bottom Sheet on Mobile, Popover on Web).
 2. `PillarSwitcher` — Animated 3-tab switcher (`Stays`, `Rides`, `Explore`) with tactile icons.

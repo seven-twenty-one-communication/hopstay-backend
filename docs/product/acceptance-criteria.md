@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — Product Acceptance Criteria
+# HopStay (HopStay) — Product Acceptance Criteria
 
 **Document Status:** Approved QA & Release Gate Baseline  
 **Last Updated:** December 1, 2026  
@@ -20,8 +20,8 @@
 
 | ID | Criterion | Verification Method |
 |---|---|---|
-| **AC-LOC-01** | Typing `"Goa"`, `"Anjuna"`, `"Jaipur"`, or `"Indore"` in Search Pill invokes only TravelGo backend endpoints (`/api/v1/locations/autocomplete`). Zero outbound requests to `maps.googleapis.com/maps/api/place/*`, `geocode/*`, or `directions/*` occur across Web and Mobile. | Network proxy / DevTools audit during search session. |
-| **AC-LOC-02** | Web map renders using Leaflet + attributed OSM-compatible tile layer; Mobile map renders using native Google Maps SDK display-only view with markers sourced exclusively from TravelGo API responses. | Code inspection + runtime network trace. |
+| **AC-LOC-01** | Typing `"Goa"`, `"Anjuna"`, `"Jaipur"`, or `"Indore"` in Search Pill invokes only HopStay backend endpoints (`/api/v1/locations/autocomplete`). Zero outbound requests to `maps.googleapis.com/maps/api/place/*`, `geocode/*`, or `directions/*` occur across Web and Mobile. | Network proxy / DevTools audit during search session. |
+| **AC-LOC-02** | Web map renders using Leaflet + attributed OSM-compatible tile layer; Mobile map renders using native Google Maps SDK display-only view with markers sourced exclusively from HopStay API responses. | Code inspection + runtime network trace. |
 | **AC-LOC-03** | Distances shown to landmarks (e.g., *"~1.8 km from Anjuna Beach (straight-line)"*) never misrepresent straight-line PostGIS distance as driving time. | UI copy & tooltip audit. |
 | **AC-LOC-04** | Properties in `DRAFT`, `UNDER_REVIEW`, `REJECTED`, or `SUSPENDED` states never appear in `/search`, map pins, or direct `/stays/{slug}` public views (`404` returned to public). | Integration + API visibility test. |
 
@@ -44,7 +44,7 @@
 | ID | Criterion | Verification Method |
 |---|---|---|
 | **AC-UX-01** | Mobile bottom navigation renders exactly 5 tabs in exact order: `1. Explore`, `2. Ask Me`, `3. Wishlist`, `4. Trips`, `5. Profile`. | Mobile snapshot & navigation test. |
-| **AC-UX-02** | Approved TravelGo colour palette (`#F36B45` Primary Orange, `#172B3A` Deep Navy, `#F7F4EF` Warm Cream, `#E5E9E8` Soft Grey, `#FFFFFF` White) is applied consistently once token migration is completed (see [Open Decisions](../implementation/open-decisions.md)); zero Scapia branding, credit card promos, or coin widgets appear anywhere. | Visual QA & design-token audit. |
+| **AC-UX-02** | Approved HopStay colour palette (`#F36B45` Primary Orange, `#172B3A` Deep Navy, `#F7F4EF` Warm Cream, `#E5E9E8` Soft Grey, `#FFFFFF` White) is applied consistently once token migration is completed (see [Open Decisions](../implementation/open-decisions.md)); zero Scapia branding, credit card promos, or coin widgets appear anywhere. | Visual QA & design-token audit. |
 | **AC-UX-03** | Every screen implements defined Loading (skeleton), Empty, Error (with retry), and Success states. | Screen-level QA checklist across Web & Mobile. |
 
 ---
@@ -63,6 +63,6 @@
 
 | ID | Criterion | Verification Method |
 |---|---|---|
-| **AC-AI-01** | *Ask Me* responses referencing stays or curated POIs include canonical TravelGo record IDs/slugs and match current DB pricing/attributes; zero fabricated property names or prices appear. | Grounding evaluation test suite (adversarial prompts for non-existent hotels/dates). |
+| **AC-AI-01** | *Ask Me* responses referencing stays or curated POIs include canonical HopStay record IDs/slugs and match current DB pricing/attributes; zero fabricated property names or prices appear. | Grounding evaluation test suite (adversarial prompts for non-existent hotels/dates). |
 | **AC-AI-02** | When user query omits dates/budget or matches zero DB stays, *Ask Me* returns structured clarifying question chips or explicitly reports no verified inventory found. | Prompt regression suite. |
-| **AC-AI-03** | UI badges clearly separate **Verified TravelGo Stays/Rentals** from **Curated Suggestions / AI Itinerary Framing**. | UI component & payload schema check. |
+| **AC-AI-03** | UI badges clearly separate **Verified HopStay Stays/Rentals** from **Curated Suggestions / AI Itinerary Framing**. | UI component & payload schema check. |

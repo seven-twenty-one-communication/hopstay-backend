@@ -217,8 +217,8 @@ export const phase4Api = {
     return {
       sessionId: sessionId ?? `sess-${Date.now()}`,
       reply: city
-        ? `Here are verified stays, commercial rides, and curated spots from TravelGo's catalog for ${city.toUpperCase()}.`
-        : "Ask me about Goa, Jaipur, Udaipur, or Manali — I only recommend verified TravelGo inventory and never invent prices.",
+        ? `Here are verified stays, commercial rides, and curated spots from HopStay's catalog for ${city.toUpperCase()}.`
+        : "Ask me about Goa, Jaipur, Udaipur, or Manali — I only recommend verified HopStay inventory and never invent prices.",
       verifiedInventoryCards: cards,
       clarifyingQuestions: city
         ? ["How many guests are travelling, and what are your check-in dates?"]

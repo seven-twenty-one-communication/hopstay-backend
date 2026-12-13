@@ -9,7 +9,7 @@ applyTo: "**/*.test.*,**/*.spec.*"
    - **UI Components:** Render all key states (`loading` skeleton, `empty`, `error` with retry, `success`), interactive state changes, and accessibility attributes (`role`, `aria-label` / `accessibilityLabel`, disabled state).
    - **Critical Flows:**
      - Booking UI never displays confirmed state on pending/failed/409 responses.
-     - Ask Me UI distinguishes verified TravelGo inventory cards from AI suggestions.
+     - Ask Me UI distinguishes verified marketplace inventory cards from AI suggestions; visible mobile branding uses Hopstay.
      - Wishlist toggle reverts cleanly if backend mutation fails.
      - Mobile Bottom Nav renders the exact 5 tabs (`Explore`, `Ask Me`, `Wishlist`, `Trips`, `Profile`).
 

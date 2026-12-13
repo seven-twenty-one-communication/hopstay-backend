@@ -9,7 +9,7 @@
 
 ## 1. Objective
 
-Architect, build, and deploy **AskMe**, Indian Travelgo’s AI Travel Concierge. Powered by Google Gemini 1.5 Flash invoked directly via Spring WebClient (with zero external Python microservice overhead), AskMe serves as an intelligent, hyper-local Indian travel advisor. It delivers context-aware destination advice, beach comparisons, monument heritage notes, and route travel estimates without incurring **any Google Places API expenses**. All grounding data is retrieved via an internal PostGIS RAG-lite (Retrieval-Augmented Generation) pipeline querying our proprietary PostgreSQL database (`loc_attractions`, `prop_properties`, `veh_vehicles`). The system enforces strict anti-hallucination guardrails, 24-hour Redis response caching, and a 20-queries-per-hour rate limiting policy.
+Architect, build, and deploy **AskMe**, HopStay’s AI Travel Concierge. Powered by Google Gemini 1.5 Flash invoked directly via Spring WebClient (with zero external Python microservice overhead), AskMe serves as an intelligent, hyper-local Indian travel advisor. It delivers context-aware destination advice, beach comparisons, monument heritage notes, and route travel estimates without incurring **any Google Places API expenses**. All grounding data is retrieved via an internal PostGIS RAG-lite (Retrieval-Augmented Generation) pipeline querying our proprietary PostgreSQL database (`loc_attractions`, `prop_properties`, `veh_vehicles`). The system enforces strict anti-hallucination guardrails, 24-hour Redis response caching, and a 20-queries-per-hour rate limiting policy.
 
 ---
 
@@ -63,7 +63,7 @@ Guest Input: "I want a quiet beach in South Goa near a heritage stay with a scoo
                                 ▼
                  System Prompt Context Assembly
  [SYSTEM PROMPT]
- You are AskMe, the official AI concierge for Indian Travelgo.
+ You are AskMe, the official AI concierge for HopStay.
  Ground your answers ONLY in the provided verified inventory:
  - Beaches: Agonda Beach (Quiet, pristine, turtle nesting)
  - Stays: The Heritage Portuguese Villa (Palolem, ₹6,500/night)
@@ -104,7 +104,7 @@ $$\text{Cache Key} = \text{"askme:cache:"} + \text{SHA256}(\text{normalized\_que
 -- ============================================================================
 -- Migration: V10_1__create_askme_tables.sql
 -- Description: AskMe AI Concierge Chat Sessions, Messages, and Location Context
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- ============================================================================
 
 -- 1. Enum Types
@@ -183,7 +183,7 @@ CREATE INDEX idx_askme_messages_session ON askme_chat_messages(session_id, creat
 ## 7. Frontend Tasks (Next.js 15 Pages & Components)
 
 - [ ] **Floating AI Concierge Widget (`/(guest)/components/askme/AskMeWidget.tsx`)**:
-  - Collapsible bottom-right concierge launcher with Indian Travelgo mascot avatar.
+  - Collapsible bottom-right concierge launcher with HopStay mascot avatar.
   - Suggestion chips: "Quiet beaches in South Goa?", "Jaipur 2-day heritage plan?", "Rent a scooty in Rishikesh".
 - [ ] **Full Screen Concierge View (`/(guest)/askme/page.tsx`)**:
   - Multi-turn conversation view with Markdown rendering (supporting bold text, bullet points, and pricing badges).

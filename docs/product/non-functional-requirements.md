@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — Non-Functional Requirements (NFRs)
+# HopStay (HopStay) — Non-Functional Requirements (NFRs)
 
 **Document Status:** Approved Engineering & Quality Baseline *(Load/SLO Targets Provisional Pending Launch Benchmarking)*  
 **Last Updated:** December 1, 2026  
@@ -63,7 +63,7 @@
 |---|---|---|
 | **NFR-AVL-01** | **Graceful Vendor Degradation:** If map tiles, LLM provider (Ask Me), or an SMS/Email OTP fallback degrades, core stay browsing and existing trip retrieval MUST remain operational; Ask Me falls back to deterministic curated search suggestions. | Circuit breakers, timeouts, and adapter fallback tests. |
 | **NFR-AVL-02** | **Database Backups & Recovery:** Automated daily PostgreSQL + PostGIS backups with tested point-in-time restore drill documented in runbooks before production launch. | Scheduled restore verification (`RPO <= 24h`, target `RTO <= 2h` provisional). |
-| **NFR-AVL-03** | **Zero-Cost Location Resilience:** Because location search runs on TravelGo's internal PostGIS DB rather than Google Places, external Places outages or billing limits have zero impact on discovery availability. | Verified by absence of Places SDK/HTTP dependencies. |
+| **NFR-AVL-03** | **Zero-Cost Location Resilience:** Because location search runs on HopStay's internal PostGIS DB rather than Google Places, external Places outages or billing limits have zero impact on discovery availability. | Verified by absence of Places SDK/HTTP dependencies. |
 
 ---
 

@@ -1,7 +1,7 @@
 # Local Services Discovery Screen Specification (Scooters, Bikes, Cars & Local Transport)
 
 > **Document Scope:** Mobile discovery, vendor cards, transparent daily/trip pricing, and direct enquiry/contact for Indian local service vendors (Scooters, Motorcycles/Bikes, Cars, and Local Transport/Sightseeing Cabs).  
-> **Zero Google Places API Rule:** Nearby vendor discovery MUST query TravelGo's own PostGIS radial index and curated destination database — **zero paid Google Places Search API calls**.  
+> **Zero Google Places API Rule:** Nearby vendor discovery MUST query HopStay's own PostGIS radial index and curated destination database — **zero paid Google Places Search API calls**.  
 > **Commercial Model Note:** Local service vendors receive **free initial onboarding & listing with 0% initial commission** *(initial launch policy, NOT a permanent commitment)*, enabling strong local inventory across Goa, Jaipur, Udaipur, Manali, and Indore.  
 > **Related Docs:** [Explore](./explore-screen.md) · [Property Details](./property-details.md) · [Wishlist](./wishlist.md) · [Location Architecture](../01_architecture/LOCATION-AND-MAPS.md) · [Vehicle Rental System](../01_architecture/VEHICLE-RENTAL-SYSTEM.md)
 
@@ -18,7 +18,7 @@ Help travellers staying in or arriving at an Indian destination easily discover 
 - **Search & Discovery** top mode toggle (`Local Rides`).
 - **Property Details** & **Trips Details** contextual banner (`"Need a scooter or car near Mewar Courtyard Haveli?"`).
 - **Ask Me** grounded local service card tap.
-- Deep link `travellgo://services?city=Goa&category=SCOOTER`.
+- Deep link `hopstay://services?city=Goa&category=SCOOTER`.
 
 ## 4. Layout & Visual Hierarchy
 
@@ -29,13 +29,13 @@ Help travellers staying in or arriving at an Indian destination easily discover 
    - `All Services`, `Scooters`, `Bikes`, `Cars`, `Local Transport`.
    - Active chip in Deep Navy (`#172B3A`) with White (`#FFFFFF`) text; inactive in `#F7F4EF`.
 3. **Transparency & Compliance Callout Strip (`#F7F4EF` Warm Cream):**
-   - Subtle info pill: *"Direct local vendors · 0% TravelGo booking fee · Valid DL required at pickup (for self-ride)."*
+   - Subtle info pill: *"Direct local vendors · 0% HopStay booking fee · Valid DL required at pickup (for self-ride)."*
 4. **Vendor & Service Cards (`#FFFFFF`, `16px` radius, `1px` `#E5E9E8`):**
    - Left/Top vehicle or fleet thumbnail (`120×96px` rounded `12px`), top-right Wishlist Heart toggle.
-   - Category pill (`Scooter` / `Bike` / `Car` / `Local Cab`) + `"Commercial Verified"` / `"TravelGo Listed"` badge (yellow-on-black commercial plate compliance note where applicable).
+   - Category pill (`Scooter` / `Bike` / `Car` / `Local Cab`) + `"Commercial Verified"` / `"HopStay Listed"` badge (yellow-on-black commercial plate compliance note where applicable).
    - Vendor & Offering Title: e.g., *"Coastal Scooters — Honda Activa 6G"* (Illustrative).
-   - Distance & Locality (computed via TravelGo PostGIS): *"1.2 km from Candolim Beach · North Goa"*.
-   - Indicative Pricing: **`₹450 / day`** (or `₹1,800 / 8-hr local tour` for cabs — Illustrative) + `"Helmet included · Zero TravelGo commission"`.
+   - Distance & Locality (computed via HopStay PostGIS): *"1.2 km from Candolim Beach · North Goa"*.
+   - Indicative Pricing: **`₹450 / day`** (or `₹1,800 / 8-hr local tour` for cabs — Illustrative) + `"Helmet included · Zero HopStay commission"`.
    - Quick Action Row: `View Details` + Primary `#F36B45` `Enquire / Contact` button.
 
 ### 4.2 Local Service Vendor Detail Sheet / Screen
@@ -47,16 +47,16 @@ Help travellers staying in or arriving at an Indian destination easily discover 
      - `TVS NTorq 125`: `₹550 / day`
      - `Royal Enfield Classic 350`: `₹1,200 / day`
 3. **Pickup / Delivery & Legal Notes:**
-   - Pickup address (`Calangute Main Road, Near Petrol Pump`) + `"Open in Maps"` (coordinates from TravelGo PostGIS DB).
+   - Pickup address (`Calangute Main Road, Near Petrol Pump`) + `"Open in Maps"` (coordinates from HopStay PostGIS DB).
    - Delivery availability (`"Hotel delivery within 3 km: ₹100"`).
-   - Clear pickup checklist: *"Bring original Driving Licence for self-drive scooters/bikes/cars. No Aadhaar upload required on TravelGo app."*
+   - Clear pickup checklist: *"Bring original Driving Licence for self-drive scooters/bikes/cars. No Aadhaar upload required on HopStay app."*
 4. **Enquiry & Direct Contact Footer (`#FFFFFF`, sticky):**
    - Two clear actions:
      - Secondary Deep Navy outline: `Call / WhatsApp Vendor` (reveals or launches direct phone/WhatsApp after logging enquiry lead or tapping contact).
      - Primary Orange (`#F36B45`): `Send Availability Enquiry` (lightweight 3-field enquiry form: Pickup Date, Duration `1–7 days`, Vehicle Choice + optional message -> notifies vendor immediately).
 
 ## 5. Components
-- `CityAndRadiusSelectorSheet` (backed by TravelGo internal DB)
+- `CityAndRadiusSelectorSheet` (backed by HopStay internal DB)
 - `ServiceCategoryFilterChips` (`Scooters`, `Bikes`, `Cars`, `Local Transport`)
 - `LocalVendorServiceCard`
 - `VendorPinMapView` (visual map tiles + PostGIS vendor pins; zero Google Places API)
@@ -64,7 +64,7 @@ Help travellers staying in or arriving at an Indian destination easily discover 
 - `DirectEnquiryBottomSheet` (Date, Duration, Vehicle/Package, Traveller Phone/Name)
 
 ## 6. User Interactions
-- **Change City / Use Near Me:** Uses device GPS coordinates (with OS permission) passed solely to TravelGo's PostGIS `/nearby` endpoint — or lets user pick any Indian city from TravelGo's internal destination list without GPS permission.
+- **Change City / Use Near Me:** Uses device GPS coordinates (with OS permission) passed solely to HopStay's PostGIS `/nearby` endpoint — or lets user pick any Indian city from HopStay's internal destination list without GPS permission.
 - **Tap Category Chip:** Filters vendor list smoothly.
 - **Tap Wishlist Heart:** Saves/unsaves vendor in Tab 3 (`Wishlist`).
 - **Tap `Send Availability Enquiry`:** Opens quick pre-filled enquiry sheet; submitting dispatches enquiry to vendor and displays vendor's direct phone/WhatsApp number + confirmation reference.
@@ -82,14 +82,14 @@ Help travellers staying in or arriving at an Indian destination easily discover 
 
 ## 9. Proposed API Dependencies
 All Local Services endpoints below are **Proposed API Contract (Not Yet Implemented)**:
-1. `GET /api/v1/local-services/nearby?lat={lat}&lng={lng}&radiusKm=10&category={cat}&cursor={token}` *(Proposed API Contract — Not Yet Implemented; backed by TravelGo PostGIS DB — ZERO Google Places Search API)*
+1. `GET /api/v1/local-services/nearby?lat={lat}&lng={lng}&radiusKm=10&category={cat}&cursor={token}` *(Proposed API Contract — Not Yet Implemented; backed by HopStay PostGIS DB — ZERO Google Places Search API)*
 2. `GET /api/v1/local-services/search?cityId={id}&category={cat}&cursor={token}` *(Proposed API Contract — Not Yet Implemented)*
 3. `GET /api/v1/local-services/{vendorId}` *(Proposed API Contract — Not Yet Implemented)*
 4. `POST /api/v1/local-services/{vendorId}/enquiries` *(Proposed API Contract — Not Yet Implemented)* — Logs enquiry lead and returns vendor contact confirmation.
 
 ## 10. Loading State
 - Filter chips stay interactive; 4 `LocalVendorServiceCard` skeletons (`#E5E9E8`) render immediately.
-- Location `"Near Me"` resolution shows `"Finding TravelGo vendors near you..."` (max 3s GPS timeout before falling back to manual city picker).
+- Location `"Near Me"` resolution shows `"Finding HopStay vendors near you..."` (max 3s GPS timeout before falling back to manual city picker).
 
 ## 11. Empty State
 - **No Vendors in Selected City/Category (e.g., `"Bikes"` in a small town):**
@@ -120,7 +120,7 @@ All Local Services endpoints below are **Proposed API Contract (Not Yet Implemen
 
 ## 17. Acceptance Criteria
 - [ ] Supports Scooters, Bikes, Cars, and Local Transport categories across Indian destinations.
-- [ ] Nearby discovery uses TravelGo's PostGIS/curated DB exclusively — zero Google Places Search API calls.
-- [ ] Clearly communicates free/0% initial TravelGo fee transparency and pickup DL note without forcing app-level Aadhaar/PAN KYC on travellers.
+- [ ] Nearby discovery uses HopStay's PostGIS/curated DB exclusively — zero Google Places Search API calls.
+- [ ] Clearly communicates free/0% initial HopStay fee transparency and pickup DL note without forcing app-level Aadhaar/PAN KYC on travellers.
 - [ ] Displays realistic INR rates (`₹450/day`, `₹1,200/day`, `₹1,800/tour` Illustrative), distance, and working enquiry + direct contact actions.
 - [ ] Wishlist heart saves/removes local service vendors cleanly into Tab 3 (`Wishlist`).

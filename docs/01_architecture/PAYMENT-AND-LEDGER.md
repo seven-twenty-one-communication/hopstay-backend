@@ -1,5 +1,5 @@
-# Indian Travelgo: Payment & Financial Ledger Architecture
-**Platform**: Indian Travelgo (*Stay. Explore. Ride. Discover. All in One Place*)  
+# HopStay: Payment & Financial Ledger Architecture
+**Platform**: HopStay (*Stay. Explore. Ride. Discover. All in One Place*)  
 **Document**: Architectural Blueprint & Specification  
 **Path**: `docs/01_architecture/PAYMENT-AND-LEDGER.md`  
 **Status**: APPROVED / PRODUCTION-READY  
@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary & Core Financial Philosophy
 
-Indian Travelgo operates a unified dual-marketplace platform serving Indian domestic and international travelers:
+HopStay operates a unified dual-marketplace platform serving Indian domestic and international travelers:
 1. **Accommodation Marketplace**: Unique Indian stays (Havelis, Houseboats, Homestays, Villas, Farmhouses, Plantation Bungalows).
 2. **Commercial Vehicle Rental Marketplace**: Scooters, Motorcycles, and Self-Drive Cars exclusively sourced from licensed commercial fleet operators (Rent a Cab Scheme 1989 / Rent a Motorcycle Scheme 1997 with yellow-on-black commercial number plates; white-plate P2P rentals are strictly prohibited).
 
@@ -213,7 +213,7 @@ sequenceDiagram
 To protect against timing side-channel attacks, all webhook signature validations use `java.security.MessageDigest.isEqual()` rather than standard string equality.
 
 ```java
-package com.travellgo.payment.infrastructure.razorpay;
+package com.hopstay.payment.infrastructure.razorpay;
 
 import org.apache.commons.codec.digest.HmacAlgorithms;
 import org.apache.commons.codec.digest.HmacUtils;
@@ -226,7 +226,7 @@ import java.security.MessageDigest;
 @Service
 public class RazorpayWebhookValidator {
 
-    @Value("${travellgo.payment.razorpay.webhook-secret}")
+    @Value("${hopstay.payment.razorpay.webhook-secret}")
     private String webhookSecret;
 
     /**
@@ -491,12 +491,12 @@ CREATE INDEX idx_pay_payouts_partner ON pay_partner_payouts(partner_id);
 ## 9. Core Implementation: Escrow Release Scheduled Job
 
 ```java
-package com.travellgo.payment.application.scheduler;
+package com.hopstay.payment.application.scheduler;
 
-import com.travellgo.payment.application.service.LedgerPostingService;
-import com.travellgo.payment.domain.entity.PartnerPayout;
-import com.travellgo.payment.domain.enums.PayoutStatus;
-import com.travellgo.payment.infrastructure.repository.PartnerPayoutRepository;
+import com.hopstay.payment.application.service.LedgerPostingService;
+import com.hopstay.payment.domain.entity.PartnerPayout;
+import com.hopstay.payment.domain.enums.PayoutStatus;
+import com.hopstay.payment.infrastructure.repository.PartnerPayoutRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RLock;

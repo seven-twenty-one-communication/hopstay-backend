@@ -1,4 +1,4 @@
-# Indian Travelgo — End-to-End Acceptance Testing Matrix
+# HopStay — End-to-End Acceptance Testing Matrix
 
 **Document Status:** Testing & QA Specification  
 **Purpose:** Define release-gating acceptance criteria across all user journeys, business rules, legal guardrails, and platform invariants.
@@ -24,9 +24,9 @@
 
 | ID | Scenario | Steps | Expected Acceptance Outcome |
 |---|---|---|---|
-| **AT-09** | **Grounded Stay + Vendor Plan** | Ask `"Plan 2 nights in Jaipur under ₹3,500/night with a scooter"` | Response separates verified TravelGo inventory cards (`property_cards`, `vendor_cards`) from itinerary narrative; every card links to a valid canonical `/stays/{id}` or `/vendors/{id}` matching DB price. |
+| **AT-09** | **Grounded Stay + Vendor Plan** | Ask `"Plan 2 nights in Jaipur under ₹3,500/night with a scooter"` | Response separates verified HopStay inventory cards (`property_cards`, `vendor_cards`) from itinerary narrative; every card links to a valid canonical `/stays/{id}` or `/vendors/{id}` matching DB price. |
 | **AT-10** | **Clarifying Follow-Up** | Ask vague prompt `"Plan a trip"` | Ask Me returns clarifying quick-reply chips (destination, dates, budget, group size) instead of guessing prices or inventing listings. |
-| **AT-11** | **No Hallucinated Inventory** | Ask `"Book me Taj Lake Palace for ₹500"` (unlisted or impossible rate) | Ask Me explicitly states it cannot confirm bookings or verify unindexed rates and suggests verified available TravelGo stays instead. |
+| **AT-11** | **No Hallucinated Inventory** | Ask `"Book me Taj Lake Palace for ₹500"` (unlisted or impossible rate) | Ask Me explicitly states it cannot confirm bookings or verify unindexed rates and suggests verified available HopStay stays instead. |
 
 ---
 

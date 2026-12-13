@@ -9,6 +9,9 @@
 ## 1. Screen Purpose
 Provide a fast, trustworthy, low-friction Indian onboarding and passwordless OTP authentication experience that lets travellers either browse immediately as guests or sign in within 20 seconds using their Indian mobile number (`+91`) or email address.
 
+### Current React Native build behavior
+The current UI supports phone OTP only, requires an explicit Terms and Privacy consent checkbox, and offers guest browsing. Email OTP, OTP resend/timer, secure token persistence, and automated resumption of a protected action are not implemented. Auth opened from a protected screen keeps that screen mounted; after signing in, the user returns and retries the action.
+
 ## 2. Target User
 - **New Indian / Inbound Travellers:** Discovering stays or local services for the first time.
 - **Returning Travellers:** Re-authenticating after token expiry, device switch, or explicit logout.
@@ -21,9 +24,11 @@ Provide a fast, trustworthy, low-friction Indian onboarding and passwordless OTP
 
 ## 4. Layout & Visual Hierarchy
 
+> **Current mobile brand:** Use Hopstay and the palette in `mobile-overview.md` / `apps/mobile/src/theme/stitch.ts`. Historical HopStay examples and technical identifiers below do not change the approved visible app brand.
+
 ### 4.1 Splash Screen
 - **Canvas:** Full-bleed Deep Navy (`#172B3A`) background with subtle warm radial glow (`#F36B45` at `12%` opacity).
-- **Centerpiece:** TravelGo wordmark & emblem in White (`#FFFFFF`) and Primary Orange (`#F36B45`), tagline *"Stay. Explore. Ride. Discover."* in Warm Cream (`#F7F4EF`).
+- **Centerpiece:** Hopstay wordmark and emblem in White (`#FFFFFF`) and Primary Terracotta (`#A6331B`), tagline *"Stay. Explore. Ride. Discover."* in warm alabaster (`#FBF9F6`).
 - **Footer:** Discrete version tag (`v1.0`) or subtle loading indicator if session check exceeds `500ms`.
 
 ### 4.2 Welcome & 3-Slide Onboarding (First Launch Only)
@@ -40,11 +45,11 @@ Provide a fast, trustworthy, low-friction Indian onboarding and passwordless OTP
 
 ### 4.3 Login / Phone & Email Entry Screen
 - **Canvas:** Warm Cream (`#F7F4EF`) top header transitioning into White (`#FFFFFF`) bottom sheet/card (`24px` top radius).
-- **Header:** Back/Close button (`44×44pt`), TravelGo mini-mark, Headline: *"Welcome to Indian Travelgo"* (`24sp` Bold `#172B3A`), Subhead: *"No passwords or ID uploads needed — just a quick OTP."*
+- **Header:** Back/Close button (`44×44pt`), Hopstay mini-mark, Headline: *"Welcome to Hopstay"* (`24sp` Bold), Subhead: *"No passwords or ID uploads needed — just a quick OTP."*
 - **Channel Switcher Segmented Control:** Two tabs on `#F7F4EF` pill (`Phone` | `Email`), active tab in `#FFFFFF` with `#172B3A` text.
 - **Phone Input (Default):** Fixed `+91` Indian flag prefix chip (`#F7F4EF`, `1px` `#E5E9E8`) + 10-digit numeric input (`48px` height, `12px` radius).
 - **Email Input (Alternate Tab):** Single email address input (`keyboardType="email-address"`).
-- **Consent Checkbox Row:** Mandatory unchecked-by-default or explicit tap checkbox: *"I agree to TravelGo's [Terms & Conditions] and [Privacy Policy]."* (Links open in-app legal sheet without losing entered phone/email).
+- **Consent Checkbox Row:** Mandatory unchecked-by-default or explicit tap checkbox: *"I agree to HopStay's [Terms & Conditions] and [Privacy Policy]."* (Links open in-app legal sheet without losing entered phone/email).
 - **Primary CTA:** Full-width `#F36B45` button `Send OTP` (`48px` height, `#FFFFFF` `16sp` SemiBold).
 - **Secondary Action:** `Continue as Guest` (only when opened from Onboarding/Profile, hidden if triggered from `Reserve` checkout gate — replaced with `Cancel and return to stay`).
 
@@ -56,7 +61,7 @@ Provide a fast, trustworthy, low-friction Indian onboarding and passwordless OTP
 - **Primary CTA:** `Verify & Continue` (`#F36B45`), auto-submits when 6th digit is entered if consent was already accepted.
 
 ## 5. Components
-- `BrandSplashLogo` — Vector TravelGo mark + animated warm accent.
+- `BrandSplashLogo` — Vector HopStay mark + animated warm accent.
 - `OnboardingCarousel` — Horizontal paged carousel with accessibility slide announcement.
 - `AuthChannelTabs` — `PHONE` / `EMAIL` segmented toggle.
 - `IndianPhoneField` — `+91` locked country badge + auto-formatting `XXXXX XXXXX`.
@@ -69,7 +74,7 @@ Provide a fast, trustworthy, low-friction Indian onboarding and passwordless OTP
 - Entering 10 digits enables `Send OTP` (provided consent checkbox is checked, or tapping `Send OTP` highlights consent if unchecked).
 - Pasting a 6-digit code into cell 1 distributes all 6 digits across cells 1–6 and triggers verification.
 - Tapping `Edit` next to the masked phone/email navigates back with the previous input retained.
-- Tapping `Logout` inside Profile triggers a confirmation dialog (*"Sign out of TravelGo? Your saved trips remain safe on your account."*), clears tokens from Keychain/Keystore, and returns to `Explore`.
+- Tapping `Logout` inside Profile triggers a confirmation dialog (*"Sign out of HopStay? Your saved trips remain safe on your account."*), clears tokens from Keychain/Keystore, and returns to `Explore`.
 
 ## 7. Navigation Behaviour
 - **Auth as Stack vs Modal:**
@@ -123,7 +128,7 @@ Provide a fast, trustworthy, low-friction Indian onboarding and passwordless OTP
 
 ## 13. Success State
 - **OTP Sent (`202`):** Brief haptic feedback (`notificationSuccess`), smooth transition to OTP screen with 60s countdown running.
-- **OTP Verified (`200`):** Securely persist tokens, show crisp `0.4s` green checkmark feedback (*"Signed in as Aarav"* or *"Welcome to TravelGo"*), and transition to `Explore` or resume `pendingIntent`.
+- **OTP Verified (`200`):** Securely persist tokens, show crisp `0.4s` green checkmark feedback (*"Signed in as Aarav"* or *"Welcome to HopStay"*), and transition to `Explore` or resume `pendingIntent`.
 - **New Traveller Profile Completion (Lightweight):** If `fullName` is blank on first login, show an optional/quick 1-field bottom sheet (*"What should hosts call you?"* — Full Name + optional Email) with `Save` and `Skip for now` — **zero KYC documents**.
 
 ## 14. Validation Rules

@@ -1,4 +1,4 @@
-# TravelGo Colour System
+# HopStay Colour System
 
 **Mandatory Brand Palette:** Primary Orange `#F36B45` · Deep Navy `#172B3A` · Warm Cream `#F7F4EF` · Soft Grey `#E5E9E8` · White `#FFFFFF`  
 **Accessibility Standard:** WCAG 2.1 AA (`>= 4.5:1` normal text, `>= 3.0:1` large text / UI components)
@@ -10,7 +10,7 @@
 > [!IMPORTANT]
 > **Approved Palette Alignment Task (Code Migration Pending):**  
 > The existing scaffold in `packages/design-tokens/src/index.ts` currently defines legacy tokens (`terracotta: "#BC654A"`, `ink: "#19382F"`, `paper: "#F7F5F0"`, `muted: "#EBE8DF"`).  
-> **This design system formally establishes TravelGo's approved brand palette (`#F36B45`, `#172B3A`, `#F7F4EF`, `#E5E9E8`, `#FFFFFF`).** Updating `packages/design-tokens/src/index.ts` to emit these exact hex values is an approved palette-alignment task to be executed in a dedicated code PR—do not introduce legacy `#BC654A` or `#19382F` into new UI specs or components.
+> **This design system formally establishes HopStay's approved brand palette (`#F36B45`, `#172B3A`, `#F7F4EF`, `#E5E9E8`, `#FFFFFF`).** Updating `packages/design-tokens/src/index.ts` to emit these exact hex values is an approved palette-alignment task to be executed in a dedicated code PR—do not introduce legacy `#BC654A` or `#19382F` into new UI specs or components.
 
 ---
 
@@ -88,7 +88,7 @@ All core foreground/background combinations MUST meet WCAG 2.1 AA (`>= 4.5:1` fo
   - Default pin: `#FFFFFF` background, `#172B3A` bold `tabular-nums` text, `1px` `#E5E9E8` border, subtle shadow.
   - Selected / Active pin: `#172B3A` background, `#FFFFFF` text, elevated `z-index`.
   - Visited pin: `#F7F4EF` background, `#465A68` text.
-- **Dark Mode Note:** TravelGo MVP ships in **Warm Light Mode (`#F7F4EF` + `#FFFFFF`)** with intentional **Deep Navy (`#172B3A`) dark contrast cards** (Digital Trip Passes, Hero Highlight Cards). Full system-wide dark mode is out of MVP scope and should not be ad-hoc themed per screen.
+- **Dark Mode Note:** HopStay MVP ships in **Warm Light Mode (`#F7F4EF` + `#FFFFFF`)** with intentional **Deep Navy (`#172B3A`) dark contrast cards** (Digital Trip Passes, Hero Highlight Cards). Full system-wide dark mode is out of MVP scope and should not be ad-hoc themed per screen.
 
 ---
 

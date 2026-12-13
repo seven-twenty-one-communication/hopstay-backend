@@ -1,4 +1,4 @@
-# Indian Travelgo — Engineering Coding Standards & Architecture Guidelines
+# HopStay — Engineering Coding Standards & Architecture Guidelines
 **Platform Tagline**: Stay. Explore. Ride. Discover. All in One Place.  
 **Version**: 1.0.0  
 **Stack**: Java 21 LTS + Spring Boot 3.4.x | PostgreSQL 16 + PostGIS | Next.js 15 App Router | Redis 7  
@@ -69,9 +69,9 @@ public ResponseEntity<?> handleBookingResult(BookingResult result) {
 ## 2. Package Structure & Modular Monolith Isolation
 
 ### 2.1 Package Convention
-Strict domain partitioning is enforced under `com.travellgo`:
+Strict domain partitioning is enforced under `com.hopstay`:
 ```
-com.travellgo
+com.hopstay
 ├── core/                       # Shared kernel (BaseAuditEntity, ApiResponse, Common Enums)
 │   ├── config/
 │   ├── exception/
@@ -103,7 +103,7 @@ com.travellgo
 ### 3.1 BaseAuditEntity Definition
 All JPA entities MUST inherit from `BaseAuditEntity`:
 ```java
-package com.travellgo.core.domain;
+package com.hopstay.core.domain;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -160,7 +160,7 @@ public interface PropertyMapper {
 ### 4.1 `@ValidIndianPhone`
 Validates standard 10-digit Indian mobile numbers prefixed with optional `+91` or `0`, starting with 6, 7, 8, or 9:
 ```java
-package com.travellgo.core.validation;
+package com.hopstay.core.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.ConstraintValidator;
@@ -193,7 +193,7 @@ public @interface ValidIndianPhone {
 ### 4.2 `@ValidPanNumber`
 Validates Indian Income Tax Permanent Account Number (PAN): 5 letters, 4 digits, 1 letter:
 ```java
-package com.travellgo.core.validation;
+package com.hopstay.core.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.ConstraintValidator;
@@ -224,7 +224,7 @@ public @interface ValidPanNumber {
 
 ### 4.3 `@ValidAadhaarNumber` (with Verhoeff Algorithm & UIDAI Masking Rule)
 ```java
-package com.travellgo.core.validation;
+package com.hopstay.core.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.ConstraintValidator;
@@ -281,7 +281,7 @@ public @interface ValidAadhaarNumber {
 ### 4.4 `@ValidIfscCode`
 Validates Reserve Bank of India IFSC codes (4 letters, 0, 6 alphanumeric characters):
 ```java
-package com.travellgo.core.validation;
+package com.hopstay.core.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.ConstraintValidator;
@@ -313,7 +313,7 @@ public @interface ValidIfscCode {
 ### 4.5 `@ValidGstin`
 Validates 15-character GST Identification Number:
 ```java
-package com.travellgo.core.validation;
+package com.hopstay.core.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.ConstraintValidator;

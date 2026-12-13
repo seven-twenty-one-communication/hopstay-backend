@@ -21,4 +21,4 @@ applyTo: "apps/web/**"
 
 4. **Images & Display Maps:**
    - Use `next/image` with explicit aspect ratio containers (`aspect-[4/3]`) and fallback placeholders to keep `CLS < 0.05`.
-   - Render display maps using free open-tile libraries (e.g., Leaflet + OSM tiles) fed exclusively by TravelGo internal APIs—zero paid Google Places Search calls.
+   - Render display maps using free open-tile libraries (e.g., Leaflet + OSM tiles) fed exclusively by HopStay internal APIs—zero paid Google Places Search calls.

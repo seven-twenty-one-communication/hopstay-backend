@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — User Stories
+# HopStay (HopStay) — User Stories
 
 **Document Status:** Approved Backlog Baseline  
 **Last Updated:** December 1, 2026  
@@ -16,9 +16,9 @@
 
 ## Epic 2: Zero-Cost Internal Discovery, Search & Maps (MVP)
 
-- **US-04 (Internal Autocomplete):** As a **Traveller**, I want fast autocomplete suggestions for Indian cities, localities, and landmarks (e.g., *Anjuna, Goa*, *Hawa Mahal, Jaipur*, *Old Manali*) as I type in the Search Pill, served purely from TravelGo's internal database.
+- **US-04 (Internal Autocomplete):** As a **Traveller**, I want fast autocomplete suggestions for Indian cities, localities, and landmarks (e.g., *Anjuna, Goa*, *Hawa Mahal, Jaipur*, *Old Manali*) as I type in the Search Pill, served purely from HopStay's internal database.
 - **US-05 (Filtered Stay Search):** As a **Traveller**, I want to filter stays by dates, guest count, INR price range, stay type (Villa, Homestay, Heritage Haveli, Resort), amenities, and cancellation policy, so that I only browse relevant options.
-- **US-06 (Synchronized List & Map View):** As a **Traveller**, I want to toggle between List and Map views (and pan/filter on the map) with all property pins loaded from TravelGo's backend, so that I can evaluate stay neighbourhoods visually.
+- **US-06 (Synchronized List & Map View):** As a **Traveller**, I want to toggle between List and Map views (and pan/filter on the map) with all property pins loaded from HopStay's backend, so that I can evaluate stay neighbourhoods visually.
 - **US-07 (Curated Nearby Discovery):** As a **Traveller**, I want to view curated nearby beaches, monuments, and landmarks with approximate straight-line distances on a destination or property page, without inflated travel-time guesses.
 
 ---
@@ -50,9 +50,9 @@
 
 ## Epic 6: Grounded "Ask Me" AI Concierge (Stage B)
 
-- **US-18 (Natural-Language Trip Planning):** As a **Traveller**, I want to open the `Ask Me` tab and ask for a 3-day Udaipur or Goa plan within my INR budget and receive structured, clickable Stay Cards and Curated POI Cards backed by TravelGo records.
-- **US-19 (Clarifying Questions & Honesty on Gaps):** As a **Traveller**, I want *Ask Me* to ask me clarifying questions (dates, guests, budget) when my prompt is vague, and tell me honestly if no matching TravelGo stays are available instead of making up listings.
-- **US-20 (Clear Attribution):** As a **Traveller**, I want *Ask Me* responses to visually distinguish live verified TravelGo inventory from general curated suggestions, so I never mistake an AI suggestion for confirmed availability.
+- **US-18 (Natural-Language Trip Planning):** As a **Traveller**, I want to open the `Ask Me` tab and ask for a 3-day Udaipur or Goa plan within my INR budget and receive structured, clickable Stay Cards and Curated POI Cards backed by HopStay records.
+- **US-19 (Clarifying Questions & Honesty on Gaps):** As a **Traveller**, I want *Ask Me* to ask me clarifying questions (dates, guests, budget) when my prompt is vague, and tell me honestly if no matching HopStay stays are available instead of making up listings.
+- **US-20 (Clear Attribution):** As a **Traveller**, I want *Ask Me* responses to visually distinguish live verified HopStay inventory from general curated suggestions, so I never mistake an AI suggestion for confirmed availability.
 
 ---
 
@@ -60,4 +60,4 @@
 
 - **US-21 (Listing & Partner Moderation):** As an **Operations Admin**, I want a structured review queue to inspect submitted stays (and Stage B rental fleets) and Approve, Request Changes, or Reject with logged reason codes.
 - **US-22 (Case-Scoped Booking & Refund Support):** As a **Support/Operations Admin**, I want to look up a disputed booking with masked PII, inspect payment/ledger state, and execute an audited policy-compliant refund.
-- **US-23 (Curated Location Catalog Management):** As an **Operations Admin**, I want to add and update curated cities, neighbourhoods, landmarks, and POIs with provenance and coordinates so TravelGo's zero-cost location engine continuously improves.
+- **US-23 (Curated Location Catalog Management):** As an **Operations Admin**, I want to add and update curated cities, neighbourhoods, landmarks, and POIs with provenance and coordinates so HopStay's zero-cost location engine continuously improves.

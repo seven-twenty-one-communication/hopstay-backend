@@ -1,4 +1,4 @@
-# TravelGo Web Application — Navigation Architecture
+# HopStay Web Application — Navigation Architecture
 
 **Cross-References:** [Web Overview](./web-overview.md) · [Responsive Behaviour](./responsive-behaviour.md) · [Landing Page](./landing-page.md) · [Partner Portal](./partner-portal.md) · [Vendor Portal](./vendor-portal.md)
 
@@ -6,7 +6,7 @@
 
 ## 1. Navigation Principles
 
-1. **Role-Aware, Single-Identity Model:** A single TravelGo user account (`user_`) can hold `GUEST`, `PARTNER` (accommodation host), and `VENDOR` (local service provider) roles simultaneously. Switching modes updates the navigation shell cleanly without forcing separate logins.
+1. **Role-Aware, Single-Identity Model:** A single HopStay user account (`user_`) can hold `GUEST`, `PARTNER` (accommodation host), and `VENDOR` (local service provider) roles simultaneously. Switching modes updates the navigation shell cleanly without forcing separate logins.
 2. **Exact Mobile Bottom Navigation Order (`<768px`):** On mobile web viewports, guest/traveller primary navigation MUST render the 5 primary tabs in exact left-to-right order:
    1. **Explore** (`/explore`)
    2. **Ask Me** (`/askme`)
@@ -35,7 +35,7 @@
 Left-to-right layout inside `max-w-[1360px] mx-auto px-6`:
 
 1. **Left Zone:**
-   - **TravelGo Wordmark & Emblem** (Primary Orange `#F36B45` mark + Deep Navy `#172B3A` wordmark). Clicking navigates to `/` (Landing) or `/explore` if already on `/`.
+   - **HopStay Wordmark & Emblem** (Primary Orange `#F36B45` mark + Deep Navy `#172B3A` wordmark). Clicking navigates to `/` (Landing) or `/explore` if already on `/`.
 2. **Centre Zone:**
    - **Landing / Explore:** Primary Search Pill (`Where in India?` | `Check-in – Check-out` | `Guests` | `#F36B45` Search icon button). Collapses smoothly on scroll (`>80px`) into a compact `48px` pill (`Search stays & places in India`).
    - **Top-level Quick Links (when pill is compact or on subpages):** `Explore` (`/explore`), `Destinations` (`/destinations/goa` / directory), `Ask Me` (`/askme` with subtle sparkle badge in `#F36B45`).
@@ -104,7 +104,7 @@ Fixed to bottom (`z-40`), `#FFFFFF` background, `1px` top border `#E5E9E8`, heig
 ### 5.1 Accommodation Partner Portal (`/partner/*`)
 
 - **Top Bar (`#172B3A` Deep Navy accent strip or clean `#FFFFFF` bar with `Accommodation Partner` badge in `#F36B45`):**
-  - Left: TravelGo logo + `Partner Portal` pill.
+  - Left: HopStay logo + `Partner Portal` pill.
   - Centre/Left Tabs (Desktop) / Collapsible Drawer (Mobile/Tablet):
     1. `Overview` (`/partner`)
     2. `Properties & Rooms` (`/partner/properties`)
@@ -116,7 +116,7 @@ Fixed to bottom (`z-40`), `#FFFFFF` background, `1px` top border `#E5E9E8`, heig
 ### 5.2 Local Service Vendor Portal (`/vendor/*`)
 
 - **Top Bar (clearly marked `Local Vendor Portal` + subtle `0% Initial Commission` launch pill):**
-  - Left: TravelGo logo + `Local Vendor` badge.
+  - Left: HopStay logo + `Local Vendor` badge.
   - Primary Tabs:
     1. `Overview` (`/vendor`)
     2. `My Services & Fleet` (`/vendor/services`)
@@ -144,7 +144,7 @@ Rendered on public discovery pages (`/`, `/explore`, `/destinations/[slug]`, `/s
   2. **Stays & Local Rentals:** Verified Homestays, Heritage Havelis, Boutique Villas, Scooter & Bike Rentals (Local Vendors), Car Rentals.
   3. **Partner & Vendor:** List Your Property (Accommodation Partner), List Local Rental Services (Free · 0% Initial Commission), Host & Partner Guidelines, Commercial Vehicle Compliance.
   4. **Support & Legal:** Help Centre, Cancellation & Refund Policy, Privacy Policy, Terms of Service, Grievance Officer (India).
-- **Bottom Bar:** `© 2026 Indian Travelgo. Stay. Explore. Ride. Discover.` · `Currency: INR (₹)` · `Language: English (IN)`.
+- **Bottom Bar:** `© 2026 HopStay. Stay. Explore. Ride. Discover.` · `Currency: INR (₹)` · `Language: English (IN)`.
 
 ---
 

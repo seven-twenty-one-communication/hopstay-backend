@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/travellgo_db
-    username: travellgo_user
-    password: travellgo_dev_password
+    url: jdbc:postgresql://localhost:5432/hopstay_db
+    username: hopstay_user
+    password: hopstay_dev_password
     driver-class-name: org.postgresql.Driver
 
   data:
@@ -26,4 +26,4 @@ cloud:
 # Local dev JWT secret (minimum 256 bits for HS256)
 security:
   jwt:
-    secret-key: travellgo_dev_super_secret_jwt_key_with_at_least_256_bits_length_for_hs256_algorithm
+    secret-key: hopstay_dev_super_secret_jwt_key_with_at_least_256_bits_length_for_hs256_algorithm

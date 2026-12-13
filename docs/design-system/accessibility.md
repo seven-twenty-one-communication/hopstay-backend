@@ -1,4 +1,4 @@
-# TravelGo Accessibility Guidelines (WCAG 2.1 AA)
+# HopStay Accessibility Guidelines (WCAG 2.1 AA)
 
 **Standard:** WCAG 2.1 Level AA across `apps/web` (Next.js) and `apps/mobile` (React Native / Expo).
 

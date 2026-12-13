@@ -9,7 +9,7 @@
 
 ## 1. Objective
 
-Deliver the final launch milestone for Indian Travelgo: (1) Engineer a fair, unbiased **Double-Blind Review & Reputation Engine** (14-day submission window where neither guest nor host/provider sees the other’s review until both submit or the window expires) with 6 category ratings and automated PII/phone/UPI regex sanitization; (2) Integrate statutory Indian **Fast2SMS DLT-compliant SMS notifications** for critical OTPs and booking updates; (3) Optimize Java 21 virtual threads (Project Loom) and database connection pools for high-concurrency throughput; (4) Execute comprehensive production infrastructure hardening; and (5) Enforce the platform **Go/No-Go Launch Readiness Checklist**.
+Deliver the final launch milestone for HopStay: (1) Engineer a fair, unbiased **Double-Blind Review & Reputation Engine** (14-day submission window where neither guest nor host/provider sees the other’s review until both submit or the window expires) with 6 category ratings and automated PII/phone/UPI regex sanitization; (2) Integrate statutory Indian **Fast2SMS DLT-compliant SMS notifications** for critical OTPs and booking updates; (3) Optimize Java 21 virtual threads (Project Loom) and database connection pools for high-concurrency throughput; (4) Execute comprehensive production infrastructure hardening; and (5) Enforce the platform **Go/No-Go Launch Readiness Checklist**.
 
 ---
 
@@ -79,7 +79,7 @@ Indian travel marketplaces frequently suffer from users attempting to share dire
 ### 4.4 Fast2SMS DLT Configuration
 Under Indian telecom regulations, commercial SMS messages can only be dispatched using TRAI DLT approved headers and pre-registered template formats. Variables are bounded using `{#var#}` placeholders:
 * **Check-in OTP Template ID `1707161829304918231`**:
-  `"Your Indian Travelgo verification OTP for booking {#var#} is {#var#}. Do not share this OTP until you reach the property. - TRVLGO"`
+  `"Your HopStay verification OTP for booking {#var#} is {#var#}. Do not share this OTP until you reach the property. - TRVLGO"`
 
 ---
 
@@ -91,7 +91,7 @@ Under Indian telecom regulations, commercial SMS messages can only be dispatched
 -- ============================================================================
 -- Migration: V11__create_review_tables.sql
 -- Description: Double-Blind Review System, Category Ratings, and Notification Logs
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- ============================================================================
 
 -- 1. Enum Types

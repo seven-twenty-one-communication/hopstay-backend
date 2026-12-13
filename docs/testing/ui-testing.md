@@ -1,13 +1,13 @@
-# Indian Travelgo — UI & Design System Testing Strategy
+# HopStay — UI & Design System Testing Strategy
 
 **Document Status:** Testing & QA Specification  
-**Scope:** Visual fidelity, `@travellgo/design-tokens` compliance, component states, and cross-platform UI consistency across Mobile (`apps/mobile`) and Web (`apps/web`).
+**Scope:** Visual fidelity, `@hopstay/design-tokens` compliance, component states, and cross-platform UI consistency across Mobile (`apps/mobile`) and Web (`apps/web`).
 
 ---
 
 ## 1. Design Token & Palette Verification
 
-All UI components must be audited against the **Approved TravelGo Colour Palette** (and verify that legacy `#BC654A` / `#19382F` tokens in `packages/design-tokens` have been migrated):
+All UI components must be audited against the **Approved HopStay Colour Palette** (and verify that legacy `#BC654A` / `#19382F` tokens in `packages/design-tokens` have been migrated):
 
 | Token Check | Expected Hex | Verification Targets |
 |---|---|---|

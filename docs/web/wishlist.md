@@ -82,7 +82,7 @@ Allow travellers to organize, compare, date-check, and share their saved Indian 
 ## 12. Error State
 
 - Sync error banner: `"Couldn't sync wishlist changes. Retry"` — keeps optimistic local view intact until retry succeeds.
-- Invalid/revoked share link (`/wishlist/shared/[token]`): `"This shared wishlist link is no longer active."` + CTA `Explore TravelGo` (`/explore`).
+- Invalid/revoked share link (`/wishlist/shared/[token]`): `"This shared wishlist link is no longer active."` + CTA `Explore HopStay` (`/explore`).
 
 ## 13. Success State
 

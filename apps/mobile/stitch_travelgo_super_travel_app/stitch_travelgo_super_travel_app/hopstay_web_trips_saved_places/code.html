@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hopstay Web — Trips &amp; Saved Places</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#A6331B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C84B31',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#2C694E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEECB',
+        'light-on-secondary-container': '#316E52',
+        'light-tertiary': '#00647D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007F9D',
+        'light-on-tertiary-container': '#FAFDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FDDBD4',
+        'light-on-surface-variant': '#58413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB9',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB4A4',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640D00',
+        'dark-primary-container': '#C84B31',
+        'dark-on-primary-container': '#FFFBFF',
+        'dark-secondary': '#95D4B3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#12533A',
+        'dark-on-secondary-container': '#87C6A5',
+        'dark-tertiary': '#77D2F3',
+        'dark-on-tertiary': '#003544',
+        'dark-tertiary-container': '#007F9D',
+        'dark-on-tertiary-container': '#FAFDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#58413C',
+        'dark-on-surface-variant': '#E0BFB9',
+        'dark-outline': '#A78A84',
+        'dark-outline-variant': '#58413C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#AA361E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Reddit+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-light-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Web Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
+        <a href="../home-discovery-web/TravelGoWebHome.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+          </span>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Hopstay</span>
+        </a>
+
+        <nav aria-label="Global actions" class="flex items-center gap-6 shrink-0">
+          <a href="../home-discovery-web/TravelGoWebHome.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Home</a>
+          <a href="../explore-destination-web/HopstayWebExplore.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Explore Goa</a>
+          <a href="#trips" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Trips &amp; Saved</a>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-light-tertiary px-4 text-light-on-tertiary font-label text-label-lg hover:bg-light-tertiary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Ask Me</span>
+          </button>
+          <a href="../profile-web/HopstayWebProfile.html" aria-label="Account and profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">person</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-8 py-8 flex flex-col gap-10">
+
+      <!-- Page Heading -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Your trips &amp; saved places</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">North Goa Weekend · 12–14 Dec 2026</p>
+        </div>
+        <a href="../explore-destination-web/HopstayWebExplore.html" class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-4 py-2 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add more Goa places</span>
+        </a>
+      </div>
+
+      <!-- Upcoming Stay + Standalone Ride -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+          <div class="p-6 flex items-start gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV4ZBvwzsgupampeElnACHXP3mtGkdaWEYGv0y-EKLB26QnJb6p-kN3AqiYDUVOzoTnmQeJ8FECgZYXAxJ3upURynhFbB54ti5zY5QBD1AVISnTr3fEm63vPzBiNrdPmcnTJYyAIcG3zsuTizC6fSQR-TRqHcqEYlLP9IZflzQ8CWyMvQ5zV1A50B1mWcPmgAOVAeeXq-kkHQck8sqGRqnKqCVmVi1PLB-UwtVWhVtlHmUDaF4kNaG" alt="Laterite Garden Villa" class="w-28 h-24 rounded object-cover shrink-0">
+            <div class="flex flex-col gap-1.5 flex-1">
+              <span data-design-text-token="label-md" class="inline-flex w-fit rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">Stay confirmed</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Laterite Garden Villa</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Assagao, North Goa · Check-in 12 Dec, 2:00 PM</p>
+            </div>
+          </div>
+          <div class="px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹9,050 total (2 nights)</span>
+            <a href="../stay-detail-web/HopstayWebStayDetail.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline">View stay details</a>
+          </div>
+        </article>
+
+        <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+          <div class="p-6 flex items-start gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHlTlao7U3oLOhnm3xJm6XJ-CWCahOnnsi6qbmv2Bu6MVVcXo0vh6DJW-R_SJ7oVjUB2zUqGVJkEkQtZfKzXFnuadWGGXIhqjpCxQf6NCo-mqsk7QXAINjtUz1y_WbrVHTkChBY4SigfxVDr2k4m4Qlxe4cwab_xP5FAREqPxdF1O1S0bz4Q6FM0pB2WugwAXI2BaeqoVuCRJNFPF7RyVwIWsOfry61fu0_J5wRg_PoaobL4mV5Q33_HYC-Pgk" alt="Honda Activa 6G" class="w-28 h-24 rounded object-cover shrink-0">
+            <div class="flex flex-col gap-1.5 flex-1">
+              <span data-design-text-token="label-md" class="inline-flex w-fit rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">Standalone ride · 250m from stay</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Honda Activa 6G</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Assagao Main Lane Hub · Pickup 12 Dec, 9:00 AM</p>
+            </div>
+          </div>
+          <div class="px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹998 total (2 days)</span>
+            <a href="../rental-booking-web/HopstayWebRentalBooking.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-secondary hover:underline">View pickup pass</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Saved Attractions & Dining -->
+      <section class="flex flex-col gap-5">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Saved places &amp; dining</h2>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">3 saved in Goa</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrANgCjAa47ZmhaB4aB7pHFPWqimIAAxpGK1rAL3jeaYz62lNHehngV-YRnbDmzojUhb2-N7qUurG3qk68qP9bwAcZWMP6_s4iaRtfiMl-JJYqg53hOinDDotPg7aqExYGW5NIHWly8j9pcmFSM7lFlet2OiA8BFCIZos3B71CeENzns97NyWYweWl3kYMdd00bo80m-sw2ePw_8OmEYBPdZmMoBBJDmkhtdkauyxZVSeW7zBTkvalVqOw" alt="Artjuna Garden Cafe" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Breakfast &amp; Brunch</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Artjuna Garden Café</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Anjuna · 8:00 AM–10:00 PM</p>
+            </div>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUO0WUs-I5lHS7h7worWhpB92DBKbaoKlas1vSdY92O_XJTnqPj2zWuk1bf4dcWSEbG1XwIAckdLTFjnI6ZTYSkF3sQ8BCKQO9JVVDJN9G2Emonf5bHzJ4NvDnwO2TSqZ6Dtcda6Yvc4IigZwbcxkqGVujMqHPTUzdzp3f9Q__1XKVXYLKO2EoqLf7jxpdolR30g1FFRSUHbqud3LR5P0zNu697KDnorDpeJQ2VeEfrbkqjTcFMu0PBAglNJo5" alt="Dudhsagar Falls" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Waterfall · Family</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dudhsagar Falls</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mollem, South Goa</p>
+            </div>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBLLGFVw0d5mcoOTPJFeM0mPWqEvTGc6AxFPhLUCYcmuUwcY4Z1uQxw_2BkN5BqHjXramXpiRjmpSJMy3YBz-4oNMCwkUgk8o-DEF2w6aN0fPGfnioZgxg03vKq5VJ6iSoVBQanbhcyzh3y2VWf2UOov4FCXq6h6LY269L18AxHsty8tkBaHQwwHpTG3a83QJDYVLQ-Xd1nhxUWthnLKMKiGW3XQqAstBveMxxC5c2aDzB1XVKntQ8aM2w" alt="Chapora Fort Sunset" class="w-full h-full object-cover">
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Viewpoint · Fort</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Chapora Fort Sunset</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vagator, North Goa</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hopstay · Stays, nearby scooties &amp; cars, and destination guides</p>
+        <div class="flex items-center gap-6">
+          <a href="../home-discovery-web/TravelGoWebHome.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Home</a>
+          <a href="../explore-destination-web/HopstayWebExplore.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Explore Goa</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

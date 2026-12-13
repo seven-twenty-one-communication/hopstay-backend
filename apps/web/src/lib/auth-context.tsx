@@ -31,7 +31,7 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-const ACTIVE_ROLE_KEY = "travellgo_active_role";
+const ACTIVE_ROLE_KEY = "hopstay_active_role";
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<ProfileResponse | null>(null);

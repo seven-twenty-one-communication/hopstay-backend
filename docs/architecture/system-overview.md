@@ -1,14 +1,14 @@
-# Indian Travelgo — System Overview
+# HopStay — System Overview
 
 **Document Status:** Architecture & API Handoff Baseline  
-**Platform Identity:** Indian Travelgo (`TravelGo`) — *"Stay. Explore. Ride. Discover."*  
+**Platform Identity:** HopStay (`HopStay`) — *"Stay. Explore. Ride. Discover."*  
 **Scope:** End-to-end system topology spanning React Native (TypeScript), Next.js (TypeScript), Java 21 Spring Boot REST APIs, PostgreSQL + PostGIS, Redis, AWS infrastructure, and external integration boundaries.
 
 ---
 
 ## 1. Executive Topology & Architectural Philosophy
 
-Indian Travelgo is engineered as a **Modular Monolith** backend serving two first-party TypeScript clients (Mobile via React Native/Expo and Web via Next.js App Router) through a single versioned REST API contract (`/api/v1/...`).
+HopStay is engineered as a **Modular Monolith** backend serving two first-party TypeScript clients (Mobile via React Native/Expo and Web via Next.js App Router) through a single versioned REST API contract (`/api/v1/...`).
 
 Key architectural pillars:
 1. **Single Source of Truth in Backend:** Booking state, availability locks, pricing in integer paise (`BIGINT`), payment verification, and curated Indian location data live exclusively in the Java 21 Spring Boot backend and PostgreSQL. Clients never infer booking success or compute authoritative prices.
@@ -17,7 +17,7 @@ Key architectural pillars:
    - **No Traveller KYC Friction:** Ordinary travellers register and book with Email/Phone OTP only — no mandatory Aadhaar, PAN, selfie, or government ID upload.
    - **Separate Partner vs. Local Vendor Onboarding:** Accommodation hosts (`ROLE_HOST`) and local transport/rental vendors (`ROLE_VEHICLE_PROVIDER` — scooters, bikes, cars, local transport) follow separate onboarding flows. Local vendor onboarding and initial listing carry **0% initial commission and free listing** as an initial launch policy (subject to future revision; not a permanent commitment). Accommodation commission is **still to be finalized** (8% previously proposed/open).
    - **Commercial Vehicle Compliance:** Only yellow-on-black commercial plate vehicles under applicable Indian Motor Vehicles Act schemes are eligible for platform listing.
-4. **Grounded Ask Me AI:** The AI trip planner calls TravelGo's internal PostGIS & catalog endpoints to ground every accommodation, local vendor, attraction, and price recommendation in live database records.
+4. **Grounded Ask Me AI:** The AI trip planner calls HopStay's internal PostGIS & catalog endpoints to ground every accommodation, local vendor, attraction, and price recommendation in live database records.
 
 ```mermaid
 flowchart LR
@@ -74,8 +74,8 @@ flowchart LR
 |---|---|---|---|
 | **Mobile App** | React Native `0.88.1`, Expo `~58.0.26`, React `19.3.0`, TypeScript `~6.0.3` | Shell present in `apps/mobile/` | 5-tab navigation: Explore, Ask Me, Wishlist, Trips, Profile |
 | **Web App** | Next.js `16.4.6` (App Router), React `19.3.0`, Tailwind CSS `4.3.3`, TypeScript `^5` | Shell present in `apps/web/` | SSR/ISR for SEO destination/property pages + CSR for booking/checkout |
-| **Design Tokens** | `@travellgo/design-tokens` | Present in `packages/design-tokens/` | Currently uses legacy hex values (`#BC654A`, `#19382F`); **must align** to approved TravelGo palette (`#F36B45`, `#172B3A`, `#F7F4EF`, `#E5E9E8`, `#FFFFFF`) |
-| **Backend Runtime** | Java 21 LTS (Virtual Threads), Spring Boot 3.4.x, Maven | Present in `backend/app/` | Modular package structure (`com.travellgo.*`) |
+| **Design Tokens** | `@hopstay/design-tokens` | Present in `packages/design-tokens/` | Currently uses legacy hex values (`#BC654A`, `#19382F`); **must align** to approved HopStay palette (`#F36B45`, `#172B3A`, `#F7F4EF`, `#E5E9E8`, `#FFFFFF`) |
+| **Backend Runtime** | Java 21 LTS (Virtual Threads), Spring Boot 3.4.x, Maven | Present in `backend/app/` | Modular package structure (`com.hopstay.*`) |
 | **Primary Database** | PostgreSQL 16 + PostGIS + `pg_trgm` + Flyway | Migrations `V1`–`V3` implemented | Identity & Location tables active; marketplace tables proposed |
 | **Cache & Locks** | Redis 7 | Configured in `RedisConfig.java` / `docker-compose.yml` | Distributed Redlock for checkout inventory holds, rate limiting, Ask Me response cache |
 | **Object Storage** | AWS S3 (Presigned URLs) | `S3ClientConfig.java` scaffolded | **Live AWS bucket/IAM credentials unconfigured** |
@@ -94,13 +94,13 @@ flowchart LR
 | **Firebase (FCM / APNs Bridge)** | Booking status updates, check-in reminders, Ask Me async notifications | **Unconfigured Requirement** | Device token registration endpoint proposed; push is non-authoritative (always sync state from backend) |
 | **Payment Gateway** | UPI Intent/Collect, Cards, NetBanking, Wallets, Refunds, Partner Payouts | **Unconfigured Requirement** (Razorpay/Cashfree adapter boundary defined, zero live keys) | Paise-only (`BIGINT`) payloads; webhook HMAC verification mandatory; never confirm booking from client callback |
 | **Google Maps SDK (Mobile) & Leaflet (Web)** | Visual map rendering, property pin clusters, destination viewport | **Unconfigured Requirement** (Mobile SDK keys & Web tile provider license pending) | **Display-only.** Zero Google Places Search, Autocomplete, Geocoding, or Directions API calls in MVP |
-| **AI Provider (Ask Me)** | Natural language parsing, grounded itinerary synthesis, clarifying follow-ups | **Unconfigured Requirement** (`askme` adapter planned; no live API key) | Must execute behind backend `AskMeProvider` interface; strict grounding against TravelGo DB |
+| **AI Provider (Ask Me)** | Natural language parsing, grounded itinerary synthesis, clarifying follow-ups | **Unconfigured Requirement** (`askme` adapter planned; no live API key) | Must execute behind backend `AskMeProvider` interface; strict grounding against HopStay DB |
 
 ---
 
 ## 4. Visual Identity & UX Direction Summary
 
-- **Approved TravelGo Colour Palette:**
+- **Approved HopStay Colour Palette:**
   - Primary Orange: `#F36B45` (primary CTAs, active tabs, price/highlight accents)
   - Deep Navy: `#172B3A` (primary typography, headers, trust badges, footer)
   - Warm Cream: `#F7F4EF` (page background canvas, warm hospitality surfaces)

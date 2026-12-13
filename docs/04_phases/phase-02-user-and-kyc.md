@@ -4,7 +4,7 @@
 **Phase ID**: `PHASE-02`  
 **Target Completion**: Sprint 2  
 **Document Reference**: `PHASE-02-USER-AND-KYC`  
-**Module Scope**: `com.travellgo.user`, Document Encryption Engine, MinIO/S3 Secure Vault, Admin Verification  
+**Module Scope**: `com.hopstay.user`, Document Encryption Engine, MinIO/S3 Secure Vault, Admin Verification  
 
 ---
 
@@ -44,7 +44,7 @@ Implement a compliant, secure user profile and Indian Know-Your-Customer (KYC) o
 
 * **Phase 00 & Phase 01**: Base multi-module kernel compiled; authentication tokens operational; `auth_users` table created.
 * **Flyway `V1__extensions.sql`**: Active `pgcrypto` extension for database-level digests and AES encryption helper functions.
-* **MinIO / AWS S3 Configured**: Bucket `travellgo-kyc-documents` provisioned with private, non-public access policies.
+* **MinIO / AWS S3 Configured**: Bucket `hopstay-kyc-documents` provisioned with private, non-public access policies.
 * **Encryption Key**: Environment variable `KYC_ENCRYPTION_SECRET` (256-bit AES key) configured in application secrets.
 
 ---
@@ -92,7 +92,7 @@ Upon status transitioning to `VERIFIED`, the system publishes `HostVerificationA
 -- ============================================================================
 -- Migration: V3__create_user_tables.sql
 -- Description: User Profiles, KYC Verifications, Payout Accounts, and Audit
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- Module: user-module
 -- ============================================================================
 
@@ -217,14 +217,14 @@ CREATE INDEX idx_user_kyc_audit_kyc ON user_kyc_audit_logs (kyc_id, created_at D
 
 ## 6. Backend Tasks (Implementation Checklist)
 
-- [ ] Implement JPA Entities in `com.travellgo.user.domain.entity`:
+- [ ] Implement JPA Entities in `com.hopstay.user.domain.entity`:
   - `UserProfile.java`
   - `UserKycVerification.java`
   - `UserPayoutAccount.java`
   - `UserKycAuditLog.java`
-- [ ] Implement Encryption Service `com.travellgo.user.service.AesEncryptionService`:
+- [ ] Implement Encryption Service `com.hopstay.user.service.AesEncryptionService`:
   - Encrypt and decrypt strings using AES-256-GCM with secure random 12-byte IV and 128-bit authentication tag.
-- [ ] Implement S3 Presigned URL Service `com.travellgo.user.service.S3PresignedUrlService`:
+- [ ] Implement S3 Presigned URL Service `com.hopstay.user.service.S3PresignedUrlService`:
   - `generateKycUploadUrl(UUID userId, String documentType, String fileExtension)`
   - Restrict Content-Type to `image/jpeg`, `image/png`, `application/pdf`.
   - Max upload size: 10MB. Presigned URL TTL: 15 minutes.
@@ -283,7 +283,7 @@ CREATE INDEX idx_user_kyc_audit_kyc ON user_kyc_audit_logs (kyc_id, created_at D
   "success": true,
   "message": "Presigned upload URL generated. Direct upload valid for 15 minutes.",
   "data": {
-    "uploadUrl": "http://localhost:9000/travellgo-kyc-documents/user_12e45678/pan_card_front_91823.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256...",
+    "uploadUrl": "http://localhost:9000/hopstay-kyc-documents/user_12e45678/pan_card_front_91823.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256...",
     "fileKey": "user_12e45678/pan_card_front_91823.jpg",
     "expiresInSeconds": 900
   },
@@ -377,7 +377,7 @@ CREATE INDEX idx_user_kyc_audit_kyc ON user_kyc_audit_logs (kyc_id, created_at D
 
 1. **Aadhaar Protection**: Full 12-digit Aadhaar input must never hit backend database columns; rejected at payload validation or immediately truncated/masked.
 2. **AES-256-GCM Key Management**: The symmetric encryption key must be loaded via encrypted secrets manager or environment variable; never hardcoded in codebase.
-3. **Private S3 Uploads**: All KYC documents reside in an unlisted, private S3 bucket (`travellgo-kyc-documents`). Access for admin review requires a time-bound presigned GET URL (max 15-minute validity).
+3. **Private S3 Uploads**: All KYC documents reside in an unlisted, private S3 bucket (`hopstay-kyc-documents`). Access for admin review requires a time-bound presigned GET URL (max 15-minute validity).
 4. **Audit Trail**: Every status change or inspection of KYC records must be recorded in `user_kyc_audit_logs` with actor ID, IP address, and timestamp.
 
 ---

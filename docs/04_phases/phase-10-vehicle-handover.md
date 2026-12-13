@@ -9,7 +9,7 @@
 
 ## 1. Objective
 
-Design, implement, and deploy the Digital Handover and Return Inspection Protocol for the Indian Travelgo vehicle marketplace. This mission-critical workflow protects vehicle fleet operators and travelers across India by digitizing the entire vehicle pickup and return lifecycle. The protocol mandates an interactive mobile inspection interface that records 4 mandatory condition photos (front, back, left, right), logs odometer readings and fuel gauge percentages, documents pre-existing scratches/dents, requires customer OTP authorization at pickup, conducts a structured return inspection, supports damage claim arbitration, and automatically triggers Razorpay security deposit escrow refunds within 24 hours of successful return.
+Design, implement, and deploy the Digital Handover and Return Inspection Protocol for the HopStay vehicle marketplace. This mission-critical workflow protects vehicle fleet operators and travelers across India by digitizing the entire vehicle pickup and return lifecycle. The protocol mandates an interactive mobile inspection interface that records 4 mandatory condition photos (front, back, left, right), logs odometer readings and fuel gauge percentages, documents pre-existing scratches/dents, requires customer OTP authorization at pickup, conducts a structured return inspection, supports damage claim arbitration, and automatically triggers Razorpay security deposit escrow refunds within 24 hours of successful return.
 
 ---
 
@@ -85,7 +85,7 @@ Provider Enters OTP -> Booking Status Transitions to ACTIVE_RENTAL
 -- ============================================================================
 -- Migration: V9__create_handover_tables.sql
 -- Description: Vehicle Digital Handover, Inspection Photos, and Damage Claims
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- ============================================================================
 
 -- 1. Enum Types
@@ -214,11 +214,11 @@ CREATE INDEX idx_veh_damage_claims_status ON veh_damage_claims(status);
   "helmetsIssued": 2,
   "preExistingDamageNotes": "Minor 2cm scratch on left front mudguard",
   "photos": [
-    {"perspective": "FRONT", "photoUrl": "https://cdn.travellgo.com/insp/front_pickup_14250.jpg"},
-    {"perspective": "BACK", "photoUrl": "https://cdn.travellgo.com/insp/back_pickup_14250.jpg"},
-    {"perspective": "LEFT_SIDE", "photoUrl": "https://cdn.travellgo.com/insp/left_pickup_14250.jpg"},
-    {"perspective": "RIGHT_SIDE", "photoUrl": "https://cdn.travellgo.com/insp/right_pickup_14250.jpg"},
-    {"perspective": "ODOMETER_DASH", "photoUrl": "https://cdn.travellgo.com/insp/dash_pickup_14250.jpg"}
+    {"perspective": "FRONT", "photoUrl": "https://cdn.hopstay.com/insp/front_pickup_14250.jpg"},
+    {"perspective": "BACK", "photoUrl": "https://cdn.hopstay.com/insp/back_pickup_14250.jpg"},
+    {"perspective": "LEFT_SIDE", "photoUrl": "https://cdn.hopstay.com/insp/left_pickup_14250.jpg"},
+    {"perspective": "RIGHT_SIDE", "photoUrl": "https://cdn.hopstay.com/insp/right_pickup_14250.jpg"},
+    {"perspective": "ODOMETER_DASH", "photoUrl": "https://cdn.hopstay.com/insp/dash_pickup_14250.jpg"}
   ],
   "guestOtp": "782194"
 }
@@ -249,10 +249,10 @@ CREATE INDEX idx_veh_damage_claims_status ON veh_damage_claims(status);
   "helmetsReturned": 2,
   "hasDamage": false,
   "photos": [
-    {"perspective": "FRONT", "photoUrl": "https://cdn.travellgo.com/insp/front_ret_14480.jpg"},
-    {"perspective": "BACK", "photoUrl": "https://cdn.travellgo.com/insp/back_ret_14480.jpg"},
-    {"perspective": "LEFT_SIDE", "photoUrl": "https://cdn.travellgo.com/insp/left_ret_14480.jpg"},
-    {"perspective": "RIGHT_SIDE", "photoUrl": "https://cdn.travellgo.com/insp/right_ret_14480.jpg"}
+    {"perspective": "FRONT", "photoUrl": "https://cdn.hopstay.com/insp/front_ret_14480.jpg"},
+    {"perspective": "BACK", "photoUrl": "https://cdn.hopstay.com/insp/back_ret_14480.jpg"},
+    {"perspective": "LEFT_SIDE", "photoUrl": "https://cdn.hopstay.com/insp/left_ret_14480.jpg"},
+    {"perspective": "RIGHT_SIDE", "photoUrl": "https://cdn.hopstay.com/insp/right_ret_14480.jpg"}
   ]
 }
 ```

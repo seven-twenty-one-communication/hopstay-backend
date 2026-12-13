@@ -1,4 +1,4 @@
-# Indian Travelgo — Mobile Testing Strategy (React Native + Expo)
+# HopStay — Mobile Testing Strategy (React Native + Expo)
 
 **Document Status:** Testing & QA Specification  
 **Target App:** `apps/mobile` (Android API 24+ & iOS 15+)
@@ -31,7 +31,7 @@
 - Confirm **zero Aadhaar, PAN, or selfie screens** appear in traveller registration.
 
 ### 2.3 Native Maps (Display-Only Enforcement)
-- Toggle Explore/Search to Map View -> renders Google Maps native SDK with TravelGo backend price pins.
+- Toggle Explore/Search to Map View -> renders Google Maps native SDK with HopStay backend price pins.
 - Pan/zoom map -> triggers `GET /api/v1/properties/search` with bounding box; **network proxy verification confirms zero calls to `maps.googleapis.com/maps/api/place/*` or `geocode/*`**.
 - Deny OS location permission -> app shows Warm Cream fallback banner with quick city chips (`Goa`, `Jaipur`, `Udaipur`, `Manali`, `Indore`) and does not crash or loop prompts.
 

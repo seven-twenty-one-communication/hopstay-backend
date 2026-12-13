@@ -48,7 +48,7 @@ export interface BookingDto {
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080/api/v1";
 
-const LOCAL_BOOKINGS_KEY = "travellgo_local_bookings_preview";
+const LOCAL_BOOKINGS_KEY = "hopstay_local_bookings_preview";
 
 function readLocalBookings(): BookingDto[] {
   if (typeof window === "undefined") return [];

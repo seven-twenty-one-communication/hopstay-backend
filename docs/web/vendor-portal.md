@@ -6,7 +6,7 @@
 
 ## 1. Screen Purpose
 
-Provide a streamlined, **completely separate** web portal (`/vendor`, `/vendor/onboarding`, `/vendor/services`, `/vendor/enquiries`, `/vendor/profile`) for **Local Rental & Service Vendors** (scooters, motorcycles, cars, and local tourist transport) to register, publish service listings, manage fleet availability, and respond to traveller enquiries—highlighting TravelGo's **free initial onboarding & listing and 0% initial platform commission** policy.
+Provide a streamlined, **completely separate** web portal (`/vendor`, `/vendor/onboarding`, `/vendor/services`, `/vendor/enquiries`, `/vendor/profile`) for **Local Rental & Service Vendors** (scooters, motorcycles, cars, and local tourist transport) to register, publish service listings, manage fleet availability, and respond to traveller enquiries—highlighting HopStay's **free initial onboarding & listing and 0% initial platform commission** policy.
 
 ## 2. Target User
 
@@ -25,7 +25,7 @@ Clean, lightweight operational UI (`#FFFFFF` header with `#172B3A` `Local Vendor
 1. **Launch Policy Banner (Persistent at top of `/vendor` & `/vendor/onboarding`):**
    - Deep Navy `#172B3A` / Warm Cream `#F7F4EF` banner:
    - **"Free Initial Onboarding & Listing · 0% Initial Platform Commission"**
-   - Clear legal/product honesty subtext: *"Initial onboarding and listing on TravelGo are currently free with 0% initial commission for local rental vendors. This is an initial launch policy and not a permanent commitment; any future fee changes will be communicated transparently in advance."*
+   - Clear legal/product honesty subtext: *"Initial onboarding and listing on HopStay are currently free with 0% initial commission for local rental vendors. This is an initial launch policy and not a permanent commitment; any future fee changes will be communicated transparently in advance."*
 2. **Vendor Overview (`/vendor`):**
    - **3 Summary Cards:** `Active Listings`, `Open Traveller Enquiries`, `Completed Handovers (30d)`.
    - **Quick Actions:** `+ Add Scooter / Bike / Car`, `Update Pickup Hub Hours`, `View Enquiries`.

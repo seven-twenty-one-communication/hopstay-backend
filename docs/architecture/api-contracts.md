@@ -1,4 +1,4 @@
-# Indian Travelgo — API Contracts (All 18 Domains)
+# HopStay — API Contracts (All 18 Domains)
 
 > **CONTRACT STATUS NOTICE:**  
 > - Endpoints in Domains **1 (Authentication)**, **2 (User Profile)**, **3 (Destinations)**, and **4 (Destination Search)** reference **Existing / Scaffolded** Phase 1 & Phase 2 controllers (`IdentityController.java`, `LocationController.java`) alongside proposed extensions where marked.  
@@ -125,7 +125,7 @@
   "displayName": "Aarav Sharma",
   "email": "aarav@example.in",
   "phoneE164": "+919876543210",
-  "avatarUrl": "https://cdn.travellgo.in/avatars/u111.webp",
+  "avatarUrl": "https://cdn.hopstay.in/avatars/u111.webp",
   "preferredLanguage": "en",
   "roles": ["ROLE_GUEST"]
 }
@@ -244,7 +244,7 @@
       "locality": "Anjuna",
       "latitude": 15.5752,
       "longitude": 73.7421,
-      "coverImageUrl": "https://cdn.travellgo.in/props/p1000001/1.webp",
+      "coverImageUrl": "https://cdn.hopstay.in/props/p1000001/1.webp",
       "thumbnailUrls": ["..."],
       "nightlyBasePaise": 450000,
       "totalStayEstimatePaise": 1008000,
@@ -275,7 +275,7 @@
 ### 6.1 Get Property Full Details
 - **Status:** **Proposed API Contract (Not Yet Implemented)**
 - **Method & Endpoint:** `GET /api/v1/properties/{propertyId}`
-- **Purpose:** Retrieve full stay metadata, photo gallery, verified amenities, house rules, check-in/out times, cancellation policy, host summary, and nearby curated TravelGo attractions.
+- **Purpose:** Retrieve full stay metadata, photo gallery, verified amenities, house rules, check-in/out times, cancellation policy, host summary, and nearby curated HopStay attractions.
 - **Auth Requirement:** Public (optional Bearer JWT for `isWishlisted`).
 - **Request Params:** Path `{propertyId}` (UUID).
 - **Request Body:** None.
@@ -311,7 +311,7 @@
     "memberSinceYear": 2026
   },
   "gallery": [
-    { "id": "img1", "url": "https://cdn.travellgo.in/props/p1000001/1.webp", "caption": "Courtyard Pool" }
+    { "id": "img1", "url": "https://cdn.hopstay.in/props/p1000001/1.webp", "caption": "Courtyard Pool" }
   ],
   "nearbyAttractions": [
     { "id": "44444444-4444-4444-4444-444444444403", "name": "Anjuna Flea & Coastline", "distanceKm": 0.9 }
@@ -537,7 +537,7 @@
   - `GET /api/v1/askme/threads` (paginated history, Auth required)
   - `POST /api/v1/askme/messages` (send user prompt, create or continue `threadId`)
   - `DELETE /api/v1/askme/threads/{threadId}` (user privacy deletion)
-- **Purpose:** Grounded Indian trip-planning assistant returning structured UI blocks strictly backed by TravelGo DB records.
+- **Purpose:** Grounded Indian trip-planning assistant returning structured UI blocks strictly backed by HopStay DB records.
 - **Auth Requirement:** Optional for ephemeral guest trial (strict IP rate limit); Bearer JWT for persistent threads.
 - **Request Body (`POST /messages`):**
 ```json
@@ -557,7 +557,7 @@
 {
   "threadId": "th_901-...",
   "messageId": "msg_102-...",
-  "groundingNotice": "Prices and availability reflect TravelGo verified records at response time.",
+  "groundingNotice": "Prices and availability reflect HopStay verified records at response time.",
   "blocks": [
     {
       "type": "text",

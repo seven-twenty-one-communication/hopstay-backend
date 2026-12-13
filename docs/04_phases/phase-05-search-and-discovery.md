@@ -4,13 +4,13 @@
 **Phase ID**: `PHASE-05`  
 **Target Completion**: Sprint 5  
 **Document Reference**: `PHASE-05-SEARCH-AND-DISCOVERY`  
-**Module Scope**: `com.travellgo.search`, PostGIS Geospatial Engine, Redis Query Caching, Map & List Views  
+**Module Scope**: `com.hopstay.search`, PostGIS Geospatial Engine, Redis Query Caching, Map & List Views  
 
 ---
 
 ## 1. Objective
 
-Engineer a high-throughput, low-latency search and discovery engine for **Indian Travelgo** that enables travellers to discover Indian accommodations and verified commercial rental vehicles using pure PostGIS spatial vector queries (`ST_DWithin`, `ST_Distance`). The subsystem powers simultaneous interactive map and list views, dynamic multi-attribute filtering (Indian stay archetypes, price range in paise, veg-only kitchens, power backup, couples friendly), availability calendar date intersection, and a 5-minute Redis response cache. In strict alignment with platform tenets, 100% of spatial calculations and search resolution are performed internally with zero Google Places API calls.
+Engineer a high-throughput, low-latency search and discovery engine for **HopStay** that enables travellers to discover Indian accommodations and verified commercial rental vehicles using pure PostGIS spatial vector queries (`ST_DWithin`, `ST_Distance`). The subsystem powers simultaneous interactive map and list views, dynamic multi-attribute filtering (Indian stay archetypes, price range in paise, veg-only kitchens, power backup, couples friendly), availability calendar date intersection, and a 5-minute Redis response cache. In strict alignment with platform tenets, 100% of spatial calculations and search resolution are performed internally with zero Google Places API calls.
 
 ---
 
@@ -81,7 +81,7 @@ A property is deemed available for dates `[checkInDate, checkOutDate]` if and on
 -- ============================================================================
 -- Migration: V5_1__search_optimization.sql
 -- Description: Indexes for spatial search, calendar blockouts, and fast filtering
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- Module: search-module
 -- ============================================================================
 
@@ -123,7 +123,7 @@ WHERE deleted_at IS NULL AND status = 'PUBLISHED';
   - Subquery anti-join on booked dates and host calendar blocks.
 - [ ] Implement Redis Query Caching Service:
   - `SearchCacheService.java`: Compute deterministic SHA-256 hash of search criteria, serialize page results to JSON, retrieve cached result on cache hit.
-- [ ] Implement REST Controller `com.travellgo.search.controller.SearchController`:
+- [ ] Implement REST Controller `com.hopstay.search.controller.SearchController`:
   - `GET /api/v1/search/properties`: Paginated property discovery.
   - `GET /api/v1/search/properties/map`: Lightweight geo-points endpoint returning coordinates, ID, title, and nightly paise for rendering map markers.
 
@@ -171,7 +171,7 @@ WHERE deleted_at IS NULL AND status = 'PUBLISHED';
         "maxGuests": 4,
         "bedrooms": 2,
         "bathrooms": 2,
-        "coverPhotoUrl": "http://localhost:9000/travellgo-property-photos/properties/8b12c4d5/cover_192.jpg",
+        "coverPhotoUrl": "http://localhost:9000/hopstay-property-photos/properties/8b12c4d5/cover_192.jpg",
         "nightlyPricePaise": 650000,
         "nightlyPriceInr": "₹6,500.00",
         "totalPricePaise": 3250000,

@@ -1,4 +1,4 @@
-# Indian Travelgo — Web Testing Strategy (Next.js App Router)
+# HopStay — Web Testing Strategy (Next.js App Router)
 
 **Document Status:** Testing & QA Specification  
 **Target App:** `apps/web` (`Next.js 16.4.6`, `Tailwind CSS 4.3.3`, `TypeScript`)

@@ -21,13 +21,13 @@ jobs:
       postgres:
         image: postgis/postgis:16-3.4
         env:
-          POSTGRES_DB: travellgo_db
-          POSTGRES_USER: travellgo_user
+          POSTGRES_DB: hopstay_db
+          POSTGRES_USER: hopstay_user
           POSTGRES_PASSWORD: ci_db_password
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U travellgo_user -d travellgo_db"
+          --health-cmd "pg_isready -U hopstay_user -d hopstay_db"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -71,25 +71,25 @@ jobs:
         shell: bash
         env:
           SPRING_PROFILES_ACTIVE: prod
-          DB_URL: jdbc:postgresql://localhost:5432/travellgo_db
-          DB_USERNAME: travellgo_user
+          DB_URL: jdbc:postgresql://localhost:5432/hopstay_db
+          DB_USERNAME: hopstay_user
           DB_PASSWORD: ci_db_password
           REDIS_HOST: localhost
           REDIS_PORT: "6379"
           AWS_ACCESS_KEY_ID: ci_access_key
           AWS_SECRET_ACCESS_KEY: ci_secret_key
           JWT_SECRET: ci_only_jwt_secret_for_local_smoke_testing_not_for_deployment_0000000000000000000000000000000000000000
-          CORS_ALLOWED_ORIGINS: https://travelgo.example
-          OTP_EMAIL_FROM: otp@travelgo.example
+          CORS_ALLOWED_ORIGINS: https://hopstay.example
+          OTP_EMAIL_FROM: otp@hopstay.example
           SES_SMTP_HOST: email-smtp.ap-south-1.amazonaws.com
           SES_SMTP_USERNAME: ci_only_ses_smtp_username
           SES_SMTP_PASSWORD: ci_only_ses_smtp_password
           TWOFACTOR_API_KEY: ci_only_2factor_key
           TWOFACTOR_SENDER_ID: TRVLGO
-          TWOFACTOR_OTP_TEMPLATE: ci_travelgo_template
+          TWOFACTOR_OTP_TEMPLATE: ci_hopstay_template
         run: |
           set -euo pipefail
-          java -jar backend/app/target/app-1.0.0-SNAPSHOT.jar > /tmp/travellgo-prod.log 2>&1 &
+          java -jar backend/app/target/app-1.0.0-SNAPSHOT.jar > /tmp/hopstay-prod.log 2>&1 &
           app_pid=$!
           trap 'kill "$app_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 60); do
@@ -97,12 +97,12 @@ jobs:
               exit 0
             fi
             if ! kill -0 "$app_pid" 2>/dev/null; then
-              cat /tmp/travellgo-prod.log
+              cat /tmp/hopstay-prod.log
               exit 1
             fi
             sleep 2
           done
-          cat /tmp/travellgo-prod.log
+          cat /tmp/hopstay-prod.log
           exit 1
 
   clients:

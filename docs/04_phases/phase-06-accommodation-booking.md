@@ -4,13 +4,13 @@
 **Phase ID**: `PHASE-06`  
 **Target Completion**: Sprint 6  
 **Document Reference**: `PHASE-06-ACCOMMODATION-BOOKING`  
-**Module Scope**: `com.travellgo.booking`, Redlock Concurrency Engine, ShedLock Scheduler, Financial Tariff Engine  
+**Module Scope**: `com.hopstay.booking`, Redlock Concurrency Engine, ShedLock Scheduler, Financial Tariff Engine  
 
 ---
 
 ## 1. Objective
 
-Engineer a fault-tolerant, high-concurrency accommodation booking subsystem for **Indian Travelgo**. Eliminate double-booking anomalies across overlapping calendar dates using Redis distributed multi-date atomic locking (Redlock algorithm with 10-minute hold: `SET lock:property:{id}:{date} NX PX 600000`). Enforce a finite booking reservation state machine (`INITIATED` -> `AWAITING_PAYMENT` -> `CONFIRMED` -> `CHECKED_IN` -> `COMPLETED`), an exact zero-drift price calculation breakdown in `BIGINT` paise (incorporating base nightly tariffs, weekend surges, festive seasonal pricing, cleaning fee, and a 12% guest service fee), unique 12-character booking reference generation (`TG-STAY-XXXX`), and ShedLock-governed distributed scheduled tasks to auto-expire unpaid reservations after 10 minutes.
+Engineer a fault-tolerant, high-concurrency accommodation booking subsystem for **HopStay**. Eliminate double-booking anomalies across overlapping calendar dates using Redis distributed multi-date atomic locking (Redlock algorithm with 10-minute hold: `SET lock:property:{id}:{date} NX PX 600000`). Enforce a finite booking reservation state machine (`INITIATED` -> `AWAITING_PAYMENT` -> `CONFIRMED` -> `CHECKED_IN` -> `COMPLETED`), an exact zero-drift price calculation breakdown in `BIGINT` paise (incorporating base nightly tariffs, weekend surges, festive seasonal pricing, cleaning fee, and a 12% guest service fee), unique 12-character booking reference generation (`TG-STAY-XXXX`), and ShedLock-governed distributed scheduled tasks to auto-expire unpaid reservations after 10 minutes.
 
 ---
 
@@ -24,7 +24,7 @@ Engineer a fault-tolerant, high-concurrency accommodation booking subsystem for 
 * **Deterministic Price Calculation Engine (Paise Accuracy)**:
   * Night-by-night price evaluation (base rate vs weekend surcharge vs seasonal festive overrides).
   * Extra guest charges and host cleaning fees.
-  * Indian Travelgo Guest Service Fee: 12% of room tariff in paise.
+  * HopStay Guest Service Fee: 12% of room tariff in paise.
   * Security Deposit (refundable, held in escrow).
   * Goods & Services Tax (GST) estimate: 12% if tariff <= ₹7,500/night, 18% if tariff > ₹7,500/night.
 * **12-Character Human-Readable Reference Code**:
@@ -111,7 +111,7 @@ $$\text{Total Room Tariff} = \sum_{d = \text{checkIn}}^{\text{checkOut} - 1} \te
 -- ============================================================================
 -- Migration: V6__create_booking_tables.sql
 -- Description: Stays Booking Engine, Stay Nights Calendar, and Price Breakdown
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- Module: booking-acc-module
 -- ============================================================================
 
@@ -221,7 +221,7 @@ CREATE TABLE IF NOT EXISTS shedlock (
 
 ## 6. Backend Tasks (Implementation Checklist)
 
-- [ ] Implement JPA Entities in `com.travellgo.booking.domain.entity`:
+- [ ] Implement JPA Entities in `com.hopstay.booking.domain.entity`:
   - `BookStay.java`
   - `BookStayNight.java`
   - `BookStayEvent.java`
@@ -245,7 +245,7 @@ CREATE TABLE IF NOT EXISTS shedlock (
   - `@SchedulerLock(name = "expireUnpaidStayBookings", lockAtMostFor = "50s", lockAtLeastFor = "10s")`
   - Identifies bookings where `status = 'AWAITING_PAYMENT'` AND `payment_hold_expires_at < NOW()`.
   - Sets status to `EXPIRED`, removes records from `book_stay_nights`, and publishes `BookingExpiredEvent`.
-- [ ] Implement REST Controllers in `com.travellgo.booking.controller`:
+- [ ] Implement REST Controllers in `com.hopstay.booking.controller`:
   - `POST /api/v1/bookings/stays/quote`: Non-locking price breakdown quote.
   - `POST /api/v1/bookings/stays/initiate`: Locks dates and creates booking reservation.
   - `GET /api/v1/bookings/stays/{bookingCode}`: Retrieve booking status and details.

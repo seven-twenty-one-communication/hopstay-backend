@@ -1,13 +1,13 @@
 # Payment Flow Screen Specification
 
 > **Document Scope:** Complete Indian payment experience — Payment Method Selection (UPI, Cards, Netbanking, Wallets), Gateway Processing/Verification, Backend-Confirmed Booking Success, Payment Failure Recovery, Cancellation Initiated Refund, and Refund Status Tracking.  
-> **Critical Rule:** **NEVER show Booking Confirmation / Success until the TravelGo backend verifies payment AND confirms the booking state (`CONFIRMED`).** Gateway SDK callbacks alone are untrusted until backend verification succeeds.  
+> **Critical Rule:** **NEVER show Booking Confirmation / Success until the HopStay backend verifies payment AND confirms the booking state (`CONFIRMED`).** Gateway SDK callbacks alone are untrusted until backend verification succeeds.  
 > **Related Docs:** [Booking Flow](./booking-flow.md) · [Trips](./trips.md) · [Payment & Ledger Architecture](../01_architecture/PAYMENT-AND-LEDGER.md)
 
 ---
 
 ## 1. Screen Purpose
-Enable fast, secure INR (`₹`) payment via India's most trusted rails (UPI Intent/Collect, RuPay/Visa/Mastercard, Netbanking), transparently verify payment status with TravelGo's backend before declaring success, and provide resilient handling for failed payments, cancellations, and refund tracking.
+Enable fast, secure INR (`₹`) payment via India's most trusted rails (UPI Intent/Collect, RuPay/Visa/Mastercard, Netbanking), transparently verify payment status with HopStay's backend before declaring success, and provide resilient handling for failed payments, cancellations, and refund tracking.
 
 ## 2. Target User
 - Authenticated travellers completing payment for a held stay (`PENDING_PAYMENT` booking).
@@ -28,7 +28,7 @@ Enable fast, secure INR (`₹`) payment via India's most trusted rails (UPI Inte
    - **UPI (Zero Convenience Fee Highlight):**
      - One-tap installed UPI App chips (`GPay`, `PhonePe`, `Paytm`, `BHIM`) via UPI Intent + `"Or enter UPI ID (e.g., name@okaxis)"` input with `Verify & Pay`.
    - **Credit / Debit Cards (Visa, Mastercard, RuPay):**
-     - Standard gateway checkout / tokenized card entry (never raw PAN stored on TravelGo app).
+     - Standard gateway checkout / tokenized card entry (never raw PAN stored on HopStay app).
    - **Netbanking (Major Indian Banks):**
      - Quick tiles for HDFC, ICICI, SBI, Axis, Kotak + `"All Banks"` dropdown.
    - **Wallets / EMI (if enabled by gateway):** Collapsed secondary option.
@@ -38,10 +38,10 @@ Enable fast, secure INR (`₹`) payment via India's most trusted rails (UPI Inte
 
 ### 4.2 Payment Processing & Backend Verification Screen (Interstitial — Non-Dismissible)
 - **Canvas:** Clean `#FFFFFF` centered state.
-- **Visual:** Animated TravelGo progress ring (`#F36B45` on `#E5E9E8` track).
+- **Visual:** Animated HopStay progress ring (`#F36B45` on `#E5E9E8` track).
 - **Two-Stage Honest Copy:**
   - Stage 1 (Gateway active): *"Completing payment with your bank / UPI app..."*
-  - Stage 2 (Gateway returned; polling TravelGo backend): *"Confirming your reservation with Mewar Courtyard Haveli... Do not press back or close the app."*
+  - Stage 2 (Gateway returned; polling HopStay backend): *"Confirming your reservation with Mewar Courtyard Haveli... Do not press back or close the app."*
 
 ### 4.3 Booking Confirmed Screen (Shown ONLY after Backend `status === "CONFIRMED"`)
 - **Canvas:** Warm Cream (`#F7F4EF`) with `#FFFFFF` confirmation card.
@@ -59,7 +59,7 @@ Enable fast, secure INR (`₹`) payment via India's most trusted rails (UPI Inte
 - **Summary:** Refund Amount `₹14,400` *(Illustrative)* to original payment method (`UPI — Google Pay`).
 - **4-Step Vertical Timeline:**
   1. `Cancellation Confirmed` (`12 Dec, 11:15 AM` — Green `#1E7E4E`)
-  2. `Refund Initiated by TravelGo` (`12 Dec, 11:16 AM` — Green `#1E7E4E`)
+  2. `Refund Initiated by HopStay` (`12 Dec, 11:16 AM` — Green `#1E7E4E`)
   3. `Processing with Bank / UPI` (`Est. 5–7 business days` — Active `#F36B45`)
   4. `Credited to Account` (`Pending` — `#E5E9E8`)
 - Reference ID (`UTR / Gateway Refund ID: rfnd_P9xK2...`) copyable for bank follow-up.
@@ -74,7 +74,7 @@ Enable fast, secure INR (`₹`) payment via India's most trusted rails (UPI Inte
 - `RefundTimelineTracker`
 
 ## 6. User Interactions
-- **Select UPI App (`GPay`/`PhonePe`):** Launches OS UPI Intent chooser or Razorpay Checkout SDK; upon return, immediately triggers TravelGo backend status verification polling.
+- **Select UPI App (`GPay`/`PhonePe`):** Launches OS UPI Intent chooser or Razorpay Checkout SDK; upon return, immediately triggers HopStay backend status verification polling.
 - **Tap `Back` during Payment Selection:** Shows confirmation modal (*"Pause payment? Your room hold remains active until 10:15 PM IST."*).
 - **Disable Hardware Back** during `BackendVerificationSpinnerView` to avoid orphaned UI state (if user force-closes app, backend webhook reconciles booking and updates `Trips`).
 - **Tap `Copy Booking ID` / `Copy Refund ID`:** Copies to clipboard and displays subtle `"Copied"` toast.
@@ -84,7 +84,7 @@ Enable fast, secure INR (`₹`) payment via India's most trusted rails (UPI Inte
 
 ## 8. Data Required
 - `bookingId`, `bookingReference`, `lockExpiresAt`, `totalPayablePaise`, `currency: "INR"`.
-- Payment Order payload from TravelGo backend (`paymentOrderId`, `gatewayOrderId`, `gatewayKey`, `prefill`).
+- Payment Order payload from HopStay backend (`paymentOrderId`, `gatewayOrderId`, `gatewayKey`, `prefill`).
 - Payment Verification polling state (`paymentStatus`: `INITIATED | AUTHORIZED | CAPTURED | FAILED`, `bookingStatus`: `PENDING_PAYMENT | CONFIRMED | EXPIRED | CANCELLED`).
 - Refund payload (`refundId`, `refundAmountPaise`, `originalMethodLabel`, `status`, `timelineEvents[]`, `utrNumber`).
 

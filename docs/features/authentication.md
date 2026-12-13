@@ -10,7 +10,7 @@
 
 ## 1. Feature Overview & Business Rules
 
-Indian Travelgo provides frictionless, passwordless OTP-based authentication for travellers across India via **Email OTP** (Amazon SES SMTP) or **Indian Mobile Phone OTP** (2Factor REST, 10-digit Indian number or `+91` E.164 format).
+HopStay provides frictionless, passwordless OTP-based authentication for travellers across India via **Email OTP** (Amazon SES SMTP) or **Indian Mobile Phone OTP** (2Factor REST, 10-digit Indian number or `+91` E.164 format).
 
 ### Strict Traveller Identity & Privacy Rules
 1. **NO Mandatory Identity Documents for Travellers:** Ordinary travellers registering, browsing, saving wishlists, asking Ask Me AI, or booking accommodations MUST **never** be asked for Aadhaar, PAN, Passport, Driving Licence, or a live selfie during registration or standard login.
@@ -93,7 +93,7 @@ flowchart TD
 | `AUTH-04` | Session Management | Travellers can view active devices/sessions in `Profile -> Account Security` and revoke a specific session or "Log out from all devices". |
 | `AUTH-05` | No Traveller KYC | Registration and guest profile endpoints MUST reject or omit Aadhaar, PAN, passport, or selfie fields for ordinary `ROLE_GUEST` users. |
 | `AUTH-06` | Policy Version Re-consent | If platform Terms or Privacy policy version increases, returning users are prompted to accept the updated version before completing login. |
-| `AUTH-07` | Illustrative Sample | Phone `+91 98260 12345` *(Illustrative)* or `ananya.sharma@example.in` *(Illustrative)* receives OTP from branded Indian Travelgo sender. |
+| `AUTH-07` | Illustrative Sample | Phone `+91 98260 12345` *(Illustrative)* or `ananya.sharma@example.in` *(Illustrative)* receives OTP from branded HopStay sender. |
 
 ---
 

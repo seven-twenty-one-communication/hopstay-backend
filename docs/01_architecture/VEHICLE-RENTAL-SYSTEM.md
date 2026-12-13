@@ -1,6 +1,6 @@
 # Vehicle Rental Marketplace System Architecture
 
-**Platform**: Indian Travelgo  
+**Platform**: HopStay  
 **Document Reference**: `ARCH-VEH-003`  
 **Revision**: `2.4.0`  
 **Status**: `APPROVED / PRODUCTION-READY`  
@@ -12,7 +12,7 @@
 
 The vehicle rental marketplace in India operates under strict statutory mandates enforced by state Regional Transport Offices (RTOs) and the Ministry of Road Transport and Highways (MoRTH). Unlicensed peer-to-peer (P2P) renting of private vehicles is illegal and subject to vehicle impoundment and non-claimable commercial insurance claims.
 
-Indian Travelgo is architected **exclusively for licensed commercial fleet operators**.
+HopStay is architected **exclusively for licensed commercial fleet operators**.
 
 ```
 +-------------------------------------------------------------------------------------------------------+

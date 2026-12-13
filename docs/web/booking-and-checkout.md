@@ -19,7 +19,7 @@ Guide an authenticated traveller from an active reservation hold (`/checkout/[ho
 
 ## 4. Layout & Visual Hierarchy
 
-Distraction-free checkout layout (minimal header with TravelGo logo + `Secure Checkout` lock badge + hold countdown pill; no footer, no mobile bottom nav):
+Distraction-free checkout layout (minimal header with HopStay logo + `Secure Checkout` lock badge + hold countdown pill; no footer, no mobile bottom nav):
 
 1. **Top Progress & Hold Timer Bar (`#FFFFFF`, `1px` `#E5E9E8` border):**
    - Step indicator: `1. Review & Details` → `2. Payment` → `3. Verification & Confirmation`.
@@ -31,10 +31,10 @@ Distraction-free checkout layout (minimal header with TravelGo logo + `Secure Ch
        - Pre-filled from authenticated profile: `Full Name`, `Phone (+91...)` or `Email`.
        - Optional: `Special Requests / Arrival Time` (e.g., *"Arriving around 4 PM, vegetarian breakfast preference"*).
        - Optional GSTIN field (`"Add GST details for business travel"` — optional, collapsed by default).
-       - Explicit clarity banner: *"No Aadhaar, PAN, or document upload is required to book on TravelGo. Standard property check-in rules apply at arrival."*
+       - Explicit clarity banner: *"No Aadhaar, PAN, or document upload is required to book on HopStay. Standard property check-in rules apply at arrival."*
      - **Card 3: Payment Method & Gateway Initiation:**
        - Supported Indian rails notice: `UPI (GPay, PhonePe, Paytm), Credit/Debit Cards, NetBanking, Wallets` via hosted/approved Payment Gateway (e.g., Razorpay).
-       - Primary CTA (`#F36B45`): `Proceed to Pay ₹21,504` (labelled cleanly; no raw card storage on TravelGo).
+       - Primary CTA (`#F36B45`): `Proceed to Pay ₹21,504` (labelled cleanly; no raw card storage on HopStay).
    - **Right Column (`42%`, Sticky Summary Card `#FFFFFF`, `16px` radius):**
      - Property thumbnail, title (*Casa Sol Boutique Villa*), locality (*Anjuna, Goa*), star rating.
      - **Itemized Price & Tax Breakdown (`tabular-nums`):**

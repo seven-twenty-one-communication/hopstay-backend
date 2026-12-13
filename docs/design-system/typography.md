@@ -1,4 +1,4 @@
-# TravelGo Typography
+# HopStay Typography
 
 **Platforms:** Web (`apps/web`) & Mobile (`apps/mobile`)  
 **Key Requirement:** Crisp Indian Rupee (`₹`) alignment via `tabular-nums` across all price cards, ledgers, and booking breakdowns.

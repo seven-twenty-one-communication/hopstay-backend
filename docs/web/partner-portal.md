@@ -10,7 +10,7 @@ Provide a dedicated, operational web workspace (`/partner`, `/partner/onboarding
 
 ## 2. Target User
 
-- Indian property owners, homestay hosts, villa managers, and boutique hotel operators listing accommodation inventory on TravelGo.
+- Indian property owners, homestay hosts, villa managers, and boutique hotel operators listing accommodation inventory on HopStay.
 
 ## 3. Entry Points
 
@@ -25,18 +25,18 @@ Dedicated Partner Portal shell (`#FFFFFF` top navigation with Deep Navy `#172B3A
 1. **Partner Overview (`/partner`):**
    - **4 KPI Summary Cards (`tabular-nums`):** `Today's Check-ins`, `Active Bookings (This Month)`, `Occupancy Rate`, `Net Reconciled Earnings (INR)`.
    - **Action Alerts Strip:** Pending Booking Requests (if manual approval enabled), Draft/Rejected Property moderation notices, Payout verification banner.
-   - **Commercial Transparency Note:** Clearly states accommodation is TravelGo's primary revenue vertical and that **the exact accommodation commission rate is still to be finalized (previously proposed at 8%, subject to partner agreement prior to live payout activation)**.
+   - **Commercial Transparency Note:** Clearly states accommodation is HopStay's primary revenue vertical and that **the exact accommodation commission rate is still to be finalized (previously proposed at 8%, subject to partner agreement prior to live payout activation)**.
 2. **Partner Registration & Payout Compliance (`/partner/onboarding`):**
    - **Step 1 — Partner Identity & Property Business Profile:** Individual Host vs Registered Hospitality Entity, Legal/Display Name, Contact Phone/Email (verified via OTP), Operating City/State.
    - **Step 2 — Payout & Tax Compliance (Handled Separately for Payouts Only):** Bank Account / UPI Payout details & PAN/GSTIN where legally applicable for Indian payment-provider settlement and TDS/GST compliance. *(Explicitly separated from traveller sign-up, where zero KYC is required.)*
    - **Step 3 — Property Eligibility & Partner Terms Acceptance:** Confirmation of lawful hosting rights and local hospitality compliance.
 3. **Property Onboarding Wizard (`/partner/properties/new` & `/partner/properties/[id]/edit`):**
    - **Step A — Property Info:** Property Type (`Homestay`, `Boutique Villa`, `Heritage Haveli`, `Resort`, `Cottage`, `Apartment`), Title, Editorial Description, Highlights (`Couples Welcome`, `Pure Veg Kitchen`, `Caretaker on-site`).
-   - **Step B — Location Pin:** State, City, Locality (matched to TravelGo's internal destination catalog) + interactive Leaflet pin placement + Full Street Address & Check-in Directions (hidden until guest booking is confirmed).
+   - **Step B — Location Pin:** State, City, Locality (matched to HopStay's internal destination catalog) + interactive Leaflet pin placement + Full Street Address & Check-in Directions (hidden until guest booking is confirmed).
    - **Step C — Photos & Media:** Drag-and-drop uploader (min 5 photos, max 25, alt/caption tags, cover photo selector).
    - **Step D — Room & Inventory Setup:** Single-unit whole property OR Multi-room types (e.g., *Garden Suite — 3 units, max 2 adults + 1 child*; *Poolside Deluxe — 2 units*).
    - **Step E — Amenities, House Rules & Cancellation Policy:** Check-in/out times, ID policy at property reception, Cancellation tier (`Flexible 48h`, `Moderate 5d`, `Strict`).
-   - **Step F — Preview & Submit for Operations Review:** Status moves `DRAFT` → `PENDING_REVIEW` → `APPROVED` (live on TravelGo) or `CHANGES_REQUESTED` with exact reviewer notes.
+   - **Step F — Preview & Submit for Operations Review:** Status moves `DRAFT` → `PENDING_REVIEW` → `APPROVED` (live on HopStay) or `CHANGES_REQUESTED` with exact reviewer notes.
 4. **Pricing & Availability Calendar (`/partner/calendar`):**
    - Interactive monthly/multi-week grid per property/room unit.
    - Base Nightly Tariff (`₹`), Weekend Override (`Fri–Sun`), Seasonal/Festival Tariff Override (e.g., *Diwali Week*, *Goa New Year 24 Dec–2 Jan*), Minimum Stay (`1–7 nights`), and Instant `Block / Unblock Dates` toggle.
@@ -58,7 +58,7 @@ Dedicated Partner Portal shell (`#FFFFFF` top navigation with Deep Navy `#172B3A
 
 - Selecting a date range (`24 Dec – 31 Dec`) on `/partner/calendar` opens the bulk editor drawer to set festival rate (`₹9,500/night (Illustrative)`) or block dates for maintenance.
 - Uploading photos validates file type/dimensions client-side and uploads via presigned S3 URLs with live progress bars.
-- Clicking `Submit Property for Review` locks incomplete fields validation and dispatches listing to TravelGo Admin review queue.
+- Clicking `Submit Property for Review` locks incomplete fields validation and dispatches listing to HopStay Admin review queue.
 - Clicking `Accept Request` or `Decline` on a booking request updates state immediately with audit confirmation.
 
 ## 7. Navigation Behaviour
@@ -90,7 +90,7 @@ Dedicated Partner Portal shell (`#FFFFFF` top navigation with Deep Navy `#172B3A
 
 ## 11. Empty State
 
-- **New Partner (0 properties):** Prominent onboarding card: `"Welcome to TravelGo Partner Portal — Let's list your first stay in under 10 minutes"` + `#F36B45` CTA `Create Your First Property`.
+- **New Partner (0 properties):** Prominent onboarding card: `"Welcome to HopStay Partner Portal — Let's list your first stay in under 10 minutes"` + `#F36B45` CTA `Create Your First Property`.
 - **0 Bookings yet:** `"No reservations yet. Ensure your calendar dates and photos are complete to boost visibility."`
 
 ## 12. Error State

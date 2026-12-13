@@ -1,4 +1,4 @@
-# TravelGo Icons and Imagery
+# HopStay Icons and Imagery
 
 **Objective:** Crisp, lightweight iconography and authentic Indian travel photography with fast load times on mobile networks.
 
@@ -8,7 +8,7 @@
 
 ### 1.1 Icon Library Standard
 - **Web (`apps/web`) & Mobile (`apps/mobile`):** Standardize on **`lucide-react` / `lucide-react-native`** (1.75px–2px stroke, rounded caps & joins) for clean, Airbnb-grade geometric clarity and small bundle footprint.
-- **Custom Brand / Category Icons:** Only for TravelGo's logo mark and India-specific stay/ride category illustrations (e.g., *Haveli / Heritage*, *Houseboat*, *Homestay*, *Scooter*, *Royal Bike*), authored as clean SVG components in `#172B3A` / `#F36B45`—never copied from third-party apps.
+- **Custom Brand / Category Icons:** Only for HopStay's logo mark and India-specific stay/ride category illustrations (e.g., *Haveli / Heritage*, *Houseboat*, *Homestay*, *Scooter*, *Royal Bike*), authored as clean SVG components in `#172B3A` / `#F36B45`—never copied from third-party apps.
 
 ### 1.2 Icon Sizes & Stroke Rules
 | Size | Usage | Touch Target Wrapper |
@@ -48,7 +48,7 @@
 - **Marker Styling:**
   - **Stay Price Pin:** `#FFFFFF` pill (`padding: 4px 10px`, `radius: 9999px`, `12px` Bold `#172B3A` `tabular-nums`, e.g., `₹4,200`), `#172B3A` fill + `#FFFFFF` text when selected.
   - **Rental Hub Pin:** `#172B3A` or `#F36B45` circular scooter/car pin (`32px`), enlarges to `38px` when tapped.
-  - **Destination Landmark Pin (TravelGo-owned DB):** Subtle `#F7F4EF` pin with `#172B3A` border (e.g., *Baga Beach*, *Hawa Mahal*, *Lake Pichola*).
+  - **Destination Landmark Pin (HopStay-owned DB):** Subtle `#F7F4EF` pin with `#172B3A` border (e.g., *Baga Beach*, *Hawa Mahal*, *Lake Pichola*).
 
 ---
 

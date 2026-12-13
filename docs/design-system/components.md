@@ -1,4 +1,4 @@
-# TravelGo Components Library
+# HopStay Components Library
 
 **Scope:** Shared cross-platform UI contract for `apps/web` (Next.js + Tailwind CSS) and `apps/mobile` (React Native / Expo).  
 **Palette:** `#F36B45` Primary Orange · `#172B3A` Deep Navy · `#F7F4EF` Warm Cream · `#E5E9E8` Soft Grey · `#FFFFFF` White.
@@ -36,7 +36,7 @@
 ### 3.1 `SearchPill` (Collapsed & Expanded)
 - **Collapsed (Mobile Top / Web Scrolled Header):** Floating `#FFFFFF` pill (`radius: 9999px`, `min-height: 52px`, `elevation.floating`), left search icon (`#172B3A`), two-line summary (`"Goa"` Bold + `"14–17 Nov · 2 guests"` Muted), right circular filter button (`#E5E9E8` border).
 - **Expanded (Web Header / Mobile Search Sheet Trigger):** 3 segments (`Where` | `Check-in – Check-out` | `Guests / Riders`) + circular/pill `#F36B45` Search button.
-- **Zero-Paid-Places Rule:** Typing in `Where` queries TravelGo's **internal curated destination autocomplete endpoint** (`pg_trgm`), NEVER paid Google Places Autocomplete.
+- **Zero-Paid-Places Rule:** Typing in `Where` queries HopStay's **internal curated destination autocomplete endpoint** (`pg_trgm`), NEVER paid Google Places Autocomplete.
 
 ### 3.2 `DestinationAutocompleteList`
 - Displays curated cities, regions, and popular hubs (e.g., *North Goa, Goa*, *Jaipur, Rajasthan*, *Udaipur, Rajasthan*, *Manali, Himachal Pradesh*, *Indore, Madhya Pradesh*) with icon + region subtitle + `"Explore nearby"` option.
@@ -137,7 +137,7 @@
 ### 11.2 Web Top Header (`WebHeader`)
 - **Height:** `76px` desktop (`64px` mobile web), `#FFFFFF` bg, `1px solid #E5E9E8` bottom border, sticky top.
 - **Zones:**
-  - **Left:** TravelGo Logo + Wordmark (`32px` height).
+  - **Left:** HopStay Logo + Wordmark (`32px` height).
   - **Center:** `SearchPill` + quick mode links (`Stays`, `Local Rentals`, `Destinations`, `Ask Me`).
   - **Right:** `Host your stay` / `List rental vehicle` (distinct partner links), `Trips`, `Wishlist`, and Profile Menu pill (`Menu` icon + Avatar).
 
@@ -179,7 +179,7 @@
 
 ### 15.1 `EmptyState`
 - Centered vertical stack (`max-width: 340px`, `padding: 48px 24px`):
-  - Clean TravelGo line illustration or `#FDECE7` circular icon badge (`64px`).
+  - Clean HopStay line illustration or `#FDECE7` circular icon badge (`64px`).
   - Clear heading (`20px` Bold `#172B3A`) + 1–2 line helpful guidance (`#465A68`).
   - Primary or Outline CTA button (e.g., *"Reset filters"*, *"Explore Goa stays"*, *"Ask Me for ideas"*).
 

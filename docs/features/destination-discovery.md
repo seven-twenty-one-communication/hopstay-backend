@@ -10,7 +10,7 @@
 
 ## 1. Feature Overview & Strict Location Rules
 
-Indian Travelgo powers destination, locality, landmark, and attraction discovery exclusively from its **own PostgreSQL 16 + PostGIS curated destination database**, delivering sub-20ms autocomplete and rich Indian travel guides at zero external search API cost.
+HopStay powers destination, locality, landmark, and attraction discovery exclusively from its **own PostgreSQL 16 + PostGIS curated destination database**, delivering sub-20ms autocomplete and rich Indian travel guides at zero external search API cost.
 
 ### Mandatory Location & Map Rules (Zero Google Places Policy)
 1. **Zero Paid Google Places Search in MVP:** Google Places Autocomplete, Places Details, Places Photos, Nearby Search, and external Geocoding/Directions APIs are **strictly prohibited** in MVP.
@@ -28,7 +28,7 @@ Indian Travelgo powers destination, locality, landmark, and attraction discovery
 - **Explore Landing (`#F7F4EF` Warm Cream background):**
   - Floating Search Pill (`#FFFFFF`, soft shadow, `#E5E9E8` border): *"Where in India?"*
   - Horizontal Destination Mood Chips (`Beaches`, `Heritage`, `Hills`, `Spiritual`, `Weekend Getaways` — active state `#172B3A` fill with `#FFFFFF` text or `#F36B45` accent indicator).
-  - Curated Destination Cards (e.g., *North Goa*, *Udaipur*, *Manali*, *Jaipur*, *Indore* *(Illustrative)*) showing verified TravelGo photography, best season badge, and count of approved stays & local rental hubs.
+  - Curated Destination Cards (e.g., *North Goa*, *Udaipur*, *Manali*, *Jaipur*, *Indore* *(Illustrative)*) showing verified HopStay photography, best season badge, and count of approved stays & local rental hubs.
 - **Destination Guide Detail Screen:** Hero photo, quick facts (Best time to visit, nearest airport/railhead), interactive map pins for curated highlights & approved stays, and direct CTAs: `Explore Stays in Udaipur` and `Ask Me to plan this trip`.
 
 ---
@@ -43,7 +43,7 @@ flowchart TD
     C -- "Tap Search Pill & Type >= 2 chars (e.g., 'Udaip' or 'Goa')" --> D["Debounced (250ms) Query -> GET /api/v1/locations/autocomplete?q=..."]
     D --> E{"PostgreSQL pg_trgm + PostGIS Lookup"}
     E -- "Matches found (City, Locality, Landmark)" --> F["Render Grouped Suggestions (Cities, Neighbourhoods, Landmarks) with Stay Counts"]
-    E -- "Zero Matches (e.g., typo or uncurated village)" --> F1["Show 'No matching TravelGo destination yet' + Popular Destinations (Goa, Jaipur, Manali) + Ask Me fallback"]
+    E -- "Zero Matches (e.g., typo or uncurated village)" --> F1["Show 'No matching HopStay destination yet' + Popular Destinations (Goa, Jaipur, Manali) + Ask Me fallback"]
     E -- "Network / API Error" --> F2["Show Retry chip + Cached Recent Searches"]
 
     C -- "Tap 'Near Me' Chip" --> G{"OS Location Permission Granted?"}
@@ -97,7 +97,7 @@ flowchart TD
 
 ## 7. Acceptance Criteria
 
-1. Typing 2+ characters in the `Explore` search pill returns results solely from TravelGo's internal PostgreSQL/PostGIS catalog with zero network calls to Google Places APIs.
-2. Web maps render using Leaflet with configured tile attribution; native mobile maps render pins supplied solely by TravelGo backend endpoints.
+1. Typing 2+ characters in the `Explore` search pill returns results solely from HopStay's internal PostgreSQL/PostGIS catalog with zero network calls to Google Places APIs.
+2. Web maps render using Leaflet with configured tile attribution; native mobile maps render pins supplied solely by HopStay backend endpoints.
 3. Denying GPS permission on `Near Me` never crashes or blocks browsing; the traveller can immediately pick a city manually.
 4. Distance indicators explicitly communicate approximate straight-line distance (`~X.X km away`) derived from stored internal coordinates.

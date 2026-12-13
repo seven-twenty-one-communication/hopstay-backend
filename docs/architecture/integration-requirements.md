@@ -1,4 +1,4 @@
-# Indian Travelgo — External Integration Requirements
+# HopStay — External Integration Requirements
 
 **Document Status:** Architecture & API Handoff Baseline  
 **Purpose:** Catalog every external dependency required for full production launch, its current configuration state, abstraction boundary, and strict business/legal guardrails.
@@ -11,14 +11,14 @@
 
 | Integration | Provider / Technology | Current Repo State | Config Required Before Live Use | Strict Guardrails |
 |---|---|---|---|---|
-| **Email OTP & Transactional Mail** | Amazon SES (SMTP / API) | `SesSmtpEmailOtpSender.java` implemented | Verified domain (`travellgo.in`), DKIM/SPF/DMARC, production SES exit from sandbox, SMTP creds | Never log OTP codes; mask recipient in API responses |
+| **Email OTP & Transactional Mail** | Amazon SES (SMTP / API) | `SesSmtpEmailOtpSender.java` implemented | Verified domain (`hopstay.in`), DKIM/SPF/DMARC, production SES exit from sandbox, SMTP creds | Never log OTP codes; mask recipient in API responses |
 | **SMS OTP (India)** | 2Factor REST API (or MSG91 fallback) | `TwoFactorPhoneOtpSender.java` implemented | Live API key, **TRAI DLT Entity ID & approved OTP template ID** | `+91` E.164 normalization; strict Redis rate limits per IP and phone |
 | **Object Storage & CDN** | AWS S3 + CloudFront (`ap-south-1`) | `S3ClientConfig.java` scaffolded | Bucket provisioning, CORS policy for presigned `PUT`, CloudFront OAC, lifecycle rules | Presigned URLs expire in `<= 5 min`; MIME & size validation; strip EXIF GPS from public photos |
 | **Push Notifications** | Firebase Cloud Messaging (FCM) | Not yet implemented | Firebase project, `google-services.json`, `GoogleService-Info.plist`, server service account JSON | Non-authoritative delivery; app always fetches canonical state from backend on tap |
 | **Payment Gateway (India)** | Razorpay (primary candidate; Cashfree/PayU alternative) | Interface boundary planned | Live Merchant ID, Key ID/Secret, Webhook Secret, UPI/Card/NetBanking enablement, settlement/payout compliance review | Paise-only (`BIGINT`); verify HMAC on raw webhook body; never treat client callback as final confirmation |
 | **Maps (Mobile)** | Google Maps SDK (`react-native-maps`) | Not yet configured | Android & iOS restricted Google Maps SDK API keys (billing account attached, key restricted to app package/bundle ID + SHA-1) | **Display-only.** Strictly disable/prohibit Google Places Search, Autocomplete, Details, Geocoding, and Directions APIs |
-| **Maps (Web)** | Leaflet + OSM-compatible Tile Provider | Not yet configured | Commercial tile provider selection (e.g., MapTiler / Stadia / self-hosted vector tiles), SLA, attribution string | Zero paid Google Places calls; all pins come from TravelGo backend |
-| **Ask Me AI Provider** | LLM Adapter (Gemini Flash / OpenAI-compatible behind `AskMeProvider`) | Not yet implemented | Provider API key, monthly token budget cap, prompt safety filters | Must ground every stay/vendor/price in TravelGo DB lookups; never fabricate availability or bookings |
+| **Maps (Web)** | Leaflet + OSM-compatible Tile Provider | Not yet configured | Commercial tile provider selection (e.g., MapTiler / Stadia / self-hosted vector tiles), SLA, attribution string | Zero paid Google Places calls; all pins come from HopStay backend |
+| **Ask Me AI Provider** | LLM Adapter (Gemini Flash / OpenAI-compatible behind `AskMeProvider`) | Not yet implemented | Provider API key, monthly token budget cap, prompt safety filters | Must ground every stay/vendor/price in HopStay DB lookups; never fabricate availability or bookings |
 
 ---
 

@@ -16,7 +16,7 @@ Keep travellers reliably informed about time-sensitive trip updates (booking con
 - Tapping the **Bell icon** on **Explore** header.
 - Tapping **Notifications** tile on **Profile & Settings**.
 - Tapping an OS Push Notification when app is backgrounded/closed (routes directly via deep link or opens Inbox).
-- Deep link `travellgo://notifications`.
+- Deep link `hopstay://notifications`.
 
 ## 4. Layout & Visual Hierarchy
 
@@ -50,7 +50,7 @@ Keep travellers reliably informed about time-sensitive trip updates (booking con
 - `NotificationPreferencesList`
 
 ## 6. User Interactions
-- **Tap Notification Card:** Marks notification as read immediately (`optimistic` + API call) and navigates to its `actionDeepLink` (e.g., `travellgo://trips/{bookingId}`, `travellgo://wishlist`, or `travellgo://services/{vendorId}`).
+- **Tap Notification Card:** Marks notification as read immediately (`optimistic` + API call) and navigates to its `actionDeepLink` (e.g., `hopstay://trips/{bookingId}`, `hopstay://wishlist`, or `hopstay://services/{vendorId}`).
 - **Tap `Mark all read`:** Clears all unread dots and resets Explore/Profile badge counts to `0`.
 - **Swipe Left on Notification (optional):** `Mark read` or `Dismiss`.
 - **Pull-to-Refresh:** Fetches newest notifications.
@@ -94,7 +94,7 @@ All Notification endpoints below are **Proposed API Contract (Not Yet Implemente
 - Clear chronological inbox with instant read-state feedback, accurate unread badges across Explore/Profile, and deep-link navigation to exact trip or refund views.
 
 ## 14. Validation Rules
-- Deep links inside notification payloads are validated against TravelGo's internal route allowlist before navigating (never open arbitrary external URLs from push payload).
+- Deep links inside notification payloads are validated against HopStay's internal route allowlist before navigating (never open arbitrary external URLs from push payload).
 - Push token MUST be disassociated from user account on **Logout** so next user on a shared device never receives prior user's booking alerts.
 
 ## 15. Accessibility

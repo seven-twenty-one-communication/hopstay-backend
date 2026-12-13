@@ -1,6 +1,6 @@
 # Mobile Navigation Architecture & Deep-Link Specification
 
-> **Document Scope:** Navigation hierarchy, exact 5-tab bottom navigation bar, stack transitions, authentication gating, and deep-link routing for the TravelGo mobile app.  
+> **Document Scope:** Navigation hierarchy, exact 5-tab bottom navigation bar, stack transitions, authentication gating, and deep-link routing for the HopStay mobile app.  
 > **Related Docs:** [Mobile Overview](./mobile-overview.md) · [Explore](./explore-screen.md) · [Ask Me](./ask-me.md) · [Wishlist](./wishlist.md) · [Trips](./trips.md) · [Profile](./profile-and-settings.md)
 
 ---
@@ -8,6 +8,15 @@
 ## 1. Primary Bottom Navigation Bar (Mandatory Tab Order)
 
 The mobile app displays a persistent bottom navigation bar on all 5 root tab screens. Tabs MUST appear in this **exact left-to-right order**:
+
+### Current React Native build behavior
+- Tab 1 opens the HopStay discovery feed; destination, stay, and rental detail pages are pushed on its stack.
+- The Home destination autocomplete can open a destination guide, whose current stay and rental results link to stay details or rental enquiries. Selected Home dates and guest count follow a stay through details to checkout; they do not represent confirmed availability.
+- The bottom bar is hidden for destination/stay details, rental enquiry, checkout, and the OTP auth overlay. Switching tabs returns Explore to its root feed.
+- Guests can browse and use Ask Me. Trips and synced Wishlist data show an OTP sign-in prompt; guest wishlist drafts are not stored.
+- Protected actions open OTP auth without unmounting the current screen. After signing in, the traveller returns to the same screen and must repeat the action.
+- Checkout creates a backend reservation request only. `AWAITING_PAYMENT` is never presented as confirmed, and this build does not process payment.
+- After a reservation response, Checkout provides a direct route to Trips so the backend-reported reservation status can be reviewed.
 
 | Position | Tab Label | Route Name | Icon (Inactive / Active) | Default Destination | Auth Required to View Tab? |
 |---|---|---|---|---|---|
@@ -86,7 +95,7 @@ flowchart TD
 
 ## 3. Authentication Gating & Return-to-Intent
 
-TravelGo follows a **Browse-First, Sign-In-at-Intent** pattern to maximize conversion:
+HopStay follows a **Browse-First, Sign-In-at-Intent** pattern to maximize conversion:
 - **Open without Sign-In:** Splash (skip), Onboarding (skip), Explore, Search & Discovery, Search Results, Property Details, Local Services discovery, Ask Me (limited anonymous session), Legal pages, Help FAQ.
 - **Auth Required (with seamless post-OTP resume):**
   - Proceeding from Property Details `Reserve` into `Booking Review / Lock` (or submitting Guest Details & Payment).
@@ -99,7 +108,7 @@ TravelGo follows a **Browse-First, Sign-In-at-Intent** pattern to maximize conve
 
 ## 4. Deep-Link & Universal Link Routing
 
-TravelGo supports custom scheme `travellgo://` and HTTPS Universal/App Links (`https://travellgo.com/...` and `https://app.travellgo.com/...`).
+HopStay supports custom scheme `hopstay://` and HTTPS Universal/App Links (`https://hopstay.com/...` and `https://app.hopstay.com/...`).
 
 | Pattern | Target Screen | Behaviour & Parameters |
 |---|---|---|

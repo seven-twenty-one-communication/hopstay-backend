@@ -1,4 +1,4 @@
-# Indian Travelgo — Zero-Cost Location System & API Contracts
+# HopStay — Zero-Cost Location System & API Contracts
 **Platform Tagline**: Stay. Explore. Ride. Discover. All in One Place.  
 **Version**: 1.0.0  
 **Domain Prefix**: `loc_`  
@@ -9,7 +9,7 @@
 ## 1. Architectural Mandate: Zero Google Places API Cost
 
 > [!IMPORTANT]
-> **Strict Zero-Cost Mandate**: Indian Travelgo enforces a strict ₹0 external location API policy.
+> **Strict Zero-Cost Mandate**: HopStay enforces a strict ₹0 external location API policy.
 > - **Tile Display Only**: Google Maps SDK (mobile) and Leaflet.js / OpenStreetMap (web) are used **strictly for rendering visual raster/vector map tiles and plotting coordinates**.
 > - **Zero Places API Invocations**: The platform makes **ZERO** calls to Google Places Autocomplete, Google Places Nearby Search, Google Place Details, Google Place Photos, or Google Geocoding.
 > - **Self-Hosted Geodata**: 100% of location autocomplete, city lookups, destination pages, beaches, monuments, tourist circuits, and rental hub discovery are served directly from our internal PostgreSQL 16 database powered by **PostGIS** (`GEOMETRY(Point, 4326)`) and **Trigram Search** (`pg_trgm`).
@@ -111,7 +111,7 @@ LIMIT 10;
 #### Request Example
 ```http
 GET /api/v1/locations/autocomplete?q=Bag HTTP/1.1
-Host: api.travellgo.com
+Host: api.hopstay.com
 Accept: application/json
 ```
 
@@ -190,7 +190,7 @@ Accept: application/json
 #### Request Example
 ```http
 GET /api/v1/locations/destinations/north-goa HTTP/1.1
-Host: api.travellgo.com
+Host: api.hopstay.com
 Accept: application/json
 ```
 
@@ -206,7 +206,7 @@ Accept: application/json
     "state": "Goa",
     "country": "India",
     "tagline": "Golden Beaches, Portuguese Forts, Vibrant Shacks & Bustling Night Markets",
-    "heroImageUrl": "https://cdn.travellgo.com/destinations/north-goa-hero.webp",
+    "heroImageUrl": "https://cdn.hopstay.com/destinations/north-goa-hero.webp",
     "centerCoordinates": {
       "latitude": 15.5432,
       "longitude": 73.7554
@@ -279,7 +279,7 @@ LIMIT 20;
 #### Request Example
 ```http
 GET /api/v1/locations/nearby-attractions?lat=15.5553&lng=73.7517&radius_km=5&category=BEACH HTTP/1.1
-Host: api.travellgo.com
+Host: api.hopstay.com
 Accept: application/json
 ```
 
@@ -302,7 +302,7 @@ Accept: application/json
         "slug": "baga-beach",
         "category": "BEACH",
         "shortDescription": "Famous for parasailing, beach shacks, and vibrant sunset nightlife.",
-        "coverImageUrl": "https://cdn.travellgo.com/attractions/baga_beach.webp",
+        "coverImageUrl": "https://cdn.hopstay.com/attractions/baga_beach.webp",
         "entryFeePaise": 0,
         "entryFeeFormatted": "Free",
         "openingHours": "Open 24 Hours (Lifeguards 07:30 to 18:30)",
@@ -318,7 +318,7 @@ Accept: application/json
         "slug": "calangute-beach",
         "category": "BEACH",
         "shortDescription": "Known as the 'Queen of Beaches', expansive sandy coastline with water sports.",
-        "coverImageUrl": "https://cdn.travellgo.com/attractions/calangute_beach.webp",
+        "coverImageUrl": "https://cdn.hopstay.com/attractions/calangute_beach.webp",
         "entryFeePaise": 0,
         "entryFeeFormatted": "Free",
         "openingHours": "Open 24 Hours",
@@ -334,7 +334,7 @@ Accept: application/json
         "slug": "anjuna-beach",
         "category": "BEACH",
         "shortDescription": "Iconic rocky red cliffs, curl up cafes, and weekly craft flea markets.",
-        "coverImageUrl": "https://cdn.travellgo.com/attractions/anjuna_beach.webp",
+        "coverImageUrl": "https://cdn.hopstay.com/attractions/anjuna_beach.webp",
         "entryFeePaise": 0,
         "entryFeeFormatted": "Free",
         "openingHours": "Open 24 Hours",
@@ -368,7 +368,7 @@ Accept: application/json
 #### Request Example
 ```http
 GET /api/v1/locations/nearby-rentals?lat=15.5553&lng=73.7517&radius_km=3&category=SCOOTY HTTP/1.1
-Host: api.travellgo.com
+Host: api.hopstay.com
 Accept: application/json
 ```
 

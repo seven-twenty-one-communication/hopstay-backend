@@ -1,8 +1,8 @@
 -- ============================================================================
 -- Migration: V1__extensions.sql
 -- Description: Enable PostgreSQL Extensions for Geo-Spatial, Crypto, and Trigram Search
--- Target Database: PostgreSQL 16 (travellgo_db)
--- Author: TravellGo Core Architecture Team
+-- Target Database: PostgreSQL 16 (hopstay_db)
+-- Author: HopStay Core Architecture Team
 -- ============================================================================
 
 -- 1. PostGIS Extension: Used for geo-spatial distance, bounding box & location calculations

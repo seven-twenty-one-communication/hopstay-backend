@@ -22,7 +22,7 @@ Serve as the traveller's account control centre (`/profile`, `/profile/settings`
 
 ### Unauthenticated State (`/profile`)
 - Clean Warm Cream (`#F7F4EF`) + White (`#FFFFFF`) welcome card:
-  - Headline: `"Your TravelGo Profile"`
+  - Headline: `"Your HopStay Profile"`
   - Subtext: `"Sign in with a quick phone or email OTP to manage trips, sync wishlists, and plan with Ask Me. No KYC documents required."`
   - Primary CTA (`#F36B45`): `Log in or Sign up` (triggers OTP flow).
   - Below: `Explore Support & FAQs`, `List Your Stay (Accommodation Partner)`, `List Local Rentals (0% Initial Commission)`.

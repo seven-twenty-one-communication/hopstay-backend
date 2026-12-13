@@ -9,7 +9,7 @@
 
 ## 1. Objective
 
-Engineer and deploy the comprehensive Administrative Backoffice portal (`/(admin)` route group) and backend governance infrastructure for Indian Travelgo. The backoffice serves as the platform’s regulatory command center, providing internal compliance officers, financial auditors, and trust-and-safety personnel with: (1) a multi-tier KYC verification desk for hosts and commercial vehicle fleet operators (verifying PAN, masked Aadhaar `XXXXXXXX1234`, trade licenses, and yellow-plate commercial RCs); (2) inventory listing moderation queues; (3) real-time system-wide booking supervision; (4) double-entry financial ledger reconciliation desks (trial balance, GST liability schedules, TDS remittance registers); (5) security deposit dispute arbitration; and (6) an immutable, append-only administrative audit log (`admin_audit_logs`).
+Engineer and deploy the comprehensive Administrative Backoffice portal (`/(admin)` route group) and backend governance infrastructure for HopStay. The backoffice serves as the platform’s regulatory command center, providing internal compliance officers, financial auditors, and trust-and-safety personnel with: (1) a multi-tier KYC verification desk for hosts and commercial vehicle fleet operators (verifying PAN, masked Aadhaar `XXXXXXXX1234`, trade licenses, and yellow-plate commercial RCs); (2) inventory listing moderation queues; (3) real-time system-wide booking supervision; (4) double-entry financial ledger reconciliation desks (trial balance, GST liability schedules, TDS remittance registers); (5) security deposit dispute arbitration; and (6) an immutable, append-only administrative audit log (`admin_audit_logs`).
 
 ---
 
@@ -77,7 +77,7 @@ $$\sum_{\text{all entries}} \text{debit\_paise} - \sum_{\text{all entries}} \tex
 -- ============================================================================
 -- Migration: V10__create_admin_tables.sql
 -- Description: Admin Backoffice, KYC Approvals, Audit Logs, and Dispute Management
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- ============================================================================
 
 -- 1. Enum Types

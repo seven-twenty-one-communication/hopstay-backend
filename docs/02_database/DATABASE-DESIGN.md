@@ -1,5 +1,5 @@
-# Indian Travelgo: Unified Relational Database Architecture & DDL Specification
-**Platform**: Indian Travelgo (*Stay. Explore. Ride. Discover. All in One Place*)  
+# HopStay: Unified Relational Database Architecture & DDL Specification
+**Platform**: HopStay (*Stay. Explore. Ride. Discover. All in One Place*)  
 **Database**: PostgreSQL 16 LTS with PostGIS 3.4, pgcrypto, and pg_trgm  
 **Document**: Production Schema Specification & Complete DDL  
 **Path**: `docs/02_database/DATABASE-DESIGN.md`  
@@ -26,9 +26,9 @@
 
 ```sql
 -- ============================================================================
--- SCRIPT: V1_to_V10_travellgo_master_ddl.sql
+-- SCRIPT: V1_to_V10_hopstay_master_ddl.sql
 -- TARGET: PostgreSQL 16
--- DESCRIPTION: Complete Unified DDL for Indian Travelgo Modular Monolith
+-- DESCRIPTION: Complete Unified DDL for HopStay Modular Monolith
 -- ============================================================================
 
 -- ============================================================================

@@ -1,3 +1,5 @@
+import { apiRequest } from "./client";
+
 export type OtpChannel = "EMAIL" | "PHONE";
 export type ActiveRole = "GUEST" | "HOST" | "VEHICLE_PROVIDER";
 
@@ -15,6 +17,13 @@ export interface AuthTokens {
   roles: string[];
 }
 
+export interface RoleRequest {
+  id: string;
+  role: string;
+  status: string;
+  createdAt: string;
+}
+
 export interface ProfileResponse {
   userId: string;
   email: string | null;
@@ -24,47 +33,12 @@ export interface ProfileResponse {
   displayName: string | null;
   preferredLanguage: string | null;
   roles: string[];
-}
-
-const API_BASE =
-  process.env.EXPO_PUBLIC_API_BASE_URL ?? "http://localhost:8080/api/v1";
-
-async function requestJson<T>(
-  path: string,
-  options: RequestInit = {},
-  accessToken?: string | null
-): Promise<T> {
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-    ...(options.headers as Record<string, string> | undefined),
-  };
-  if (accessToken) {
-    headers.Authorization = `Bearer ${accessToken}`;
-  }
-
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...options,
-    headers,
-  });
-
-  if (!res.ok) {
-    let message = `Request failed (${res.status})`;
-    try {
-      const body = (await res.json()) as { detail?: string; message?: string };
-      message = body.detail ?? body.message ?? message;
-    } catch {
-      // ignore parse failure
-    }
-    throw new Error(message);
-  }
-
-  if (res.status === 204) return undefined as T;
-  return (await res.json()) as T;
+  roleRequests: RoleRequest[];
 }
 
 export const mobileIdentityApi = {
   requestOtp(channel: OtpChannel, target: string): Promise<OtpChallenge> {
-    return requestJson<OtpChallenge>("/auth/otp/request", {
+    return apiRequest("/auth/otp/request", {
       method: "POST",
       body: JSON.stringify({ channel, target }),
     });
@@ -76,39 +50,39 @@ export const mobileIdentityApi = {
     acceptTerms: boolean;
     acceptPrivacy: boolean;
   }): Promise<AuthTokens> {
-    return requestJson<AuthTokens>("/auth/otp/verify", {
-      method: "POST",
-      body: JSON.stringify(payload),
-    });
-  },
-
-  loginWithGoogle(payload: {
-    email: string;
-    displayName?: string;
-    acceptTerms: boolean;
-    acceptPrivacy: boolean;
-  }): Promise<AuthTokens> {
-    return requestJson<AuthTokens>("/auth/google", {
+    return apiRequest("/auth/otp/verify", {
       method: "POST",
       body: JSON.stringify(payload),
     });
   },
 
   getProfile(accessToken: string): Promise<ProfileResponse> {
-    return requestJson<ProfileResponse>("/users/me", { method: "GET" }, accessToken);
+    return apiRequest("/users/me", { method: "GET" }, accessToken);
   },
 
   updateProfile(
     accessToken: string,
     payload: { displayName?: string; preferredLanguage?: string }
   ): Promise<void> {
-    return requestJson<void>(
+    return apiRequest(
       "/users/me/profile",
-      {
-        method: "PATCH",
-        body: JSON.stringify(payload),
-      },
+      { method: "PATCH", body: JSON.stringify(payload) },
       accessToken
     );
+  },
+
+  requestRole(
+    accessToken: string,
+    role: "HOST" | "VEHICLE_PROVIDER"
+  ): Promise<RoleRequest> {
+    return apiRequest(
+      "/users/me/role-requests",
+      { method: "POST", body: JSON.stringify({ role }) },
+      accessToken
+    );
+  },
+
+  logout(accessToken: string): Promise<void> {
+    return apiRequest("/auth/logout", { method: "POST" }, accessToken);
   },
 };

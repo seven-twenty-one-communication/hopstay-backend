@@ -1,5 +1,5 @@
 {
-  "name": "@travellgo/web",
+  "name": "@hopstay/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@travellgo/design-tokens": "*",
+    "@hopstay/design-tokens": "*",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

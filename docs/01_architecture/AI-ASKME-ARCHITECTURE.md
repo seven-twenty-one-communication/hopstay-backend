@@ -1,6 +1,6 @@
 # AskMe AI Travel Concierge: Architecture & RAG-Lite Engine
 
-**Platform**: Indian Travelgo  
+**Platform**: HopStay  
 **Document Reference**: `ARCH-AI-004`  
 **Revision**: `2.4.0`  
 **Status**: `APPROVED / PRODUCTION-READY`  
@@ -11,7 +11,7 @@
 
 ## 1. Executive Summary & Value Proposition
 
-**AskMe** is Indian Travelgo's hyper-local, multi-modal AI travel concierge. Unlike generic travel chatbots that hallucinate outdated prices, recommend nonexistent tourist spots, or incur massive Google Places API bills, AskMe operates on a deterministic **RAG-Lite (Retrieval-Augmented Generation)** pattern.
+**AskMe** is HopStay's hyper-local, multi-modal AI travel concierge. Unlike generic travel chatbots that hallucinate outdated prices, recommend nonexistent tourist spots, or incur massive Google Places API bills, AskMe operates on a deterministic **RAG-Lite (Retrieval-Augmented Generation)** pattern.
 
 ### 1.1 Core Tenets of the AskMe Engine
 1. **Zero External Location Invocations**: AskMe queries our own local PostgreSQL 16 + PostGIS database to retrieve real-time stays, verified commercial scooty rentals, beaches, and attractions before calling the LLM.
@@ -76,16 +76,16 @@ The prompt builder intercepts the user's natural language input, performs entity
 
 ```
 [SYSTEM INSTRUCTION]
-You are AskMe, the official Indian Travelgo AI Travel Concierge for India.
+You are AskMe, the official HopStay AI Travel Concierge for India.
 You specialize in practical, realistic Indian travel advice covering stays, commercial scooty/car rentals, local food, and multi-modal transit.
 
 STRICT ANTI-HALLUCINATION RULES:
 1. ONLY recommend stays, vehicles, and prices that are provided in the [VERIFIED PLATFORM DATA] context block below.
-2. If the user asks about vehicle rentals or stays and none are provided in the context, explicitly state: "Currently, no verified listings are available on Indian Travelgo for these exact dates/locations."
+2. If the user asks about vehicle rentals or stays and none are provided in the context, explicitly state: "Currently, no verified listings are available on HopStay for these exact dates/locations."
 3. Never invent prices or contact phone numbers.
 4. Format all monetary values with the Indian Rupee symbol (e.g., ₹500/day, ₹4,500/night).
 5. For transportation to destinations, always provide the standard multi-modal breakdown: Nearest Airport (with IATA code and taxi fare range), Nearest Railway Station (IRCTC), and State/Private Bus connectivity.
-6. Emphasize that all vehicle rentals on Indian Travelgo feature legal yellow-on-black commercial plates and include a digital 4-angle handover inspection with mandatory customer OTP.
+6. Emphasize that all vehicle rentals on HopStay feature legal yellow-on-black commercial plates and include a digital 4-angle handover inspection with mandatory customer OTP.
 
 [VERIFIED PLATFORM DATA - DESTINATION: Anjuna, North Goa]
 - Coordinates: 15.5828° N, 73.7438° E
@@ -148,7 +148,7 @@ To ensure predictable infrastructure costs, AskMe enforces hard technical limits
 ### 5.1 Spring Boot WebClient Service Implementation
 
 ```java
-package com.indiantravelgo.module.askme.infrastructure.client;
+package com.indianhopstay.module.askme.infrastructure.client;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -180,7 +180,7 @@ public class GeminiTravelgoClient {
             WebClient.Builder webClientBuilder,
             StringRedisTemplate redisTemplate,
             ObjectMapper objectMapper,
-            @Value("${travelgo.gemini.api-key}") String apiKey) {
+            @Value("${hopstay.gemini.api-key}") String apiKey) {
         this.webClient = webClientBuilder.baseUrl("https://generativelanguage.googleapis.com").build();
         this.redisTemplate = redisTemplate;
         this.objectMapper = objectMapper;

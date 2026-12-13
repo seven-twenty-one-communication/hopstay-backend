@@ -18,7 +18,7 @@ Booking Management orchestrates the end-to-end accommodation reservation lifecyc
    - **Booking State Machine:** `HOLD_PENDING_PAYMENT` -> `AWAITING_HOST_APPROVAL` (if Request-to-Book) -> `CONFIRMED` -> `CHECKED_IN` -> `COMPLETED`; terminal alternatives: `EXPIRED`, `PAYMENT_FAILED`, `DECLINED_BY_HOST`, `CANCELLED_BY_GUEST`, `CANCELLED_BY_HOST`.
    - **Payment State Machine:** Tracked independently (`INITIATED`, `AUTHORIZED`, `CAPTURED`, `FAILED`, `REFUND_PENDING`, `PARTIALLY_REFUNDED`, `REFUNDED`).
 3. **Concurrency Control (Correctness in PostgreSQL):** Redis distributed locks (`lock:property:{id}:{date}`, 10-minute TTL) reduce checkout contention, while **PostgreSQL transactions and exclusion/locking constraints** serve as the authoritative correctness boundary against double bookings.
-4. **No Traveller Aadhaar/PAN/Selfie at Booking:** Travellers enter only guest contact details (pre-filled from authenticated account), arrival time estimate, and optional special requests. (Standard physical hotel/homestay check-in ID laws apply at the property front desk per house rules, not via TravelGo registration KYC.)
+4. **No Traveller Aadhaar/PAN/Selfie at Booking:** Travellers enter only guest contact details (pre-filled from authenticated account), arrival time estimate, and optional special requests. (Standard physical hotel/homestay check-in ID laws apply at the property front desk per house rules, not via HopStay registration KYC.)
 5. **Cancellation Policy Snapshot:** Every booking freezes the exact cancellation tier (`FLEXIBLE`, `MODERATE`, `STRICT` — final exact tier definitions open/configurable) and refund schedule at booking time.
 
 ---

@@ -1,4 +1,4 @@
-# Indian Travelgo — Shared Frontend Architecture
+# HopStay — Shared Frontend Architecture
 
 **Document Status:** Architecture & API Handoff Baseline  
 **Applies To:** `apps/mobile` (React Native + Expo) and `apps/web` (Next.js App Router)  
@@ -8,8 +8,8 @@
 
 ## 1. Monorepo & Shared Frontend Strategy
 
-Indian Travelgo maintains a **two-app, shared-contract** TypeScript monorepo (`apps/mobile`, `apps/web`, `packages/design-tokens`). While web and mobile intentionally use platform-native UI primitives (`react-native` components vs. semantic HTML + Tailwind CSS) to preserve native feel and performance, they share:
-1. **Design Tokens (`@travellgo/design-tokens`):** Colour palette, spacing scale, border radii, typography scale, and elevation shadows.
+HopStay maintains a **two-app, shared-contract** TypeScript monorepo (`apps/mobile`, `apps/web`, `packages/design-tokens`). While web and mobile intentionally use platform-native UI primitives (`react-native` components vs. semantic HTML + Tailwind CSS) to preserve native feel and performance, they share:
+1. **Design Tokens (`@hopstay/design-tokens`):** Colour palette, spacing scale, border radii, typography scale, and elevation shadows.
 2. **Domain TypeScript Types & API Client Contracts (Planned `packages/api-client`):** Shared DTO interfaces, Zod response validators, currency formatting (`paise -> ₹X,XXX`), and date/guest query serialization.
 3. **Business Rules:** Zero client-side price math authority, backend-confirmed booking truth, and identical 18-domain REST endpoints.
 
@@ -17,7 +17,7 @@ Indian Travelgo maintains a **two-app, shared-contract** TypeScript monorepo (`a
 
 ## 2. Design Token Alignment (`packages/design-tokens`)
 
-> **Open Alignment Task:** Current `packages/design-tokens/src/index.ts` defines legacy hex codes (`#BC654A` terracotta, `#19382F` ink, `#F7F5F0` paper). Before UI component implementation begins, tokens must be aligned to the **Approved TravelGo Colour Palette**:
+> **Open Alignment Task:** Current `packages/design-tokens/src/index.ts` defines legacy hex codes (`#BC654A` terracotta, `#19382F` ink, `#F7F5F0` paper). Before UI component implementation begins, tokens must be aligned to the **Approved HopStay Colour Palette**:
 
 | Semantic Token | Approved Hex | Usage |
 |---|---|---|
@@ -89,7 +89,7 @@ Ask Me responses are **structured JSON payloads**, never raw unstructured markdo
 ## 6. Map & Location Boundary (Zero Google Places Rule)
 
 - **Autocomplete:** Always calls `GET /api/v1/locations/autocomplete?q=...` (powered by PostgreSQL `pg_trgm`). Never embeds Google Places Autocomplete widgets.
-- **Coordinates & Pins:** Map markers come exclusively from TravelGo backend responses (`lat`, `lng`, `id`, `pricePaise`, `title`).
+- **Coordinates & Pins:** Map markers come exclusively from HopStay backend responses (`lat`, `lng`, `id`, `pricePaise`, `title`).
 - **Precise GPS:** Requested only via explicit user tap (*"Search near me"*) with OS permission prompt and clear rationale. Denied permission gracefully falls back to curated Indian destination chips (Goa, Jaipur, Udaipur, Manali, Indore).
 
 ---

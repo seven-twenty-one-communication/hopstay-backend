@@ -1,41 +1,42 @@
-# TravelGo Mobile Application — Architecture & Design Overview
+# Hopstay Mobile Application — Architecture & Design Overview
 
-> **Document Scope:** Master overview for the Indian Travelgo (TravelGo) consumer mobile application (`apps/mobile`, React Native / Expo).  
-> **UI/UX Direction:** Marketplace discovery clarity inspired by **Airbnb** (search pill, category rail, visual listing cards, price transparency, map/list switching, wishlist, trips) paired with mobile-first visual polish inspired by **Scapia** (generous Warm Cream / White surface hierarchy, crisp typography, tactile micro-interactions, clean skeletons). Strictly UI/UX reference only — zero Scapia credit cards, coins, or financial products; 100% TravelGo Indian brand identity.  
+> **Document Scope:** Master overview for the Hopstay consumer mobile application (`apps/mobile`, React Native / Expo). Existing HopStay package names, API paths, and backend identifiers remain unchanged.
+> **UI/UX Direction:** Implement the supplied Hopstay Stitch designs, using marketplace discovery clarity (search, listing cards, price transparency, wishlist, trips) and mobile-first visual polish. Do not copy third-party assets or add unrelated financial products. Hopstay is the approved mobile brand; web and backend branding are out of scope.
 > **Related Docs:** [Navigation Architecture](./navigation.md) · [Design System](../06_ui_ux/UI-UX-DESIGN-SYSTEM.md) · [Development Status](../DEVELOPMENT-STATUS.md) · [Product & MVP](../00_PRODUCT_AND_MVP.md)
 
 ---
 
 ## 1. Product Vision & Core Capabilities
 
-Indian Travelgo ("Stay. Explore. Ride. Discover. All in One Place.") is an India-first travel discovery and accommodation booking marketplace built for domestic and inbound travellers exploring cities, beaches, hills, and heritage circuits (such as Goa, Jaipur, Udaipur, Manali, and Indore).
+HopStay ("Stay. Explore. Ride. Discover. All in One Place.") is an India-first travel discovery and accommodation booking marketplace built for domestic and inbound travellers exploring cities, beaches, hills, and heritage circuits (such as Goa, Jaipur, Udaipur, Manali, and Indore).
 
 ### Core Consumer Pillars
 1. **Verified Indian Stays (Primary Revenue Pillar):** Homestays, boutique villas, heritage havelis, eco-cottages, houseboats, and hotels across India with transparent INR (`₹`) pricing and clear GST breakdown. *(Exact platform commission rate is still to be finalized; earlier drafts proposed 8% as an open working figure.)*
-2. **Ask Me AI Travel Concierge (Dedicated Tab 2):** Conversational trip planning grounded exclusively in TravelGo's verified backend inventory and curated destination database — never hallucinating prices, availability, ratings, or booking confirmations.
-3. **Curated Destination & Local Services Discovery:** TravelGo-owned destination guides and nearby local service vendors (scooters, bikes, cars, and local transport) listed at **0% initial commission and free initial onboarding** *(initial launch policy, subject to future commercial review)* — powered by TravelGo's internal PostGIS/curated database with **zero paid Google Places Search API calls** in MVP.
+2. **Ask Me AI Travel Concierge (Dedicated Tab 2):** Conversational trip planning grounded exclusively in existing verified marketplace inventory and curated destination records — never hallucinating prices, availability, ratings, or booking confirmations.
+3. **Curated Destination & Local Services Discovery:** Destination guides and nearby local service vendors (scooters, bikes, cars, and local transport) listed at **0% initial commission and free initial onboarding** *(initial launch policy, subject to future commercial review)* — powered by existing internal PostGIS/curated data with **zero paid Google Places Search API calls** in MVP.
 4. **Frictionless Indian Onboarding:** Passwordless phone OTP (`+91`) and email OTP authentication with **no mandatory Aadhaar, PAN, selfie, or identity-document KYC** for ordinary travellers.
 
 ---
 
 ## 2. Approved Brand Colour Palette & Visual Tokens
 
-All mobile screens strictly adopt the approved TravelGo palette:
+All mobile screens follow the approved Hopstay Stitch palette:
 
 | Token Name | Hex | Role in Mobile UI |
 |---|---|---|
-| **Primary Orange** | `#F36B45` | Primary CTAs (`Reserve`, `Verify OTP`, `Search`), active tab icon/label, focus rings, key price/discount highlights |
-| **Deep Navy** | `#172B3A` | Primary headings, body emphasis, dark headers/sheets, high-contrast badges, secondary strong buttons |
-| **Warm Cream** | `#F7F4EF` | App canvas background, subtle card containers, Ask Me prompt chips, warm section dividers |
-| **Soft Grey** | `#E5E9E8` | Hairline borders (`1px`), input outlines, inactive icon strokes, skeleton base blocks, divider lines |
+| **Primary Terracotta** | `#A6331B` | Primary CTAs, active tab icon/label, and brand presence |
+| **Secondary Pine** | `#2C694E` | Rental and verified-state accents |
+| **Tertiary Teal** | `#00647D` | Ask Me and route callouts |
+| **Warm Alabaster** | `#FBF9F6` | App canvas and warm surface hierarchy |
+| **Outline Variant** | `#E0BFB9` | Hairline borders and input outlines |
 | **White** | `#FFFFFF` | Elevated cards, bottom tab bar surface, search pill, modal sheets, sticky booking footer |
 
 ### Semantic Supporting States
-- **Success Green:** `#1E7E4E` (verified badges, booking confirmed, refund credited)
+- **Success Green:** `#2C694E` (verified badges and backend-confirmed states)
 - **Warning Amber:** `#C87A19` (pending confirmation, low inventory "Only 1 room left", OTP timer warning)
-- **Error Crimson:** `#C93B3B` (validation errors, payment failed, booking conflict)
+- **Error Crimson:** `#BA1A1A` (validation errors and booking conflicts)
 
-> **Design Token Alignment Note:** The existing repository `packages/design-tokens` contains earlier palette values (`#BC654A` / `#19382F`). Aligning shared design tokens to the approved `#F36B45` / `#172B3A` / `#F7F4EF` / `#E5E9E8` / `#FFFFFF` specification is tracked as an approved open token migration task (documentation only; no source code altered here).
+> **Design Token Alignment Note:** The mobile app maps Hopstay Stitch tokens in `apps/mobile/src/theme/stitch.ts`. Shared `packages/design-tokens` remain unchanged for other applications.
 
 ---
 
@@ -75,10 +76,10 @@ The mobile application uses a **5-tab bottom navigation bar** plus focused modal
 
 1. **No Mandatory Traveller KYC:** Travellers register and book using verified phone/email OTP and basic contact details (`Full Name`, `Phone`, `Email`). Never require Aadhaar, PAN, passport upload, or selfie verification for ordinary travellers. *(If a commercial vehicle vendor later requires driving-licence verification at physical vehicle handover or legal checkout, that is scoped strictly to the vehicle handover policy, never general app signup.)*
 2. **Backend-Confirmed Booking Truth:** Never render a "Booking Confirmed" screen optimistically. The mobile UI must show a pending/verifying state until the backend booking and payment ledger return `CONFIRMED`.
-3. **Zero Google Places Search APIs in MVP:** Autocomplete, city guides, landmarks, and nearby local services come strictly from TravelGo's own curated PostgreSQL + PostGIS database. Visual map SDK tiles (display only) may render pins returned by TravelGo APIs.
+3. **Zero Google Places Search APIs in MVP:** Autocomplete, city guides, landmarks, and nearby local services come strictly from HopStay's own curated PostgreSQL + PostGIS database. Visual map SDK tiles (display only) may render pins returned by HopStay APIs.
 4. **Monetary Precision & INR Formatting:** Backend APIs transmit amounts in **paise** (`BIGINT`). Mobile formatters convert paise to Indian numbering (`₹1,24,500`, `₹4,200`) using `en-IN` locale formatting.
-5. **Grounded Ask Me Responses:** Every price, rating, and availability status shown inside Ask Me must come from a live TravelGo inventory reference or be clearly labelled as an **"AI Travel Suggestion (Unverified / Estimated)"** distinct from **"Verified TravelGo Stay"**.
-6. **Accurate API Status Labelling:** Only the Phase 01 OTP request/verify endpoints (`POST /api/v1/auth/otp/request`, `POST /api/v1/auth/otp/verify`) exist in the current in-progress backend scaffold. All other endpoints referenced across these specs are explicitly marked **Proposed API Contract (Not Yet Implemented)**.
+5. **Grounded Ask Me Responses:** Every price, rating, and availability status shown inside Ask Me must come from a live HopStay inventory reference or be clearly labelled as an **"AI Travel Suggestion (Unverified / Estimated)"** distinct from **"Verified HopStay Stay"**.
+6. **Accurate API Status Labelling:** The current mobile build uses the implemented authentication, destination, stay, ride, wishlist, booking-summary/reservation, and Ask Me endpoints. Payment processing and several advanced flows described in the specifications remain unimplemented; do not treat proposed contracts as live APIs.
 
 ---
 

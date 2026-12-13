@@ -1,4 +1,4 @@
-# Indian Travelgo — Web Architecture (Next.js App Router)
+# HopStay — Web Architecture (Next.js App Router)
 
 **Document Status:** Architecture & API Handoff Baseline  
 **Target Workspace:** `apps/web` (`Next.js 16.4.6`, `React 19.3.0`, `Tailwind CSS 4.3.3`, `TypeScript`)  
@@ -30,7 +30,7 @@ Next.js App Router cleanly separates public SEO-indexable travel discovery from 
 ## 2. Web Layout, Navigation & Responsive Breakpoints
 
 - **Desktop (`>= 1024px`):**
-  - Sticky top header (`#FFFFFF`, `1px solid #E5E9E8` bottom border) with TravelGo wordmark, centered interactive Search Pill (Destination | Dates | Guests), and right utility cluster: **Ask Me**, **List Property / Vendor**, **Wishlist**, **Trips**, and **Profile / Sign In**.
+  - Sticky top header (`#FFFFFF`, `1px solid #E5E9E8` bottom border) with HopStay wordmark, centered interactive Search Pill (Destination | Dates | Guests), and right utility cluster: **Ask Me**, **List Property / Vendor**, **Wishlist**, **Trips**, and **Profile / Sign In**.
   - Search results use Airbnb-style **55% scrollable listing grid / 45% sticky Leaflet map** split layout.
   - Property details use a **5-photo bento grid** at top and a **2-column sticky booking card** on the right.
 - **Tablet (`768px – 1023px`):**
@@ -42,11 +42,11 @@ Next.js App Router cleanly separates public SEO-indexable travel discovery from 
 
 ## 3. Web Mapping Strategy (Zero Paid Google Places)
 
-In strict compliance with TravelGo's location policy:
+In strict compliance with HopStay's location policy:
 - **Library:** `leaflet` + `react-leaflet` dynamically imported with `next/dynamic(..., { ssr: false })` to avoid `window` SSR errors.
 - **Tile Source:** Configured OpenStreetMap-compatible vector/raster tile provider (commercial tile SLA/attribution to be finalized prior to production launch — **Unconfigured Requirement**).
 - **Markers:** Custom HTML/SVG `DivIcon` price pills (`₹3,499`) in White (`#FFFFFF`) with Deep Navy (`#172B3A`) text, shifting to Primary Orange (`#F36B45`) on hover/selection.
-- **Zero External Search:** Bounding-box map pan/zoom triggers `GET /api/v1/properties/search?neLat=...&swLng=...` against TravelGo's PostGIS backend.
+- **Zero External Search:** Bounding-box map pan/zoom triggers `GET /api/v1/properties/search?neLat=...&swLng=...` against HopStay's PostGIS backend.
 
 ---
 
@@ -54,14 +54,14 @@ In strict compliance with TravelGo's location policy:
 
 To protect web users against XSS token theft:
 - **Recommended Web Session Boundary:** Next.js Route Handlers (`/api/session/*`) act as a lightweight Backend-for-Frontend (BFF) proxy for auth endpoints, storing the refresh token in an **`HttpOnly`, `Secure`, `SameSite=Lax`** cookie while keeping short-lived access tokens scoped cleanly.
-- Alternatively, if calling Spring Boot directly on `api.travellgo.in`, Spring Boot issues `HttpOnly` refresh cookies with strict CORS (`CorsConfig.java`) limited to approved TravelGo web origins.
+- Alternatively, if calling Spring Boot directly on `api.hopstay.in`, Spring Boot issues `HttpOnly` refresh cookies with strict CORS (`CorsConfig.java`) limited to approved HopStay web origins.
 
 ---
 
 ## 5. Web SEO, Performance & Core Web Vitals
 
 1. **Dynamic Metadata & JSON-LD:** `/destinations/[slug]` and `/stays/[id]` generate OpenGraph tags (for rich WhatsApp/iMessage previews) and `LodgingBusiness` / `TouristDestination` structured data.
-2. **Next/Image Optimization:** Configured remote patterns for TravelGo CloudFront/S3 media domains; `priority` set only on above-the-fold LCP hero images.
+2. **Next/Image Optimization:** Configured remote patterns for HopStay CloudFront/S3 media domains; `priority` set only on above-the-fold LCP hero images.
 3. **Core Web Vitals Targets:** LCP `<= 2.5s` on simulated Indian 4G, INP `<= 200ms`, CLS `<= 0.05` (enforced by fixed aspect-ratio image containers and skeleton loaders).
 
 ---

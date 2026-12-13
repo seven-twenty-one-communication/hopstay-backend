@@ -40,7 +40,7 @@
 
 ## 4. Acceptance Criteria
 
-- [ ] `@travellgo/design-tokens` updated with full Scapia × Airbnb color, radius, and typography tokens; consumed by both `apps/web` and `apps/mobile`.
+- [ ] `@hopstay/design-tokens` updated with full Scapia × Airbnb color, radius, and typography tokens; consumed by both `apps/web` and `apps/mobile`.
 - [ ] User can sign up/log in with Phone OTP or Email OTP on Web and Mobile.
 - [ ] User can hold multiple roles (`GUEST` + `HOST`) and switch views in 1 tap.
 - [ ] Zero PII or raw Aadhaar/OTP values logged.

@@ -6,7 +6,7 @@
 ---
 
 ## 1. Screen Purpose
-Serve as the primary discovery storefront of TravelGo — enabling travellers to immediately search Indian destinations, browse stay categories, explore curated destination collections, discover nearby local rental/transport services, or jump into Ask Me AI planning with a single tap.
+Serve as the primary discovery storefront of HopStay — enabling travellers to immediately search Indian destinations, browse stay categories, explore curated destination collections, discover nearby local rental/transport services, or jump into Ask Me AI planning with a single tap.
 
 ## 2. Target User
 - **Dreaming / Browsing Travellers:** Exploring weekend getaways or holiday ideas without fixed dates yet.
@@ -16,7 +16,7 @@ Serve as the primary discovery storefront of TravelGo — enabling travellers to
 ## 3. Entry Points
 - Default landing tab after Splash / Onboarding / Login.
 - Tapping **Tab 1 (`Explore`)** from anywhere in the 5-tab bar.
-- Deep link `travellgo://explore` or `https://travellgo.com/explore`.
+- Deep link `hopstay://explore` or `https://hopstay.com/explore`.
 
 ## 4. Layout & Visual Hierarchy
 1. **Top Canvas (`#F7F4EF` Warm Cream fading into `#FFFFFF`):**
@@ -30,9 +30,9 @@ Serve as the primary discovery storefront of TravelGo — enabling travellers to
 4. **Curated Destination Chips / Cards ("Trending Indian Escapes"):**
    - Horizontal snap carousel: *Goa*, *Jaipur*, *Udaipur*, *Manali*, *Indore*, *Coorg* (Illustrative) with stay counts (e.g., *"140+ stays · From ₹1,850/night"*).
 5. **Ask Me Contextual Banner Card (Warm Editorial Card):**
-   - Subtle `#172B3A` Deep Navy card with `#F36B45` sparkle accent: *"Not sure where to stay? Ask TravelGo AI for a 3-day Goa or Jaipur plan."* -> Tapping opens **Tab 2 (`Ask Me`)** with a starter prompt.
+   - Subtle `#172B3A` Deep Navy card with `#F36B45` sparkle accent: *"Not sure where to stay? Ask HopStay AI for a 3-day Goa or Jaipur plan."* -> Tapping opens **Tab 2 (`Ask Me`)** with a starter prompt.
 6. **Featured Verified Stays Feed (Vertical + 1-col Full-Width Editorial Cards):**
-   - Large `16:10` rounded photo carousel (`16px` radius) with swipeable dots, top-left `"TravelGo Verified"` pill (`#FFFFFF` / `#172B3A`) or `"Guest Favourite"`, top-right Wishlist Heart toggle.
+   - Large `16:10` rounded photo carousel (`16px` radius) with swipeable dots, top-left `"HopStay Verified"` pill (`#FFFFFF` / `#172B3A`) or `"Guest Favourite"`, top-right Wishlist Heart toggle.
    - Below photo: Stay Title (`Mewar Courtyard Haveli`), Location (`Old City, Udaipur`), Rating (`★ 4.86 (94)`), Key Highlight (`Heritage · Breakfast included`), Price (`₹4,800 / night` excl. GST in `#172B3A` Bold).
 7. **Local Services Discovery Strip ("Ride & Explore Nearby"):**
    - Horizontal strip promoting verified local vendors (Scooters, Bikes, Cars, Local Transport) in popular hubs — e.g., *"Rent a Scooty in North Goa · From ₹400/day (Illustrative)"* -> `Explore Local Services`.
@@ -76,7 +76,7 @@ Serve as the primary discovery storefront of TravelGo — enabling travellers to
 All Explore endpoints below are **Proposed API Contract (Not Yet Implemented)**:
 1. `GET /api/v1/explore/home?category={slug}&city={optional}&cursor={token}&limit=10` *(Proposed API Contract — Not Yet Implemented)*
    - Returns curated destinations, category metadata, and paginated verified stays.
-2. `GET /api/v1/locations/destinations/featured` *(Proposed API Contract — Not Yet Implemented; backed by internal TravelGo PostGIS DB, zero Google Places API)*
+2. `GET /api/v1/locations/destinations/featured` *(Proposed API Contract — Not Yet Implemented; backed by internal HopStay PostGIS DB, zero Google Places API)*
    - Returns popular Indian hubs (`Goa`, `Jaipur`, `Udaipur`, `Manali`, `Indore`).
 3. `POST /api/v1/wishlist/items` & `DELETE /api/v1/wishlist/items/{propertyId}` *(Proposed API Contract — Not Yet Implemented)*
    - Toggles saved status for authenticated users.

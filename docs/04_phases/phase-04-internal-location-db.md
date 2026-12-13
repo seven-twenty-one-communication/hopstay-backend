@@ -4,13 +4,13 @@
 **Phase ID**: `PHASE-04`  
 **Target Completion**: Sprint 4  
 **Document Reference**: `PHASE-04-INTERNAL-LOCATION-DB`  
-**Module Scope**: `com.travellgo.location`, PostGIS Geospatial Engine, Trigram Search, Location Provider SPI  
+**Module Scope**: `com.hopstay.location`, PostGIS Geospatial Engine, Trigram Search, Location Provider SPI  
 
 ---
 
 ## 1. Objective
 
-Architect and seed a comprehensive, **Zero-Cost Internal Location & POI (Points of Interest) Engine** for **Indian Travelgo**. Eliminate 100% of recurring external Google Places API dependencies and costs (Places Nearby, Text Search, Details, Autocomplete, Place Photos) by persisting Indian states, cities, micro-destinations, and curated attractions directly in PostgreSQL 16 using PostGIS geospatial vector geometry (`GEOMETRY(Point, 4326)`) and Trigram (`pg_trgm`) GIN indexes. Provide a clean `LocationProvider` domain interface abstraction with an active `InternalLocationProvider` and a dormant, stubbed `GooglePlacesLocationProvider` to maintain architecture extensibility while ensuring ₹0 monthly location API bills.
+Architect and seed a comprehensive, **Zero-Cost Internal Location & POI (Points of Interest) Engine** for **HopStay**. Eliminate 100% of recurring external Google Places API dependencies and costs (Places Nearby, Text Search, Details, Autocomplete, Place Photos) by persisting Indian states, cities, micro-destinations, and curated attractions directly in PostgreSQL 16 using PostGIS geospatial vector geometry (`GEOMETRY(Point, 4326)`) and Trigram (`pg_trgm`) GIN indexes. Provide a clean `LocationProvider` domain interface abstraction with an active `InternalLocationProvider` and a dormant, stubbed `GooglePlacesLocationProvider` to maintain architecture extensibility while ensuring ₹0 monthly location API bills.
 
 ---
 
@@ -82,7 +82,7 @@ Architect and seed a comprehensive, **Zero-Cost Internal Location & POI (Points 
 -- ============================================================================
 -- Migration: V5__create_location_tables.sql
 -- Description: Zero-Cost Location Architecture: States, Cities, Destinations, POIs
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- Module: location-module
 -- ============================================================================
 
@@ -224,12 +224,12 @@ ON CONFLICT (slug) DO NOTHING;
 
 ## 6. Backend Tasks (Implementation Checklist)
 
-- [ ] Implement JPA Entities in `com.travellgo.location.domain.entity`:
+- [ ] Implement JPA Entities in `com.hopstay.location.domain.entity`:
   - `LocState.java`
   - `LocCity.java` (with PostGIS Point `coordinates`)
   - `LocDestination.java`
   - `LocAttraction.java`
-- [ ] Define Provider Interface `com.travellgo.location.service.LocationProvider`:
+- [ ] Define Provider Interface `com.hopstay.location.service.LocationProvider`:
   ```java
   public interface LocationProvider {
       List<LocationSearchResult> searchAutocomplete(String query, int limit);
@@ -245,7 +245,7 @@ ON CONFLICT (slug) DO NOTHING;
 - [ ] Implement stubbed `GooglePlacesLocationProvider`:
   - Marked with `@Profile("google-maps-costly-disabled")` or annotated with disabled condition.
   - Throws `UnsupportedOperationException("External Google Places API is strictly disabled to enforce zero operational cost.")`.
-- [ ] Implement Location Controller `com.travellgo.location.controller.LocationController`:
+- [ ] Implement Location Controller `com.hopstay.location.controller.LocationController`:
   - `GET /api/v1/locations/autocomplete?q=anj`
   - `GET /api/v1/locations/cities`
   - `GET /api/v1/locations/destinations/{slug}`

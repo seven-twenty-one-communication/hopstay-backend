@@ -1,7 +1,7 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { colors, radii, spacing } from "@travellgo/design-tokens";
 import { formatPaiseToInr } from "../api/location";
+import { stitchColors, stitchRadii, stitchSpacing } from "../theme/stitch";
 
 export interface MobileMapMarker {
   id: string;
@@ -91,10 +91,10 @@ export function FreeMapAdapter({
 const styles = StyleSheet.create({
   canvas: {
     height: 360,
-    borderRadius: radii.pass,
+    borderRadius: stitchRadii.xl,
     borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: "#EAE6DC",
+    borderColor: stitchColors.outlineVariant,
+    backgroundColor: stitchColors.surfaceContainerLow,
     overflow: "hidden",
     position: "relative",
   },
@@ -103,50 +103,50 @@ const styles = StyleSheet.create({
     top: 12,
     left: 12,
     zIndex: 10,
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
-    paddingHorizontal: 10,
+    backgroundColor: stitchColors.surfaceContainerLowest,
+    borderRadius: stitchRadii.full,
+    paddingHorizontal: stitchSpacing.gutterSm + 2,
     paddingVertical: 5,
     borderWidth: 1,
-    borderColor: colors.line,
+    borderColor: stitchColors.outlineVariant,
   },
   badgeText: {
     fontSize: 10,
     fontWeight: "700",
-    color: colors.ink,
+    color: stitchColors.onSurface,
   },
   pin: {
     position: "absolute",
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
+    backgroundColor: stitchColors.surfaceContainerLowest,
+    borderRadius: stitchRadii.full,
     borderWidth: 1,
-    borderColor: colors.line,
+    borderColor: stitchColors.outlineVariant,
     paddingHorizontal: 10,
     paddingVertical: 5,
     zIndex: 10,
   },
   pinActive: {
-    backgroundColor: colors.ink,
-    borderColor: colors.ink,
+    backgroundColor: stitchColors.onSurface,
+    borderColor: stitchColors.onSurface,
     zIndex: 20,
   },
   pinText: {
     fontSize: 11,
     fontWeight: "700",
-    color: colors.ink,
+    color: stitchColors.onSurface,
   },
   pinTextActive: {
-    color: colors.surface,
+    color: stitchColors.surfaceContainerLowest,
   },
   bottomCard: {
     position: "absolute",
-    left: spacing.sm,
-    right: spacing.sm,
-    bottom: spacing.sm,
-    backgroundColor: colors.surface,
-    borderRadius: radii.card,
+    left: stitchSpacing.gutterSm,
+    right: stitchSpacing.gutterSm,
+    bottom: stitchSpacing.gutterSm,
+    backgroundColor: stitchColors.surfaceContainerLowest,
+    borderRadius: stitchRadii.md,
     borderWidth: 1,
-    borderColor: colors.line,
+    borderColor: stitchColors.outlineVariant,
     padding: 12,
     flexDirection: "row",
     alignItems: "center",
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
     zIndex: 25,
   },
   bottomLeft: { flex: 1, paddingRight: 8 },
-  bottomTitle: { fontSize: 13, fontWeight: "700", color: colors.ink },
-  bottomSub: { fontSize: 11, color: colors.mutedText, marginTop: 2 },
-  bottomPrice: { fontSize: 13, fontWeight: "700", color: colors.terracotta },
+  bottomTitle: { fontSize: 13, fontWeight: "700", color: stitchColors.onSurface },
+  bottomSub: { fontSize: 11, color: stitchColors.onSurfaceVariant, marginTop: 2 },
+  bottomPrice: { fontSize: 13, fontWeight: "700", color: stitchColors.primary },
 });

@@ -21,7 +21,7 @@ Local Services connects travellers exploring Indian destinations (such as Goa, M
    - Listings MUST clearly tag service mode: `SELF_DRIVE_SCOOTER`, `SELF_DRIVE_BIKE`, `SELF_DRIVE_CAR`, or `CHAUFFEUR_LOCAL_TRANSPORT`.
    - For self-drive rentals in India, only legally eligible commercial-plated vehicles (yellow-on-black commercial plates under *Rent a Cab 1989* / *Rent a Motorcycle 1997* where applicable) pass vendor verification. Private white-plate P2P rentals are prohibited.
 4. **Traveller Privacy Boundary:** Ordinary traveller registration NEVER asks for Aadhaar/PAN/selfie. A valid **Driving Licence** check applies **only** if a traveller books/picks up a self-drive vehicle (at pickup/handover or scoped pickup check), never for general browsing or chauffeur-driven transport.
-5. **Zero Google Places API:** Rental hubs and straight-line proximity (`~0.8 km from Calangute Beach — Illustrative`) are served exclusively from TravelGo's PostGIS `loc_` & `veh_` database.
+5. **Zero Google Places API:** Rental hubs and straight-line proximity (`~0.8 km from Calangute Beach — Illustrative`) are served exclusively from HopStay's PostGIS `loc_` & `veh_` database.
 
 ---
 
@@ -49,7 +49,7 @@ flowchart TD
 
     F --> G{"Traveller Action"}
     G -- "Filter by Category / Price ₹ / Fuel or Transmission / Instant Pickup" --> C
-    G -- "Switch to Map View" --> H["Render Vendor Pickup Hub Pins on TravelGo Map (Zero Places API)"]
+    G -- "Switch to Map View" --> H["Render Vendor Pickup Hub Pins on HopStay Map (Zero Places API)"]
     G -- "Tap Vendor / Vehicle Card" --> I["GET /api/v1/local-services/vendors/{vendorId}"]
     I --> J["View Verified Fleet, Terms (Commercial Plate Verified, Helmet/Fuel/Km Rules), Deposit & Reviews"]
     J --> K{"Traveller Proceeds (Booking or Inquiry depending on release phase)"}
@@ -75,7 +75,7 @@ flowchart TD
 
 ## 5. Acceptance Criteria
 
-1. Travellers can filter local services distinctly across **Scooters, Bikes, Cars, and Local Transport** within any curated TravelGo city or radius.
+1. Travellers can filter local services distinctly across **Scooters, Bikes, Cars, and Local Transport** within any curated HopStay city or radius.
 2. Every self-drive listing clearly distinguishes itself from chauffeur-driven local transport and displays upfront deposit, fuel, and helmet/km terms before confirmation.
 3. Only admin-verified commercial local vendors appear in public search results.
 4. Vendor fee/commission configuration defaults to **₹0 listing fee** and **0% initial commission**, while supporting versioned admin policy updates for future changes.

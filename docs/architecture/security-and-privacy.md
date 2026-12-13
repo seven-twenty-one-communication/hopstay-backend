@@ -1,4 +1,4 @@
-# Indian Travelgo — Security and Privacy Architecture
+# HopStay — Security and Privacy Architecture
 
 **Document Status:** Architecture & API Handoff Baseline  
 **Regulatory Context:** India Digital Personal Data Protection Act (DPDPA) principles, RBI/Payment Gateway guidelines, TRAI DLT, and OWASP ASVS Level 2 targets.
@@ -7,7 +7,7 @@
 
 ## 1. Identity & Data Minimization (No Traveller KYC Rule)
 
-- **Ordinary Travellers (`ROLE_GUEST`):** Register and sign in solely with Email or `+91` Phone OTP. **TravelGo MUST NEVER require Aadhaar, PAN, passport numbers, selfies, or identity-document uploads during traveller onboarding or ordinary booking.**
+- **Ordinary Travellers (`ROLE_GUEST`):** Register and sign in solely with Email or `+91` Phone OTP. **HopStay MUST NEVER require Aadhaar, PAN, passport numbers, selfies, or identity-document uploads during traveller onboarding or ordinary booking.**
 - **Partner & Vendor Payout Compliance:** Financial/payout compliance (e.g., bank account, GSTIN/PAN where legally required for payouts/tax TDS under Indian law, or commercial vehicle permits for local rental vendors) is isolated strictly to **Partner Onboarding** and **Vendor Onboarding** flows and handled under payment-provider/legal compliance workflows.
 - **Sensitive Document Handling (Partners/Vendors):** Uploaded documents reside in a **private S3 bucket** with KMS server-side encryption and are accessed only via short-lived admin-authenticated presigned `GET` URLs — never public CDN URLs.
 

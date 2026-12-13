@@ -1,4 +1,4 @@
-# System Architecture Blueprint: Indian Travelgo Platform
+# System Architecture Blueprint: HopStay Platform
 
 **Tagline**: *Stay. Explore. Ride. Discover. All in One Place.*  
 **Document Reference**: `ARCH-SYS-001`  
@@ -10,13 +10,13 @@
 
 ## 1. Executive Summary & Architectural Tenets
 
-Indian Travelgo is an integrated hospitality and mobility marketplace designed specifically for the Indian travel ecosystem. The platform seamlessly unifies three core verticals:
+HopStay is an integrated hospitality and mobility marketplace designed specifically for the Indian travel ecosystem. The platform seamlessly unifies three core verticals:
 1. **Curated Indian Accommodations**: Havelis, Houseboats, Heritage Stays, Homestays, Villas, and Farmhouses.
 2. **Commercial Two-Wheeler & Four-Wheeler Rentals**: Fully compliant under the Indian Motor Vehicles Act (*Rent a Motorcycle Scheme 1997* and *Rent a Cab Scheme 1989* with yellow-on-black commercial plates; white-plate P2P rentals are strictly prohibited).
 3. **AI-Powered Travel Concierge (AskMe)**: A context-aware, hyper-local travel assistant built on Google Gemini 1.5 Flash with zero external map API costs, powered entirely by an internal PostGIS geospatial database.
 
 ### 1.1 Architectural Style: Modular Monolith
-To maximize engineering velocity, ensure strong transactional consistency across financial domains, and minimize operational complexity for early-to-mid scale traffic, Indian Travelgo is engineered as a **Modular Monolith** using **Java 21 LTS** and **Spring Boot 3.4.x**.
+To maximize engineering velocity, ensure strong transactional consistency across financial domains, and minimize operational complexity for early-to-mid scale traffic, HopStay is engineered as a **Modular Monolith** using **Java 21 LTS** and **Spring Boot 3.4.x**.
 
 ```
 +---------------------------------------------------------------------------------------------------+
@@ -132,26 +132,26 @@ flowchart TD
 
 ## 3. Catalog of the 16 System Modules
 
-The monolith is partitioned into 16 logically isolated modules. Each module maintains its own package namespace under `com.indiantravelgo.module.<module_name>` and owns a distinct database table prefix.
+The monolith is partitioned into 16 logically isolated modules. Each module maintains its own package namespace under `com.indianhopstay.module.<module_name>` and owns a distinct database table prefix.
 
 | # | Module Name | Package Namespace | DB Prefix | Core Domain Responsibilities |
 |---|---|---|---|---|
-| **1** | `auth` | `com.indiantravelgo.module.auth` | `auth_` | Multi-role identity authentication, JWT generation/revocation, Refresh Tokens, Fast2SMS DLT OTP validation, Password hashing via Argon2id. |
-| **2** | `user` | `com.indiantravelgo.module.user` | `user_` | User profiles, Role assignments (`GUEST`, `HOST`, `PROVIDER`, `ADMIN`), KYC documents (Aadhaar verification with UIDAI mask `XXXXXXXX1234`), DL storage. |
-| **3** | `location` | `com.indiantravelgo.module.location` | `loc_` | Native Indian geospatial database. Countries, states, cities, destinations, beaches, heritage spots, PostGIS spatial indices, zero-cost search API. |
-| **4** | `property` | `com.indiantravelgo.module.property` | `prop_` | Accommodation inventory: 9 Indian stay types (Haveli, Houseboat, Homestay, etc.), seasonal pricing rules, Indian house rules, room types, S3 media management. |
-| **5** | `vehicle-inventory` | `com.indiantravelgo.module.vehicle` | `veh_` | Commercial fleet management (Scooties, Bikes, Self-Drive Cars), registration verification (yellow-on-black commercial check), rate cards, maintenance blocks. |
-| **6** | `search` | `com.indiantravelgo.module.search` | *(views)* | Composite multi-criteria search engine querying accommodations and vehicles by destination, PostGIS bounding box, date availability, and category filters. |
-| **7** | `booking-acc` | `com.indiantravelgo.module.booking.accommodation` | `book_acc_` | Accommodation lifecycle: date locking via Redis Redlock, reservation hold state machine, guest manifest, cancellation policies, check-in validation. |
-| **8** | `booking-veh` | `com.indiantravelgo.module.booking.vehicle` | `book_veh_` | Vehicle booking lifecycle: duration calculations, license verification state, commercial vehicle assignment, security deposit authorization linkage. |
-| **9** | `handover-inspection`| `com.indiantravelgo.module.handover` | `veh_insp_`| Digital vehicle handover/return protocol: 4-angle visual inspection (front, back, left, right), odometer, fuel %, customer OTP signing, damage triage. |
-| **10**| `payment` | `com.indiantravelgo.module.payment` | `pay_` | Razorpay checkout integration, UPI intent, payment capture, webhook idempotency, security deposit escrow holds, and automated refunds. |
-| **11**| `ledger` | `com.indiantravelgo.module.ledger` | `pay_ledger_`| Immutable double-entry bookkeeping ledger, commission distribution (8% stays, 0% launch vehicles), GST 9(5) liability, Section 194-O TDS withholding. |
-| **12**| `review` | `com.indiantravelgo.module.review` | `review_` | Verified-stay/rental reviews, 5-star attribute ratings (cleanliness, host, vehicle condition), host/provider rebuttals, abuse flagging. |
-| **13**| `notification` | `com.indiantravelgo.module.notification` | `notif_` | Multi-channel dispatch: Fast2SMS DLT transactional SMS, WhatsApp Business API notifications, transactional emails (AWS SES), in-app notifications. |
-| **14**| `askme-ai` | `com.indiantravelgo.module.askme` | `askme_` | Gemini 1.5 Flash travel assistant, local PostGIS RAG context injection, anti-hallucination validation, multi-modal route cost engine, 24h Redis caching. |
-| **15**| `nearby` | `com.indiantravelgo.module.nearby` | *(loc_)* | Spatial proximity engine querying attractions, beaches, emergency clinics, and vehicle pick-up points within 5km/10km/25km radii using PostGIS `ST_DWithin`. |
-| **16**| `admin` | `com.indiantravelgo.module.admin` | `admin_` | Platform governance: Host/Provider onboarding verification, commercial plate checks, dispute arbitration, payout clearance, commission rate configs. |
+| **1** | `auth` | `com.indianhopstay.module.auth` | `auth_` | Multi-role identity authentication, JWT generation/revocation, Refresh Tokens, Fast2SMS DLT OTP validation, Password hashing via Argon2id. |
+| **2** | `user` | `com.indianhopstay.module.user` | `user_` | User profiles, Role assignments (`GUEST`, `HOST`, `PROVIDER`, `ADMIN`), KYC documents (Aadhaar verification with UIDAI mask `XXXXXXXX1234`), DL storage. |
+| **3** | `location` | `com.indianhopstay.module.location` | `loc_` | Native Indian geospatial database. Countries, states, cities, destinations, beaches, heritage spots, PostGIS spatial indices, zero-cost search API. |
+| **4** | `property` | `com.indianhopstay.module.property` | `prop_` | Accommodation inventory: 9 Indian stay types (Haveli, Houseboat, Homestay, etc.), seasonal pricing rules, Indian house rules, room types, S3 media management. |
+| **5** | `vehicle-inventory` | `com.indianhopstay.module.vehicle` | `veh_` | Commercial fleet management (Scooties, Bikes, Self-Drive Cars), registration verification (yellow-on-black commercial check), rate cards, maintenance blocks. |
+| **6** | `search` | `com.indianhopstay.module.search` | *(views)* | Composite multi-criteria search engine querying accommodations and vehicles by destination, PostGIS bounding box, date availability, and category filters. |
+| **7** | `booking-acc` | `com.indianhopstay.module.booking.accommodation` | `book_acc_` | Accommodation lifecycle: date locking via Redis Redlock, reservation hold state machine, guest manifest, cancellation policies, check-in validation. |
+| **8** | `booking-veh` | `com.indianhopstay.module.booking.vehicle` | `book_veh_` | Vehicle booking lifecycle: duration calculations, license verification state, commercial vehicle assignment, security deposit authorization linkage. |
+| **9** | `handover-inspection`| `com.indianhopstay.module.handover` | `veh_insp_`| Digital vehicle handover/return protocol: 4-angle visual inspection (front, back, left, right), odometer, fuel %, customer OTP signing, damage triage. |
+| **10**| `payment` | `com.indianhopstay.module.payment` | `pay_` | Razorpay checkout integration, UPI intent, payment capture, webhook idempotency, security deposit escrow holds, and automated refunds. |
+| **11**| `ledger` | `com.indianhopstay.module.ledger` | `pay_ledger_`| Immutable double-entry bookkeeping ledger, commission distribution (8% stays, 0% launch vehicles), GST 9(5) liability, Section 194-O TDS withholding. |
+| **12**| `review` | `com.indianhopstay.module.review` | `review_` | Verified-stay/rental reviews, 5-star attribute ratings (cleanliness, host, vehicle condition), host/provider rebuttals, abuse flagging. |
+| **13**| `notification` | `com.indianhopstay.module.notification` | `notif_` | Multi-channel dispatch: Fast2SMS DLT transactional SMS, WhatsApp Business API notifications, transactional emails (AWS SES), in-app notifications. |
+| **14**| `askme-ai` | `com.indianhopstay.module.askme` | `askme_` | Gemini 1.5 Flash travel assistant, local PostGIS RAG context injection, anti-hallucination validation, multi-modal route cost engine, 24h Redis caching. |
+| **15**| `nearby` | `com.indianhopstay.module.nearby` | *(loc_)* | Spatial proximity engine querying attractions, beaches, emergency clinics, and vehicle pick-up points within 5km/10km/25km radii using PostGIS `ST_DWithin`. |
+| **16**| `admin` | `com.indianhopstay.module.admin` | `admin_` | Platform governance: Host/Provider onboarding verification, commercial plate checks, dispute arbitration, payout clearance, commission rate configs. |
 
 ---
 
@@ -184,10 +184,10 @@ Synchronous communication is allowed **only** for read queries and immediate bus
 * Execution occurs synchronously within the caller's Java Virtual Thread.
 
 ```java
-package com.indiantravelgo.module.booking.accommodation.service;
+package com.indianhopstay.module.booking.accommodation.service;
 
-import com.indiantravelgo.module.property.api.PropertyQueryService;
-import com.indiantravelgo.module.property.api.dto.PropertyPricingView;
+import com.indianhopstay.module.property.api.PropertyQueryService;
+import com.indianhopstay.module.property.api.dto.PropertyPricingView;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -214,7 +214,7 @@ State transitions, side effects, ledger writes, and third-party integrations **m
 * **Resilience**: Asynchronous event handlers are annotated with `@Async` to run on a dedicated Virtual Thread executor, isolating failure domains.
 
 ```java
-package com.indiantravelgo.module.payment.event;
+package com.indianhopstay.module.payment.event;
 
 import java.time.Instant;
 
@@ -230,10 +230,10 @@ public record PaymentCapturedEvent(
 ```
 
 ```java
-package com.indiantravelgo.module.ledger.listener;
+package com.indianhopstay.module.ledger.listener;
 
-import com.indiantravelgo.module.payment.event.PaymentCapturedEvent;
-import com.indiantravelgo.module.ledger.service.GeneralLedgerService;
+import com.indianhopstay.module.payment.event.PaymentCapturedEvent;
+import com.indianhopstay.module.ledger.service.GeneralLedgerService;
 import org.springframework.context.event.EventListener;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
@@ -269,7 +269,7 @@ public class PaymentLedgerEventListener {
 Every module adheres strictly to Clean Architecture / Hexagonal layers:
 
 ```
-com.indiantravelgo.module.<module_name>/
+com.indianhopstay.module.<module_name>/
 ├── api/                        # Public interfaces & DTOs for other modules
 │   ├── dto/
 │   └── <ModuleName>QueryService.java
@@ -340,7 +340,7 @@ src/app/
 
 ## 7. Future Microservice Extraction Strategy
 
-While a modular monolith provides maximum speed and simplicity today, Indian Travelgo is engineered so that high-load or operationally distinct modules can be cleanly extracted into standalone microservices when transaction volume dictates:
+While a modular monolith provides maximum speed and simplicity today, HopStay is engineered so that high-load or operationally distinct modules can be cleanly extracted into standalone microservices when transaction volume dictates:
 
 ```mermaid
 flowchart LR
@@ -375,7 +375,7 @@ flowchart LR
 
 ### ADR-001: Selection of Spring Boot 3.4 Modular Monolith over Microservices
 * **Status**: Accepted
-* **Context**: Indian Travelgo is launching across high-velocity tourist hubs (Goa, Jaipur, Udaipur, Kerala, Manali). Microservices would introduce network serialization latency, distributed transaction overhead (Saga complexity for booking+payment), and high multi-cluster cloud bills.
+* **Context**: HopStay is launching across high-velocity tourist hubs (Goa, Jaipur, Udaipur, Kerala, Manali). Microservices would introduce network serialization latency, distributed transaction overhead (Saga complexity for booking+payment), and high multi-cluster cloud bills.
 * **Decision**: Adopt Spring Boot 3.4.x with Java 21 LTS Virtual Threads in a single deployable artifact, organized strictly into 16 DDD modules.
 * **Consequences**: Fast local development, sub-millisecond in-process calls between modules, single database ACID transactions where necessary, and zero distributed tracing tax.
 

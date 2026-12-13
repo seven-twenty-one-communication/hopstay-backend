@@ -1,28 +1,63 @@
 export const colors = {
-  // Approved TravelGo Core Brand Palette
-  primary: "#F36B45",
-  primaryAccessible: "#C74723",
-  primarySoft: "#FDE7DF",
-  navy: "#172B3A",
-  navySoft: "#2C4558",
-  cream: "#F7F4EF",
-  softGrey: "#E5E9E8",
-  surface: "#FFFFFF",
+  // Hopstay Brand Palette (Material Design 3)
+  // Light Mode
+  primary: "#A6331B",
+  onPrimary: "#FFFFFF",
+  primaryContainer: "#C84B31",
+  onPrimaryContainer: "#FFFBFF",
+  
+  secondary: "#2C694E",
+  onSecondary: "#FFFFFF",
+  secondaryContainer: "#AEEECB",
+  onSecondaryContainer: "#316E52",
+  
+  tertiary: "#00647D",
+  onTertiary: "#FFFFFF",
+  tertiaryContainer: "#007F9D",
+  onTertiaryContainer: "#FAFDFF",
+  
+  error: "#BA1A1A",
+  onError: "#FFFFFF",
+  errorContainer: "#FFDAD6",
+  onErrorContainer: "#93000A",
+  
+  background: "#FBF9F6",
+  onBackground: "#1B1C1A",
+  
+  surface: "#FBF9F6",
+  onSurface: "#1B1C1A",
+  surfaceDim: "#DBDAD7",
+  surfaceBright: "#FBF9F6",
+  surfaceContainerLowest: "#FFFFFF",
+  surfaceContainerLow: "#F5F3F0",
+  surfaceContainer: "#EFEEEB",
+  surfaceContainerHigh: "#EAE8E5",
+  surfaceContainerHighest: "#E4E2DF",
+  
+  surfaceVariant: "#FDDBD4",
+  onSurfaceVariant: "#58413C",
+  
+  outline: "#8C716B",
+  outlineVariant: "#E0BFB9",
+  
+  inverseSurface: "#30312F",
+  inverseOnSurface: "#F2F0ED",
+  inversePrimary: "#FFB4A4",
 
-  // Semantic aliases for backward compatibility
-  ink: "#172B3A",
-  inkSoft: "#2C4558",
-  paper: "#F7F4EF",
-  muted: "#E5E9E8",
-  mutedText: "#5B6A74",
-  terracotta: "#F36B45",
-  terracottaSoft: "#FDE7DF",
-  line: "#D7DDD9",
-
-  // Status tokens
+  // Dark Mode
+  darkPrimary: "#FFB4A4",
+  darkOnPrimary: "#640D00",
+  darkSecondary: "#95D4B3",
+  darkOnSecondary: "#003824",
+  darkTertiary: "#77D2F3",
+  darkOnTertiary: "#003544",
+  
+  // Legacy compatibility (deprecated, use semantic tokens above)
+  terracotta: "#A6331B",
+  terracottaSoft: "#FDDBD4",
   success: "#2E7D5B",
   warning: "#C78A28",
-  danger: "#B83A3A",
+  danger: "#BA1A1A",
 } as const;
 
 export const spacing = {
@@ -57,6 +92,6 @@ export const elevation = {
 } as const;
 
 export const brand = {
-  name: "Indian Travelgo",
+  name: "HopStay",
   tagline: "Stay. Explore. Ride. Discover.",
 } as const;

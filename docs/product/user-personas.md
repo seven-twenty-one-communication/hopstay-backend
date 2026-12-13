@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — User Personas
+# HopStay (HopStay) — User Personas
 
 **Document Status:** Approved Product Baseline  
 **Last Updated:** December 1, 2026  
@@ -8,7 +8,7 @@
 
 ## Persona Overview
 
-TravelGo users share a unified identity (`user_`) and can hold one or more additive roles. Below are the four primary personas across Traveller, Supply, and Platform Operations.
+HopStay users share a unified identity (`user_`) and can hold one or more additive roles. Below are the four primary personas across Traveller, Supply, and Platform Operations.
 
 ---
 
@@ -62,14 +62,14 @@ TravelGo users share a unified identity (`user_`) and can hold one or more addit
 
 ---
 
-## 4. The Operations & Support Admin — *Priya Nair (31, Trust, Safety & Marketplace Ops Lead, TravelGo Internal)*
+## 4. The Operations & Support Admin — *Priya Nair (31, Trust, Safety & Marketplace Ops Lead, HopStay Internal)*
 
 - **Roles:** `OPS_ADMIN` (with separate `FINANCE_ADMIN` / `SUPER_ADMIN` boundaries for ledger payouts & commission configuration)
-- **Profile:** Internal operations specialist ensuring every published stay, curated POI, and (Stage B) rental vendor meets TravelGo's quality, safety, and legal standards.
+- **Profile:** Internal operations specialist ensuring every published stay, curated POI, and (Stage B) rental vendor meets HopStay's quality, safety, and legal standards.
 - **Goals:**
   - Review submitted property drafts (photos, location accuracy, house rules, host payout readiness) and approve or reject with structured, actionable feedback.
   - Resolve traveller-host cancellation or refund edge cases using masked, case-scoped booking and payment timelines.
-  - Maintain TravelGo's internal curated location catalog (cities, beaches, landmarks, neighbourhoods) so `InternalLocationProvider` and *Ask Me* stay accurate without Google Places API costs.
+  - Maintain HopStay's internal curated location catalog (cities, beaches, landmarks, neighbourhoods) so `InternalLocationProvider` and *Ask Me* stay accurate without Google Places API costs.
 - **Frustrations / Constraints:**
   - Fragmented tools lacking audit trails.
   - Risk of accidental exposure of sensitive bank/tax documents without masking and role scoping.

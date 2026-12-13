@@ -42,9 +42,9 @@ cloud:
     region:
       static: ${AWS_REGION:ap-south-1}
     s3:
-      bucket-photos: ${AWS_S3_BUCKET_PHOTOS:travellgo-property-photos}
-      bucket-kyc: ${AWS_S3_BUCKET_KYC:travellgo-kyc-documents}
-      bucket-reviews: ${AWS_S3_BUCKET_REVIEWS:travellgo-reviews}
+      bucket-photos: ${AWS_S3_BUCKET_PHOTOS:hopstay-property-photos}
+      bucket-kyc: ${AWS_S3_BUCKET_KYC:hopstay-kyc-documents}
+      bucket-reviews: ${AWS_S3_BUCKET_REVIEWS:hopstay-reviews}
 
 security:
   jwt:

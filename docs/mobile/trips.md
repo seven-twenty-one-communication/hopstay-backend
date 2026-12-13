@@ -6,7 +6,10 @@
 ---
 
 ## 1. Screen Purpose
-Provide travellers a reliable single hub to manage every confirmed, pending, completed, and cancelled TravelGo booking — with offline-accessible check-in passes, host contact actions, GST tax invoices, and a transparent self-serve cancellation & refund flow.
+Provide travellers a reliable single hub to manage every confirmed, pending, completed, and cancelled HopStay booking — with offline-accessible check-in passes, host contact actions, GST tax invoices, and a transparent self-serve cancellation & refund flow.
+
+### Current React Native build behavior
+The current Trips tab fetches the signed-in traveller’s booking summaries and separates upcoming trips from past/cancelled trips. It does not expose booking details, offline passes, invoices, or cancellation actions because those flows are not implemented in this mobile build. Pending-payment records are explicitly labelled as unconfirmed.
 
 ## 2. Target User
 - Signed-in travellers preparing for an upcoming check-in, currently staying at a property, reviewing past trips, or needing to cancel/modify a booking.
@@ -15,7 +18,7 @@ Provide travellers a reliable single hub to manage every confirmed, pending, com
 ## 3. Entry Points
 - Tapping **Tab 4 (`Trips`)** in the bottom navigation bar.
 - Tapping `View Trip Details` on the **Booking Confirmed** screen.
-- Deep link `travellgo://trips` or push notification `travellgo://trips/{bookingId}`.
+- Deep link `hopstay://trips` or push notification `hopstay://trips/{bookingId}`.
 
 ## 4. Layout & Visual Hierarchy
 

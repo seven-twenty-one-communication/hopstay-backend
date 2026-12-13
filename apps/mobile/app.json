@@ -1,20 +1,20 @@
 {
   "expo": {
-    "name": "Indian Travelgo",
-    "slug": "indian-travelgo",
+    "name": "Hopstay",
+    "slug": "indian-hopstay",
     "version": "1.0.0",
-    "scheme": "indiantravelgo",
+    "scheme": "indianhopstay",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "bundleIdentifier": "com.travellgo.app",
+      "bundleIdentifier": "com.hopstay.app",
       "supportsTablet": true
     },
     "android": {
-      "package": "com.travellgo.app",
+      "package": "com.hopstay.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#FBF9F6",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

@@ -1,6 +1,6 @@
 # Location & Spatial Architecture: Zero Google Places API Cost Blueprint
 
-**Platform**: Indian Travelgo  
+**Platform**: HopStay  
 **Document Reference**: `ARCH-LOC-002`  
 **Revision**: `2.4.0`  
 **Status**: `APPROVED / PRODUCTION-READY`  
@@ -23,7 +23,7 @@ In traditional travel and mobility platforms, location discovery relies heavily 
 | **Geocoding API** | $5.00 | Lat/Lng lookup from user address | 50,000 calls | $250.00 | ₹21,000 |
 | **TOTAL MONTHLY DRAIN** | — | — | — | **$18,200.00** | **₹15,28,800 / mo** |
 
-**Indian Travelgo Solution**:
+**HopStay Solution**:
 By building our own Indian Geospatial Database on **PostgreSQL 16 + PostGIS 3.4**, powered by trigram (`pg_trgm`) text matching and spatial GIST indexing, we eliminate **100% of Google Places API calls**.
 
 * **Places Autocomplete**: Replaced by PostGIS trigram similarity search on `loc_destinations`, `loc_cities`, and `loc_attractions`.
@@ -74,7 +74,7 @@ classDiagram
 ### 2.1 Interface Definition & Conditional Spring Boot Wiring
 
 ```java
-package com.indiantravelgo.module.location.domain.provider;
+package com.indianhopstay.module.location.domain.provider;
 
 import java.util.List;
 
@@ -87,16 +87,16 @@ public interface LocationProvider {
 ```
 
 ```java
-package com.indiantravelgo.module.location.infrastructure.provider;
+package com.indianhopstay.module.location.infrastructure.provider;
 
-import com.indiantravelgo.module.location.domain.provider.LocationProvider;
+import com.indianhopstay.module.location.domain.provider.LocationProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-@ConditionalOnProperty(name = "travelgo.location.provider", havingValue = "internal", matchIfMissing = true)
+@ConditionalOnProperty(name = "hopstay.location.provider", havingValue = "internal", matchIfMissing = true)
 public class InternalLocationProvider implements LocationProvider {
 
     private final JdbcClient jdbcClient;
@@ -187,9 +187,9 @@ public class InternalLocationProvider implements LocationProvider {
 ```
 
 ```java
-package com.indiantravelgo.module.location.infrastructure.provider;
+package com.indianhopstay.module.location.infrastructure.provider;
 
-import com.indiantravelgo.module.location.domain.provider.LocationProvider;
+import com.indianhopstay.module.location.domain.provider.LocationProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -201,10 +201,10 @@ import java.util.List;
 /**
  * Inactive Google Places adapter stub. Kept for enterprise extensibility.
  * Enabled ONLY if explicitly toggled in application.yml:
- * travelgo.location.provider = google
+ * hopstay.location.provider = google
  */
 @Service
-@ConditionalOnProperty(name = "travelgo.location.provider", havingValue = "google")
+@ConditionalOnProperty(name = "hopstay.location.provider", havingValue = "google")
 public class GooglePlacesLocationProvider implements LocationProvider {
 
     private static final Logger log = LoggerFactory.getLogger(GooglePlacesLocationProvider.class);
@@ -453,19 +453,19 @@ INSERT INTO loc_cities (id, state_id, name, slug, tier, coordinate) VALUES
 
 -- Destinations
 INSERT INTO loc_destinations (id, city_id, name, slug, destination_type, tagline, description, keywords, coordinate, popularity_rank, cover_image_url) VALUES
-(1, 1, 'Anjuna', 'anjuna', 'BEACH_TOWN', 'Sun, Flea Markets & Trance Sunsets', 'Famous for its vibrant weekly flea market, red laterite cliffs, and iconic beach shacks like Curlies.', 'anjuna beach shacks north goa parties flea market curlies', ST_SetSRID(ST_MakePoint(73.7438, 15.5828), 4326), 1, 'https://cdn.indiantravelgo.com/destinations/anjuna.webp'),
-(2, 1, 'Calangute', 'calangute', 'BEACH_TOWN', 'The Queen of Goan Beaches', 'A bustling beach haven renowned for parasailing, jet-ski adventures, and busy commercial markets.', 'calangute queen of beaches watersports baga north goa nightlife', ST_SetSRID(ST_MakePoint(73.7553, 15.5439), 4326), 2, 'https://cdn.indiantravelgo.com/destinations/calangute.webp'),
-(3, 2, 'Amer & Pink City', 'amer-pink-city', 'HERITAGE_CITY', 'Grand Forts & Royal Rajput Splendor', 'Home to the magnificent Amber Fort, Hawa Mahal, and timeless bazaar lanes serving hot kachoris.', 'amber fort jaipur pink city hawa mahal jal mahal rajasthan royalty', ST_SetSRID(ST_MakePoint(75.8507, 26.9855), 4326), 3, 'https://cdn.indiantravelgo.com/destinations/amer.webp'),
-(4, 3, 'Lake Pichola', 'lake-pichola', 'HERITAGE_CITY', 'City of Lakes & White Marble Palaces', 'Serene boat rides against the backdrop of City Palace and Jag Mandir in royal Udaipur.', 'lake pichola udaipur city palace jag mandir boat ride lake view', ST_SetSRID(ST_MakePoint(73.6800, 24.5760), 4326), 4, 'https://cdn.indiantravelgo.com/destinations/lake-pichola.webp'),
-(5, 4, 'Old Manali', 'old-manali', 'HILL_STATION', 'Deodar Forests & Bohemian Cafes', 'Cobblestone lanes flanked by apple orchards, live acoustic music cafes, and wooden Himalayan homes.', 'old manali hadimba temple cafe culture paragliding himachal snow', ST_SetSRID(ST_MakePoint(77.1818, 32.2532), 4326), 5, 'https://cdn.indiantravelgo.com/destinations/old-manali.webp');
+(1, 1, 'Anjuna', 'anjuna', 'BEACH_TOWN', 'Sun, Flea Markets & Trance Sunsets', 'Famous for its vibrant weekly flea market, red laterite cliffs, and iconic beach shacks like Curlies.', 'anjuna beach shacks north goa parties flea market curlies', ST_SetSRID(ST_MakePoint(73.7438, 15.5828), 4326), 1, 'https://cdn.indianhopstay.com/destinations/anjuna.webp'),
+(2, 1, 'Calangute', 'calangute', 'BEACH_TOWN', 'The Queen of Goan Beaches', 'A bustling beach haven renowned for parasailing, jet-ski adventures, and busy commercial markets.', 'calangute queen of beaches watersports baga north goa nightlife', ST_SetSRID(ST_MakePoint(73.7553, 15.5439), 4326), 2, 'https://cdn.indianhopstay.com/destinations/calangute.webp'),
+(3, 2, 'Amer & Pink City', 'amer-pink-city', 'HERITAGE_CITY', 'Grand Forts & Royal Rajput Splendor', 'Home to the magnificent Amber Fort, Hawa Mahal, and timeless bazaar lanes serving hot kachoris.', 'amber fort jaipur pink city hawa mahal jal mahal rajasthan royalty', ST_SetSRID(ST_MakePoint(75.8507, 26.9855), 4326), 3, 'https://cdn.indianhopstay.com/destinations/amer.webp'),
+(4, 3, 'Lake Pichola', 'lake-pichola', 'HERITAGE_CITY', 'City of Lakes & White Marble Palaces', 'Serene boat rides against the backdrop of City Palace and Jag Mandir in royal Udaipur.', 'lake pichola udaipur city palace jag mandir boat ride lake view', ST_SetSRID(ST_MakePoint(73.6800, 24.5760), 4326), 4, 'https://cdn.indianhopstay.com/destinations/lake-pichola.webp'),
+(5, 4, 'Old Manali', 'old-manali', 'HILL_STATION', 'Deodar Forests & Bohemian Cafes', 'Cobblestone lanes flanked by apple orchards, live acoustic music cafes, and wooden Himalayan homes.', 'old manali hadimba temple cafe culture paragliding himachal snow', ST_SetSRID(ST_MakePoint(77.1818, 32.2532), 4326), 5, 'https://cdn.indianhopstay.com/destinations/old-manali.webp');
 
 -- Attractions
 INSERT INTO loc_attractions (id, destination_id, name, slug, category, timings, entry_fee_paise, camera_fee_paise, estimated_duration_minutes, dress_code_notes, coordinate, cover_image_url) VALUES
-(1, 1, 'Chapora Fort', 'chapora-fort', 'FORTS_PALACES', '06:00 AM - 07:00 PM', 0, 0, 90, 'Wear sturdy shoes for the uphill trek.', ST_SetSRID(ST_MakePoint(73.7364, 15.6059), 4326), 'https://cdn.indiantravelgo.com/attractions/chapora.webp'),
-(2, 3, 'Amber Fort', 'amber-fort', 'FORTS_PALACES', '08:00 AM - 05:30 PM', 10000, 5000, 180, 'Modest attire recommended. Carry umbrella in summer.', ST_SetSRID(ST_MakePoint(75.8513, 26.9855), 4326), 'https://cdn.indiantravelgo.com/attractions/amber.webp'),
-(3, 3, 'Hawa Mahal', 'hawa-mahal', 'FORTS_PALACES', '09:00 AM - 04:30 PM', 5000, 0, 60, 'None', ST_SetSRID(ST_MakePoint(75.8267, 26.9239), 4326), 'https://cdn.indiantravelgo.com/attractions/hawa-mahal.webp'),
-(4, 4, 'Udaipur City Palace', 'city-palace-udaipur', 'FORTS_PALACES', '09:30 AM - 05:30 PM', 30000, 10000, 150, 'Comfortable walking footwear required inside museum.', ST_SetSRID(ST_MakePoint(73.6835, 24.5764), 4326), 'https://cdn.indiantravelgo.com/attractions/city-palace.webp'),
-(5, 5, 'Hadimba Devi Temple', 'hadimba-temple', 'TEMPLE', '08:00 AM - 06:00 PM', 0, 0, 45, 'Remove footwear outside temple sanctum.', ST_SetSRID(ST_MakePoint(77.1706, 32.2483), 4326), 'https://cdn.indiantravelgo.com/attractions/hadimba.webp');
+(1, 1, 'Chapora Fort', 'chapora-fort', 'FORTS_PALACES', '06:00 AM - 07:00 PM', 0, 0, 90, 'Wear sturdy shoes for the uphill trek.', ST_SetSRID(ST_MakePoint(73.7364, 15.6059), 4326), 'https://cdn.indianhopstay.com/attractions/chapora.webp'),
+(2, 3, 'Amber Fort', 'amber-fort', 'FORTS_PALACES', '08:00 AM - 05:30 PM', 10000, 5000, 180, 'Modest attire recommended. Carry umbrella in summer.', ST_SetSRID(ST_MakePoint(75.8513, 26.9855), 4326), 'https://cdn.indianhopstay.com/attractions/amber.webp'),
+(3, 3, 'Hawa Mahal', 'hawa-mahal', 'FORTS_PALACES', '09:00 AM - 04:30 PM', 5000, 0, 60, 'None', ST_SetSRID(ST_MakePoint(75.8267, 26.9239), 4326), 'https://cdn.indianhopstay.com/attractions/hawa-mahal.webp'),
+(4, 4, 'Udaipur City Palace', 'city-palace-udaipur', 'FORTS_PALACES', '09:30 AM - 05:30 PM', 30000, 10000, 150, 'Comfortable walking footwear required inside museum.', ST_SetSRID(ST_MakePoint(73.6835, 24.5764), 4326), 'https://cdn.indianhopstay.com/attractions/city-palace.webp'),
+(5, 5, 'Hadimba Devi Temple', 'hadimba-temple', 'TEMPLE', '08:00 AM - 06:00 PM', 0, 0, 45, 'Remove footwear outside temple sanctum.', ST_SetSRID(ST_MakePoint(77.1706, 32.2483), 4326), 'https://cdn.indianhopstay.com/attractions/hadimba.webp');
 
 -- Rental Hubs (Scooty / Car Points)
 INSERT INTO loc_rental_hubs (id, destination_id, name, landmark, hub_type, coordinate, operating_hours) VALUES

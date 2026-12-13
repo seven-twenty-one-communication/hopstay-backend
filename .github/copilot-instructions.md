@@ -1,6 +1,6 @@
-# GitHub Copilot Repository Instructions — Indian Travelgo (TravelGo)
+# GitHub Copilot Repository Instructions — HopStay (HopStay)
 
-**Product:** TravelGo (*Indian Travelgo*) — India-focused travel discovery, verified accommodation booking, and local commercial rental marketplace.  
+**Product:** HopStay (*HopStay*) — India-focused travel discovery, verified accommodation booking, and local commercial rental marketplace.  
 **Tagline:** *Stay. Explore. Ride. Discover.*  
 **Workspace:** Monorepo (`apps/web`, `apps/mobile`, `packages/design-tokens`, `backend/`, `docs/`).
 
@@ -15,8 +15,8 @@ Before designing, modifying, or generating code for any feature, read the govern
 - Architecture & APIs: `docs/01_architecture/`, `docs/03_api/`
 - Coding Standards: `docs/CODING-STANDARDS.md`
 
-### 2. Follow the Approved TravelGo Design System
-Always adhere to the approved TravelGo colour palette and design tokens:
+### 2. Follow the Approved HopStay Design System
+Always adhere to the approved HopStay colour palette and design tokens:
 - **Primary Orange:** `#F36B45` (Accessible text link shade `#C74723`)
 - **Deep Navy:** `#172B3A`
 - **Warm Cream:** `#F7F4EF`
@@ -31,7 +31,7 @@ Always adhere to the approved TravelGo colour palette and design tokens:
 
 ### 4. Build & Reuse Shared UI Components
 - Do not duplicate buttons, inputs, cards, modals, price tags, or skeletons inline across screens.
-- Build and reuse canonical UI primitives in `apps/web/src/components/ui/` and `apps/mobile/src/components/ui/`, backed by `@travellgo/design-tokens`.
+- Build and reuse canonical UI primitives in `apps/web/src/components/ui/` and `apps/mobile/src/components/ui/`, backed by `@hopstay/design-tokens`.
 
 ### 5. Enforce Strict TypeScript
 - TypeScript strict mode (`strict: true`) is mandatory across `apps/web`, `apps/mobile`, and `packages/design-tokens`.
@@ -55,10 +55,10 @@ Every data-driven screen or component MUST explicitly handle all four states:
 
 ### 9. Never Fabricate Inventory, Prices, Availability, Ratings, or Booking Confirmations
 - Never invent room/vehicle availability, nightly/daily tariffs, taxes, ratings, or booking statuses on the client or inside **Ask Me** AI prompts/UI.
-- **Ask Me** must stay grounded in TravelGo backend data, ask clarifying questions when needed, and clearly distinguish verified TravelGo inventory from general AI itinerary suggestions.
+- **Ask Me** must stay grounded in HopStay backend data, ask clarifying questions when needed, and clearly distinguish verified HopStay inventory from general AI itinerary suggestions.
 
 ### 10. Follow Proposed API Contracts Only After Backend Agreement
-- Treat contracts marked *"Proposed API Contract (Not Yet Implemented)"* as specs—do not call unimplemented routes assuming they exist in production, and do not invent ad-hoc endpoint shapes without aligning with `backend/` (`com.travellgo.*`) and `docs/03_api/`.
+- Treat contracts marked *"Proposed API Contract (Not Yet Implemented)"* as specs—do not call unimplemented routes assuming they exist in production, and do not invent ad-hoc endpoint shapes without aligning with `backend/` (`com.hopstay.*`) and `docs/03_api/`.
 - All monetary values on backend wire/DTOs use integer **paise** (`1 INR = 100 paise`); format for display using `en-IN` INR (`₹`) with `tabular-nums`.
 
 ### 11. No Unnecessary Third-Party Dependencies
@@ -66,7 +66,7 @@ Every data-driven screen or component MUST explicitly handle all four states:
 
 ### 12. Zero Paid Google Places Search in MVP
 - **STRICTLY PROHIBITED in MVP:** Calling Google Places Autocomplete, Nearby Search, or Place Details APIs.
-- Use TravelGo's internal curated destination database (`pg_trgm` + PostGIS) for search/autocomplete and free display tiles (Web) or display-only Google Maps SDK (Mobile) populated with TravelGo coordinates.
+- Use HopStay's internal curated destination database (`pg_trgm` + PostGIS) for search/autocomplete and free display tiles (Web) or display-only Google Maps SDK (Mobile) populated with HopStay coordinates.
 
 ### 13. Cross-Platform Parity & Domain Rules
 - Maintain feature and business-rule parity between `apps/mobile` and `apps/web`:

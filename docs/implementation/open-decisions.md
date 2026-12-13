@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — Open Decisions & Resolution Register
+# HopStay (HopStay) — Open Decisions & Resolution Register
 
 **Document Status:** Active Decision Log (Requires Founder / Product / Legal / Finance Sign-Off)  
 **Last Updated:** December 1, 2026  
@@ -25,14 +25,14 @@
 ## Detailed Decision Records
 
 ### OD-01: Final Accommodation Commission Percentage
-- **Context:** Accommodation is TravelGo's primary revenue stream. Historical architecture docs and `00_PRODUCT_AND_MVP.md` proposed an **8%** accommodation take rate.
+- **Context:** Accommodation is HopStay's primary revenue stream. Historical architecture docs and `00_PRODUCT_AND_MVP.md` proposed an **8%** accommodation take rate.
 - **Open Question:** Should launch accommodation commission be fixed at 8%, tiered by property type (e.g., homestay vs luxury villa), or launched with an introductory early-host rate? Also clarify whether commission applies to base tariff only or base + cleaning/extra-guest fees, and how GST on platform commission is displayed to hosts.
 - **Engineering Guardrail:** Regardless of the chosen percentage, the backend MUST read `commission_bps` from an admin-configurable policy table and snapshot the rate onto every booking at creation time.
 
 ---
 
 ### OD-02: Colour Palette Migration in `packages/design-tokens`
-- **Context:** The approved TravelGo brand & UI/UX palette is:
+- **Context:** The approved HopStay brand & UI/UX palette is:
   - Primary Orange: `#F36B45`
   - Deep Navy: `#172B3A`
   - Warm Cream: `#F7F4EF`
@@ -66,7 +66,7 @@
 ---
 
 ### OD-06: Map Tile Provider & Native SDK Cost Governance at Scale
-- **Context:** TravelGo strictly prohibits paid Google Places Search APIs (`Autocomplete`, `Details`, `Nearby Search`, `Geocoding`, `Directions`).
+- **Context:** HopStay strictly prohibits paid Google Places Search APIs (`Autocomplete`, `Details`, `Nearby Search`, `Geocoding`, `Directions`).
 - **Open Question:**
   - **Web (Leaflet):** Select commercial-grade OSM-compatible tile vendor (e.g., MapTiler, Protomaps self-hosted on Cloudflare R2, Stadia Maps, or Thunderforest) — public `tile.openstreetmap.org` servers prohibit production commercial app scraping.
   - **Mobile (Native Google Maps SDK):** Confirm GCP project billing caps, budget alerts, and fallback behaviour if tile quota is approached.

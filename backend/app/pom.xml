@@ -6,20 +6,20 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>com.travellgo</groupId>
-        <artifactId>travellgo-backend</artifactId>
+        <groupId>com.hopstay</groupId>
+        <artifactId>hopstay-backend</artifactId>
         <version>1.0.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>app</artifactId>
     <name>app</name>
-    <description>TravellGo Modular Monolith Application</description>
+    <description>HopStay Modular Monolith Application</description>
 
     <dependencies>
         <!-- Common Kernel Module -->
         <dependency>
-            <groupId>com.travellgo</groupId>
+            <groupId>com.hopstay</groupId>
             <artifactId>common</artifactId>
         </dependency>
 

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@travellgo/design-tokens"],
+  transpilePackages: ["@hopstay/design-tokens"],
   turbopack: {
     rules: {
       "*.css": {

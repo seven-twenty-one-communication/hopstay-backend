@@ -1,4 +1,4 @@
-# TravelGo Responsive Guidelines
+# HopStay Responsive Guidelines
 
 **Platforms:** Mobile Native (`apps/mobile` — iOS & Android) · Responsive Web (`apps/web` — Next.js App Router + Tailwind CSS)
 

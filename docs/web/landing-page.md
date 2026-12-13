@@ -6,17 +6,17 @@
 
 ## 1. Screen Purpose
 
-Serve as Indian Travelgo's high-trust public front door (`/`) that introduces the platform value proposition (*"Stay. Explore. Ride. Discover. All in One Place."*), immediately allows travellers to search Indian destinations and dates, showcases curated verified stays and destinations, previews the grounded **Ask Me** planner, and provides distinct entry points for Accommodation Partners and Local Service Vendors.
+Serve as HopStay's high-trust public front door (`/`) that introduces the platform value proposition (*"Stay. Explore. Ride. Discover. All in One Place."*), immediately allows travellers to search Indian destinations and dates, showcases curated verified stays and destinations, previews the grounded **Ask Me** planner, and provides distinct entry points for Accommodation Partners and Local Service Vendors.
 
 ## 2. Target User
 
 - First-time Indian and inbound leisure travellers comparing stays across Goa, Rajasthan, Himachal Pradesh, and Madhya Pradesh.
 - Returning guests jumping directly into search or saved trips.
-- Prospective Accommodation Partners (homestays, villas, boutique hotels) and Local Service Vendors (scooter/bike/car operators) evaluating TravelGo.
+- Prospective Accommodation Partners (homestays, villas, boutique hotels) and Local Service Vendors (scooter/bike/car operators) evaluating HopStay.
 
 ## 3. Entry Points
 
-- Direct visit to `https://travellgo.com/` or brand logo click.
+- Direct visit to `https://hopstay.com/` or brand logo click.
 - Organic search / marketing campaign / referral links.
 - Switching from Partner/Vendor portal back to public storefront.
 
@@ -33,7 +33,7 @@ Warm editorial flow alternating **Warm Cream (`#F7F4EF`)** and **White (`#FFFFFF
 3. **Trust & Value Strip (`#FFFFFF`):** 3 concise pillars — *Verified Indian Stays*, *Instant INR (`₹`) Pricing Transparency*, *No Mandatory KYC to Browse or Register*.
 4. **Featured Destinations Grid:** 5-card editorial mosaic (`Goa`, `Udaipur`, `Manali`, `Jaipur`, `Indore`) showing curated stay counts and starting `₹` rates *(Illustrative)*.
 5. **Handpicked Verified Stays Row:** 4-column desktop (`1`–`2` mobile/tablet) horizontal/grid showcase of real-record stays with `4:3` image carousel, heart wishlist toggle, rating, and nightly `₹` tariff.
-6. **Grounded "Ask Me" Showcase (`#172B3A` Deep Navy Scapia-inspired band):** Interactive prompt preview (`"Plan a 4-day Goa stay near Baga under ₹5,000/night"`), showing how Ask Me combines verified TravelGo stays with curated itineraries, plus `Try Ask Me` CTA (`#F36B45`).
+6. **Grounded "Ask Me" Showcase (`#172B3A` Deep Navy Scapia-inspired band):** Interactive prompt preview (`"Plan a 4-day Goa stay near Baga under ₹5,000/night"`), showing how Ask Me combines verified HopStay stays with curated itineraries, plus `Try Ask Me` CTA (`#F36B45`).
 7. **Local Rentals & Discovery Teaser:** Explains how travellers can discover nearby verified local scooter, bike, and car vendors alongside their stay.
 8. **Dual Supply Callout (`#F7F4EF`):** Two side-by-side cards strictly separating:
    - **Accommodation Partners:** *"Host homestays, villas & boutique hotels"* → `/partner/onboarding` (notes commission structure is transparent and finalizing).
@@ -128,7 +128,7 @@ Warm editorial flow alternating **Warm Cream (`#F7F4EF`)** and **White (`#FFFFFF
 ## 17. Acceptance Criteria
 
 - [ ] Hero search pill submits valid destination, dates, and guest count to `/search` without calling any external Google Places API.
-- [ ] All 5 approved TravelGo colours (`#F36B45`, `#172B3A`, `#F7F4EF`, `#E5E9E8`, `#FFFFFF`) are applied consistently with zero Scapia financial product references.
+- [ ] All 5 approved HopStay colours (`#F36B45`, `#172B3A`, `#F7F4EF`, `#E5E9E8`, `#FFFFFF`) are applied consistently with zero Scapia financial product references.
 - [ ] Partner card and Local Vendor card are visually and textually distinct, with Local Vendor explicitly noting free initial onboarding and `0%` initial commission.
 - [ ] No mandatory Aadhaar/PAN/selfie prompt appears anywhere during public browsing or traveller sign-up.
 - [ ] Mobile viewport (`<768px`) displays the 5 bottom tabs in exact order: `Explore`, `Ask Me`, `Wishlist`, `Trips`, `Profile`.

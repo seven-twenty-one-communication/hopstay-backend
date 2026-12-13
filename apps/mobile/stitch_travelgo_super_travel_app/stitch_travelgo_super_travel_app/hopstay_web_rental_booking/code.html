@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hopstay Web — Rental Booking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#A6331B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C84B31',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#2C694E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEECB',
+        'light-on-secondary-container': '#316E52',
+        'light-tertiary': '#00647D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007F9D',
+        'light-on-tertiary-container': '#FAFDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FDDBD4',
+        'light-on-surface-variant': '#58413C',
+        'light-outline': '#8C716B',
+        'light-outline-variant': '#E0BFB9',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB4A4',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640D00',
+        'dark-primary-container': '#C84B31',
+        'dark-on-primary-container': '#FFFBFF',
+        'dark-secondary': '#95D4B3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#12533A',
+        'dark-on-secondary-container': '#87C6A5',
+        'dark-tertiary': '#77D2F3',
+        'dark-on-tertiary': '#003544',
+        'dark-tertiary-container': '#007F9D',
+        'dark-on-tertiary-container': '#FAFDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#58413C',
+        'dark-on-surface-variant': '#E0BFB9',
+        'dark-outline': '#A78A84',
+        'dark-outline-variant': '#58413C',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#AA361E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700&amp;family=Reddit+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-light-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Web Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <a href="../home-discovery-web/TravelGoWebHome.html" aria-label="Back to discovery" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+          </a>
+          <a href="../home-discovery-web/TravelGoWebHome.html" class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            </span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Hopstay</span>
+          </a>
+        </div>
+
+        <nav aria-label="Global actions" class="flex items-center gap-4 shrink-0">
+          <a href="../home-discovery-web/TravelGoWebHome.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Stays</a>
+          <a href="../trips-saved-web/HopstayWebTrips.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Trips</a>
+          <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="../ai-ask-me-web/HopstayWebAskAI.html" class="inline-flex items-center justify-center gap-2 h-10 rounded-full bg-light-tertiary px-4 text-light-on-tertiary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-tertiary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Ask Me</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Focused Rental Flow -->
+    <main class="max-w-6xl w-full mx-auto px-8 py-8 flex flex-col gap-8">
+
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Book a nearby scooty or car</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Standalone vehicle rental—no stay booking required.</p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 rounded-full bg-light-surface-container-low p-1 border border-light-outline-variant">
+          <button type="button" data-vehicle="scooty" class="web-veh-tab inline-flex items-center gap-2 rounded-full bg-light-secondary px-4 py-2 text-light-on-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">two_wheeler</span>
+            <span data-design-text-token="label-lg">Scooties</span>
+          </button>
+          <button type="button" data-vehicle="car" class="web-veh-tab inline-flex items-center gap-2 rounded-full px-4 py-2 text-light-on-surface-variant font-label text-label-lg hover:text-light-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">directions_car</span>
+            <span data-design-text-token="label-lg">Cars</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column: Vehicle Details & Pickup -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <section id="web-veh-scooty" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+            <div class="aspect-[4/3] w-full bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHlTlao7U3oLOhnm3xJm6XJ-CWCahOnnsi6qbmv2Bu6MVVcXo0vh6DJW-R_SJ7oVjUB2zUqGVJkEkQtZfKzXFnuadWGGXIhqjpCxQf6NCo-mqsk7QXAINjtUz1y_WbrVHTkChBY4SigfxVDr2k4m4Qlxe4cwab_xP5FAREqPxdF1O1S0bz4Q6FM0pB2WugwAXI2BaeqoVuCRJNFPF7RyVwIWsOfry61fu0_J5wRg_PoaobL4mV5Q33_HYC-Pgk" alt="Honda Activa 6G parked on sunlit coastal lane" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">250m from Assagao stays</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface mt-1">Honda Activa 6G</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2 ISI helmets included · Automatic transmission · Full tank at pickup · Zero security deposit</p>
+            </div>
+          </section>
+
+          <section id="web-veh-car" hidden class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+            <div class="aspect-[4/3] w-full bg-light-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCS99gkNOhIXXQg1OUEFgJ5ESVeZRaR-3i2FXuZKx9QGlHtx7JSarmNorI1ovlaOrljWE4EAm7EgHfWs8B71ZeI8PqjKN7dlzvEjnwIh_uxeraYpF0a2vuaKZW1grMl6NtgZ3C9C9gb1TUjsUyz-jLVEnuD0KPmQTw1afWH1yzWAsk4LOE1YpULci-SFCZYlTyJWJ9QMPSOgOtdDQpvXg_l_WOxkE9jQQZofxexLOlKLm8I7N2IFmSw6g" alt="Compact silver hill SUV" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="inline-flex w-fit items-center rounded-full bg-light-secondary-container px-3 py-0.5 font-label text-label-md text-light-on-secondary-container">600m from Madikeri hub</span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface mt-1">Compact Hill SUV</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">5 seats · Automatic transmission · Unlimited kilometers · Roadside assistance included</p>
+            </div>
+          </section>
+
+          <!-- AI License & Route Tip -->
+          <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[22px] text-light-tertiary shrink-0 mt-0.5" aria-hidden="true">auto_awesome</span>
+            <div class="flex flex-col gap-1">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Hopstay AI Pickup Guide</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Show your DigiLocker driving license at the Assagao Main Lane Hub to unlock in under 2 minutes. Two clean helmets are stored under the seat.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Standalone Rental Summary -->
+        <aside class="lg:col-span-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5 sticky top-24">
+          <div class="flex items-baseline justify-between gap-2">
+            <p id="web-veh-rate" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">
+              ₹499 <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">/ day</span>
+            </p>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Instant pickup</span>
+          </div>
+
+          <div class="grid grid-cols-2 rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+            <div class="p-3 border-r border-b border-light-outline-variant">
+              <span data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface-variant">Pickup</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">12 Dec, 09:00</span>
+            </div>
+            <div class="p-3 border-b border-light-outline-variant">
+              <span data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface-variant">Drop-off</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">14 Dec, 18:00</span>
+            </div>
+            <div class="col-span-2 p-3">
+              <span data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface-variant">Pickup hub</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Assagao Main Lane Hub (250m)</span>
+            </div>
+          </div>
+
+          <a href="../checkout-web/HopstayWebCheckout.html?mode=ride" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" id="web-veh-cta" class="w-full inline-flex items-center justify-center rounded-full bg-light-secondary px-6 py-3.5 text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+            <span data-design-text-token="label-lg">Confirm scooty booking</span>
+          </a>
+
+          <div class="flex flex-col gap-2 pt-3 border-t border-light-outline-variant">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2 days rental</span>
+              <span id="web-veh-subtotal" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹998</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Helmets &amp; roadside cover</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">Included</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Total</span>
+              <span id="web-veh-total" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹998</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-8 py-6 flex flex-wrap items-center justify-between gap-4">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hopstay · Stays, nearby scooties &amp; cars, and AI trip planning</p>
+        <div class="flex items-center gap-6">
+          <a href="../home-discovery-web/TravelGoWebHome.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Explore Stays</a>
+          <a href="../stay-detail-web/HopstayWebStayDetail.html" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Stay Detail</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.web-veh-tab');
+      const scootySec = document.getElementById('web-veh-scooty');
+      const carSec = document.getElementById('web-veh-car');
+      const rate = document.getElementById('web-veh-rate');
+      const subtotal = document.getElementById('web-veh-subtotal');
+      const total = document.getElementById('web-veh-total');
+      const cta = document.getElementById('web-veh-cta');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const v = tab.getAttribute('data-vehicle');
+          tabs.forEach(function (t) {
+            const active = t === tab;
+            t.classList.toggle('bg-light-secondary', active);
+            t.classList.toggle('text-light-on-secondary', active);
+            t.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          if (v === 'car') {
+            scootySec.setAttribute('hidden', '');
+            carSec.removeAttribute('hidden');
+            rate.innerHTML = '₹1,850 <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">/ day</span>';
+            subtotal.textContent = '₹3,700';
+            total.textContent = '₹3,700';
+            cta.querySelector('span').textContent = 'Confirm car booking';
+          } else {
+            carSec.setAttribute('hidden', '');
+            scootySec.removeAttribute('hidden');
+            rate.innerHTML = '₹499 <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">/ day</span>';
+            subtotal.textContent = '₹998';
+            total.textContent = '₹998';
+            cta.querySelector('span').textContent = 'Confirm scooty booking';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

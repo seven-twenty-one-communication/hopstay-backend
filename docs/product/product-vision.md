@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — Product Vision
+# HopStay (HopStay) — Product Vision
 
 **Document Status:** Approved Product Baseline  
 **Last Updated:** December 1, 2026  
@@ -8,7 +8,7 @@
 
 ## 1. Vision Statement
 
-**Indian Travelgo (TravelGo)** is an India-first travel discovery, accommodation booking, and local mobility marketplace built to take travellers seamlessly from destination inspiration to a verified stay, trusted local rides, and grounded trip planning — all inside one cohesive, transparent platform.
+**HopStay (HopStay)** is an India-first travel discovery, accommodation booking, and local mobility marketplace built to take travellers seamlessly from destination inspiration to a verified stay, trusted local rides, and grounded trip planning — all inside one cohesive, transparent platform.
 
 > **Tagline:** *Stay. Explore. Ride. Discover. All in One Place.*
 
@@ -28,11 +28,11 @@ Travellers exploring Indian leisure and heritage destinations (such as Goa, Jaip
 
 ## 3. Strategic Pillars
 
-| Pillar | Core Commitment | How TravelGo Delivers |
+| Pillar | Core Commitment | How HopStay Delivers |
 |---|---|---|
 | **1. Verified Stays First** | Accommodation is the core revenue engine and primary launch wedge. | Curated Indian stay categories (villas, homestays, heritage havelis, boutique resorts, hostels), server-verified availability, atomic concurrency locking, transparent INR (`₹`) pricing with GST breakdown, and backend-confirmed Digital Travel Passes. |
 | **2. Zero-Cost Internal Location Intelligence** | Own our Indian geography rather than renting it per keystroke. | PostgreSQL + PostGIS + `pg_trgm` curated destination, landmark, beach, monument, and listing database. **Zero paid Google Places Search APIs in MVP**; maps are display-only (Leaflet on Web, native Google Maps SDK display bindings on Mobile). |
-| **3. Grounded "Ask Me" AI Concierge** | AI that assists without inventing facts. | *Ask Me* resolves user intent against TravelGo's own backend catalog, returns structured renderable cards linking to canonical TravelGo records, asks clarifying questions when needed, and explicitly separates verified platform inventory from curated/AI suggestions. |
+| **3. Grounded "Ask Me" AI Concierge** | AI that assists without inventing facts. | *Ask Me* resolves user intent against HopStay's own backend catalog, returns structured renderable cards linking to canonical HopStay records, asks clarifying questions when needed, and explicitly separates verified platform inventory from curated/AI suggestions. |
 | **4. Compliant Local Mobility Ecosystem** | Safe, documented local rentals integrated into the trip journey. | Dedicated onboarding for local rental vendors (scooters, bikes, cars, local transport) separated from accommodation partners, prioritizing legal commercial compliance (yellow-on-black plates where applicable) and OTP/photo handover transparency. |
 | **5. Frictionless Indian Traveller Onboarding** | Trust without unnecessary friction. | Ordinary travellers register and book via lightweight Email/Phone OTP — **no mandatory Aadhaar, PAN, selfie, or identity-document KYC for ordinary traveller registration**. |
 
@@ -40,11 +40,11 @@ Travellers exploring Indian leisure and heritage destinations (such as Goa, Jaip
 
 ## 4. Visual Identity & Experience Direction
 
-TravelGo combines **Airbnb's marketplace usability** with **Scapia's premium mobile-first visual polish** while preserving TravelGo's distinct Indian hospitality identity:
+HopStay combines **Airbnb's marketplace usability** with **Scapia's premium mobile-first visual polish** while preserving HopStay's distinct Indian hospitality identity:
 
 - **Airbnb Reference (Marketplace Usability):** Collapsing search pill, horizontal category rails, crisp listing cards with rating/price hierarchy, split list-and-map exploration, structured property detail galleries, transparent price breakdowns, Wishlists, and Trips management.
-- **Scapia Reference (Mobile-First Polish Only):** Refined typography, generous breathing room, smooth micro-interactions, clean loading skeletons, and tactile Digital Travel Passes inside Trips. **Strictly UI/UX polish only — TravelGo NEVER includes Scapia credit cards, reward coins, or fintech/credit products.**
-- **Approved TravelGo Colour Palette:**
+- **Scapia Reference (Mobile-First Polish Only):** Refined typography, generous breathing room, smooth micro-interactions, clean loading skeletons, and tactile Digital Travel Passes inside Trips. **Strictly UI/UX polish only — HopStay NEVER includes Scapia credit cards, reward coins, or fintech/credit products.**
+- **Approved HopStay Colour Palette:**
   - Primary Orange: `#F36B45`
   - Deep Navy: `#172B3A`
   - Warm Cream: `#F7F4EF`
@@ -62,7 +62,7 @@ TravelGo combines **Airbnb's marketplace usability** with **Scapia's premium mob
 
 ## 5. Target Geography & Illustrative Launch Corridors
 
-TravelGo's database schema is national-capable across all Indian states and union territories (`loc_` PostGIS schema). Launch rollout prioritizes high-intent leisure and weekend corridors *(subject to final supply selection in [Open Decisions](../implementation/open-decisions.md))*:
+HopStay's database schema is national-capable across all Indian states and union territories (`loc_` PostGIS schema). Launch rollout prioritizes high-intent leisure and weekend corridors *(subject to final supply selection in [Open Decisions](../implementation/open-decisions.md))*:
 
 - **Coastal & Leisure (Illustrative):** North & South Goa (Calangute, Anjuna, Palolem)
 - **Heritage & Royal Circuits (Illustrative):** Jaipur & Udaipur, Rajasthan

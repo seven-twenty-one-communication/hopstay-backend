@@ -1,0 +1,28 @@
+{
+  "name": "indian-hopstay",
+  "private": true,
+  "engines": {
+    "node": "^24.3.0"
+  },
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.9"
+    }
+  },
+  "workspaces": [
+    "apps/web",
+    "apps/mobile",
+    "packages/design-tokens"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @hopstay/web",
+    "build:web": "npm run build --workspace @hopstay/web",
+    "lint:web": "npm run lint --workspace @hopstay/web",
+    "typecheck:web": "npm run typecheck --workspace @hopstay/web",
+    "start:mobile": "npm run start --workspace @hopstay/mobile",
+    "typecheck:mobile": "npm run typecheck --workspace @hopstay/mobile",
+    "bundle:mobile": "npm run bundle --workspace @hopstay/mobile",
+    "validate": "npm run lint:web && npm run typecheck:web && npm run typecheck:mobile && npm run build:web",
+    "test:backend": "mvn -B -f backend/pom.xml test"
+  }
+}

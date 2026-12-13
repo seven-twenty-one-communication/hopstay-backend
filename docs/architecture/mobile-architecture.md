@@ -1,4 +1,4 @@
-# Indian Travelgo — Mobile Architecture (React Native + Expo)
+# HopStay — Mobile Architecture (React Native + Expo)
 
 **Document Status:** Architecture & API Handoff Baseline  
 **Target Workspace:** `apps/mobile` (`React Native 0.88.1`, `Expo ~58.0.26`, `React 19.3.0`, `TypeScript`)  
@@ -46,7 +46,7 @@ apps/mobile/src/
 │   ├── vendors/          # Local scooter/bike/car vendor browse & details
 │   ├── onboarding/       # Separate PartnerWizard & LocalVendorWizard flows
 │   └── profile/          # Profile edit, notifications settings, consent toggles
-├── components/           # Shared TravelGo UI primitives (Button, Card, Skeleton, Badge, BottomSheet)
+├── components/           # Shared HopStay UI primitives (Button, Card, Skeleton, Badge, BottomSheet)
 ├── services/             # ApiClient, ImageUpload (S3 presigned), LocationPermission, Push (FCM)
 └── utils/                # INR paise formatter, IST date helpers, validation schemas
 ```
@@ -60,9 +60,9 @@ apps/mobile/src/
 | **Maps Rendering** | `react-native-maps` (Google Maps SDK on Android/iOS) | **Unconfigured Requirement** (API keys pending). **Display-only:** render custom `#172B3A` / `#F36B45` price-pill markers and destination bounds; disable POI click-through to Google Places; zero Places/Directions/Geocoding API calls. |
 | **Token Storage** | `expo-secure-store` (Keychain on iOS, EncryptedSharedPreferences on Android) | Stores refresh token & session metadata; access JWT kept in memory. |
 | **Media Upload** | `expo-image-picker` + `expo-image-manipulator` (client resize/compress to <= 1600px JPEG/WebP) + direct `PUT` to S3 presigned URL | Optimizes bandwidth on 4G/5G Indian mobile networks during partner/vendor onboarding. |
-| **Push Notifications** | Firebase Cloud Messaging (`@react-native-firebase/messaging` or `expo-notifications` with FCM) | **Unconfigured Requirement.** Deep-links notifications (`travellgo://trips/{bookingId}`) directly to canonical screens. |
+| **Push Notifications** | Firebase Cloud Messaging (`@react-native-firebase/messaging` or `expo-notifications` with FCM) | **Unconfigured Requirement.** Deep-links notifications (`hopstay://trips/{bookingId}`) directly to canonical screens. |
 | **Payment Checkout** | Payment Gateway Native SDK / UPI Intent Launcher | **Unconfigured Requirement.** App receives `orderId` from backend, invokes gateway, then polls `GET /api/v1/bookings/{id}` — never trusts SDK success callback alone. |
-| **Deep Linking** | Universal Links (`https://travellgo.in/stays/{id}`) & Custom Scheme (`travellgo://`) | Handled by React Navigation linking config; supports sharing stays via WhatsApp. |
+| **Deep Linking** | Universal Links (`https://hopstay.in/stays/{id}`) & Custom Scheme (`hopstay://`) | Handled by React Navigation linking config; supports sharing stays via WhatsApp. |
 
 ---
 

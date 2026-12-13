@@ -10,14 +10,14 @@
 
 ## 1. Feature Overview & Separation Rules
 
-Local Service Vendor Onboarding enables verified local operators across India — offering **scooters, motorcycles/bikes, cars, and local transport** (sightseeing cabs, transfers, tempo travellers) — to register their business, verify commercial eligibility, and list their fleet/services on Indian Travelgo.
+Local Service Vendor Onboarding enables verified local operators across India — offering **scooters, motorcycles/bikes, cars, and local transport** (sightseeing cabs, transfers, tempo travellers) — to register their business, verify commercial eligibility, and list their fleet/services on HopStay.
 
 ### Critical Separation, Fee & Regulatory Rules
 1. **Strictly SEPARATE from Accommodation Partner Onboarding:**
    - Local Service Vendor Onboarding (`ROLE_VENDOR`) is a completely distinct workflow from Accommodation Partner Onboarding (`ROLE_HOST` in [Partner Onboarding](partner-onboarding.md)). Even if a single user runs both a homestay and a bike rental counter, the two onboardings, document checks, and operational dashboards remain separate.
 2. **FREE Initial Onboarding & Listing + 0% Initial Commission (Non-Permanent):**
    - Local rental and transport vendors pay **₹0 onboarding fee**, **₹0 listing fee**, and **0% initial platform commission** at launch.
-   - **Explicit Non-Permanence Notice:** UI terms and onboarding agreements MUST clearly disclose that free listing and `0%` commission represent TravelGo's **initial launch policy decision and are NOT a permanent commitment**; TravelGo reserves the right to introduce or revise service fees/commissions in future policy versions with advance vendor notice.
+   - **Explicit Non-Permanence Notice:** UI terms and onboarding agreements MUST clearly disclose that free listing and `0%` commission represent HopStay's **initial launch policy decision and are NOT a permanent commitment**; HopStay reserves the right to introduce or revise service fees/commissions in future policy versions with advance vendor notice.
 3. **Commercial Eligibility & Indian Motor Vehicles Compliance:**
    - **Self-Drive Scooters / Bikes / Cars:** Vendors must submit valid commercial registration details (**yellow-on-black commercial number plates**, *Rent a Motorcycle Scheme 1997* / *Rent a Cab Scheme 1989* permits, valid fitness & commercial insurance where applicable). Private white-plate vehicles are strictly rejected.
    - **Chauffeur-Driven Local Transport:** Must submit valid commercial tourist permit / cab registration and driver/operator compliance info.
@@ -31,7 +31,7 @@ Local Service Vendor Onboarding enables verified local operators across India �
 flowchart TD
     A["Authenticated User taps 'List Scooters, Bikes, Cars or Local Transport' in Profile Tab"] --> B["Dedicated Local Vendor Welcome: Highlight FREE Onboarding/Listing & 0% Initial Commission (Subject to Future Policy Updates)"]
     B --> C["Step 1: Business Profile & Service Categories (Scooters / Bikes / Self-Drive Cars / Local Transport)"]
-    C --> D["Step 2: Pickup Hub & Operating City/Locality (Internal TravelGo PostGIS Pin — Zero Places API)"]
+    C --> D["Step 2: Pickup Hub & Operating City/Locality (Internal HopStay PostGIS Pin — Zero Places API)"]
     D --> E["Step 3: Commercial Operator & Permit Details (Business Name, Trade/Tourism Licence, Commercial Registration Info)"]
     E --> F["Step 4: Initial Fleet / Service Sample & Commercial Vehicle Proof (Yellow-on-Black Plate Photo, RC, Commercial Permit, Insurance)"]
     F --> G{"Client & Server Validation"}
@@ -53,7 +53,7 @@ flowchart TD
 ## 3. Onboarding Steps & Collected Information
 
 1. **Vendor Service Scope:** Multi-select across `Scooters`, `Motorcycles / Bikes`, `Self-Drive Cars`, and `Chauffeur-Driven Local Transport`.
-2. **Pickup Hub Location:** City/locality from TravelGo internal catalog (e.g., *Calangute, North Goa*; *Old Manali*; *Udaipur City Station* — *Illustrative*), operating hours (e.g., `08:00 – 21:00 IST`), and map pin via Leaflet / Native Map SDK.
+2. **Pickup Hub Location:** City/locality from HopStay internal catalog (e.g., *Calangute, North Goa*; *Old Manali*; *Udaipur City Station* — *Illustrative*), operating hours (e.g., `08:00 – 21:00 IST`), and map pin via Leaflet / Native Map SDK.
 3. **Commercial Eligibility & Identity:** Operator legal name, shop/business name, contact phone, and commercial fleet permit / state transport authorization (subject to state-specific legal review).
 4. **Vehicle / Fleet Proof:** For each initial vehicle category/unit: Registration Number, clear photo showing **yellow-on-black commercial number plate**, RC copy, valid Insurance expiry date, PUC/Fitness certificate, daily tariff in INR (`₹`), and refundable security deposit rules.
 5. **Fee Policy Acknowledgement:** Checkbox confirming understanding of **FREE initial onboarding/listing and 0% initial commission (initial launch decision, not permanent)**.
@@ -78,5 +78,5 @@ flowchart TD
 1. Local Service Vendor Onboarding is visually, structurally, and technically separate from Accommodation Partner Onboarding (`partner-onboarding.md`).
 2. Onboarding explicitly states that **initial onboarding/listing is FREE and initial commission is 0%**, while clearly noting this is an initial launch policy and **not a permanent commitment**.
 3. Self-drive listings without verified commercial yellow-on-black plate / permit documentation cannot pass submission or admin approval.
-4. Pickup hub coordinates bind strictly to TravelGo's internal PostGIS location database without Google Places API calls.
+4. Pickup hub coordinates bind strictly to HopStay's internal PostGIS location database without Google Places API calls.
 5. Approved vendors immediately become discoverable in `Local Services` search and `Ask Me` grounded recommendations.

@@ -54,7 +54,7 @@ Enable fast, high-confidence comparison of verified Indian stays (and optional d
 
 - Hovering over a stay card on Desktop highlights its corresponding price pin on the map in Primary Orange (`#F36B45`) and raises `z-index`.
 - Clicking a map price pin opens an inline `MapStayPopupCard` (thumbnail, title, rating, `₹` price, heart toggle) and scrolls/highlights the matching card in the list.
-- Dragging/zooming the map when `Search as I move the map` is enabled debounces (`450ms`) a bounding-box query (`north, south, east, west`) against TravelGo's PostGIS search endpoint.
+- Dragging/zooming the map when `Search as I move the map` is enabled debounces (`450ms`) a bounding-box query (`north, south, east, west`) against HopStay's PostGIS search endpoint.
 - Applying filters inside the Filter Modal shows live matching count on the primary button (`Show 18 stays` in `#F36B45`).
 
 ## 7. Navigation Behaviour

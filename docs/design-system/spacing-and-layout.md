@@ -1,4 +1,4 @@
-# TravelGo Spacing and Layout
+# HopStay Spacing and Layout
 
 **Grid System:** 8pt (`8px` / `8dp`) spatial rhythm with `4px` micro-step for tight icon/badge padding.  
 **Platforms:** Mobile (`apps/mobile`) & Web (`apps/web`)
@@ -35,7 +35,7 @@ Aligned with `packages/design-tokens/src/index.ts` and extended for layout-level
 | `radius.pill` | `9999px` | Search Pill, Category chips, Primary CTA pill buttons, Map price markers. |
 
 ### Elevation & Hairlines
-TravelGo follows Airbnb's **subtle hairline + soft ambient shadow** model—avoiding heavy Android drop shadows.
+HopStay follows Airbnb's **subtle hairline + soft ambient shadow** model—avoiding heavy Android drop shadows.
 - **Resting Card (`elevation.card`):** `1px solid #E5E9E8` + `0 2px 10px rgba(23, 43, 58, 0.05)` (Web) / `shadowOpacity: 0.06, shadowRadius: 8, elevation: 2` (Mobile).
 - **Floating Interactive (`elevation.floating`):** `0 8px 28px rgba(23, 43, 58, 0.12)` (Search Pill, Sticky Desktop Booking Card, Selected Map Pin).
 - **Overlay / Modal (`elevation.overlay`):** `0 16px 48px rgba(23, 43, 58, 0.18)` (Modals, Popovers, Bottom Sheets).

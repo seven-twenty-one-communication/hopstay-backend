@@ -23,7 +23,7 @@ app:
 
 spring:
   application:
-    name: travellgo-monolith
+    name: hopstay-monolith
   profiles:
     active: dev
   threads:
@@ -95,9 +95,9 @@ cloud:
     region:
       static: ap-south-1
     s3:
-      bucket-photos: travellgo-property-photos
-      bucket-kyc: travellgo-kyc-documents
-      bucket-reviews: travellgo-reviews
+      bucket-photos: hopstay-property-photos
+      bucket-kyc: hopstay-kyc-documents
+      bucket-reviews: hopstay-reviews
 
 # JWT Security
 security:

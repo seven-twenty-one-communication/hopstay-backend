@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — Frontend & Backend Parallel Execution Plan
+# HopStay (HopStay) — Frontend & Backend Parallel Execution Plan
 
 **Document Status:** Approved Engineering Coordination Plan  
 **Last Updated:** December 1, 2026  
@@ -13,7 +13,7 @@ To ship Wave 1 (Stay MVP) and Wave 2 (Ask Me + Local Rentals) rapidly across **B
 ```mermaid
 flowchart TB
     C["Contract Freeze (DTOs + OpenAPI + Error Codes)"] --> BE["Track A: Spring Boot Backend\n(Modules + Flyway + Tests)"]
-    C --> DS["Track B: Shared Design Tokens & API Client\n(@travellgo/design-tokens + Typed Fetchers)"]
+    C --> DS["Track B: Shared Design Tokens & API Client\n(@hopstay/design-tokens + Typed Fetchers)"]
     DS --> WEB["Track C: Next.js Web App\n(SSR SEO + Split Map + Portals)"]
     DS --> MOB["Track D: Expo React Native App\n(5-Tab Shell + Native Maps + Pass)"]
     BE --> INT["Integration & E2E Verification Gate"]

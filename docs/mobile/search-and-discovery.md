@@ -1,13 +1,16 @@
 # Search & Discovery Modal Specification
 
 > **Document Scope:** Multi-step interactive search sheet (Destination Autocomplete, Date Range Calendar, Guest & Room Count Selector) launched from Explore or Search Results.  
-> **Zero-Cost Location Guardrail:** Destination autocomplete and nearby suggestions MUST use TravelGo's internal PostgreSQL + `pg_trgm` / PostGIS location database — **zero Google Places Search API calls**.  
+> **Zero-Cost Location Guardrail:** Destination autocomplete and nearby suggestions MUST use HopStay's internal PostgreSQL + `pg_trgm` / PostGIS location database — **zero Google Places Search API calls**.  
 > **Related Docs:** [Explore](./explore-screen.md) · [Search Results](./search-results.md) · [Location Architecture](../01_architecture/LOCATION-AND-MAPS.md)
 
 ---
 
 ## 1. Screen Purpose
 Allow travellers to quickly specify **Where** (Indian destination/locality), **When** (check-in / check-out dates or flexible weekend), and **Who** (adults, children, infants, and rooms) inside a calm, Airbnb-style accordion card flow before viewing matching stays.
+
+### Current React Native build behavior
+Explore opens a bottom sheet with internal destination autocomplete, a selectable calendar, and a guest stepper. Applying a destination filters the existing stays/rides listing queries; selected dates and guest count are carried through stay details into checkout. The current listing API does not provide date-availability filtering or a quote, so search does not claim that a listing is available for those dates; checkout validates the final stay dates and guest limit with the backend reservation request.
 
 ## 2. Target User
 - Travellers with a target destination and travel window (e.g., *"Jaipur, 19–22 Dec, 2 Adults"*).
@@ -26,7 +29,7 @@ Allow travellers to quickly specify **Where** (Indian destination/locality), **W
      - Heading: *"Where in India?"* (`20sp` Bold `#172B3A`).
      - Search input (`48px` height, `#F7F4EF` fill, `#172B3A` text): `"Search city, beach, or hill town"`.
      - Below input while empty: **Recent Searches** chips (e.g., *"North Goa · 14–17 Dec"*) + **Popular Destinations** horizontal tiles (`Goa`, `Jaipur`, `Udaipur`, `Manali`, `Indore` — Illustrative).
-     - While typing: Real-time TravelGo internal DB autocomplete rows with type icon (`City`, `Locality`, `Region`, `Landmark`), e.g., `Candolim, North Goa` · `42 stays`.
+     - While typing: Real-time HopStay internal DB autocomplete rows with type icon (`City`, `Locality`, `Region`, `Landmark`), e.g., `Candolim, North Goa` · `42 stays`.
   2. **Card 2 — When? (Collapsed summary pill `"Add dates"` until tapped or destination selected):**
      - Vertical scrollable month calendar (`December 2026`, `January 2027`, etc.) with Indian weekend & holiday hints.
      - Active check-in / check-out circles in `#F36B45` (White text), in-between range band in `#F36B45` at `12%` opacity.
@@ -43,14 +46,14 @@ Allow travellers to quickly specify **Where** (Indian destination/locality), **W
 
 ## 5. Components
 - `AccordionSearchCard` — Smooth layout-animated expandable/collapsible card.
-- `InternalLocationAutocompleteInput` — Debounced (`250ms`) text input hitting TravelGo PostGIS/`pg_trgm` endpoint.
+- `InternalLocationAutocompleteInput` — Debounced (`250ms`) text input hitting HopStay PostGIS/`pg_trgm` endpoint.
 - `SuggestionRow` — Pin icon (`#172B3A` on `#F7F4EF` tile), location title, state/region subtitle, active stay count.
 - `IndianRangeCalendar` — Single/range date picker blocking past dates and marking Indian long weekends subtly.
 - `GuestCounterStepper` — Circular `-` / `+` buttons (`36×36px` visual inside `48×48dp` hit target, disabled at min/max).
 - `SearchActionFooter` — Sticky `Clear all` + `Search` CTA.
 
 ## 6. User Interactions
-- **Typing >= 2 characters** in `Where?` fetches matching TravelGo destinations/localities within `250ms` debounce.
+- **Typing >= 2 characters** in `Where?` fetches matching HopStay destinations/localities within `250ms` debounce.
 - **Selecting a destination row** auto-collapses `Where?` to summary (`"Goa"`) and expands `When?`.
 - **Selecting check-in and check-out dates** highlights range; tapping `Next` or `Who?` expands guest counters.
 - **Tapping `Search`** closes modal and navigates to `SearchResults` with structured filter params.
@@ -63,7 +66,7 @@ Allow travellers to quickly specify **Where** (Indian destination/locality), **W
 
 ## 8. Data Required
 - `recentSearches[]` (stored locally in MMKV/AsyncStorage, max 5 items).
-- `popularDestinations[]` (cached from TravelGo Location DB).
+- `popularDestinations[]` (cached from HopStay Location DB).
 - `autocompleteResults[]` (`locationId`, `displayName`, `parentRegion`, `locationType`, `latitude`, `longitude`, `stayCount`).
 - `searchDraft`: `{ selectedLocation, checkInDate, checkOutDate, flexibility, guests: { adults, children, infants, pets } }`.
 
@@ -101,7 +104,7 @@ Allow travellers to quickly specify **Where** (Indian destination/locality), **W
 - **Tablets (`>= 600px`):** Accordion stack centers inside `580px` modal container; calendar displays 2 months side-by-side in landscape.
 
 ## 17. Acceptance Criteria
-- [ ] Autocomplete queries TravelGo's internal location endpoint and never calls Google Places Search APIs.
+- [ ] Autocomplete queries HopStay's internal location endpoint and never calls Google Places Search APIs.
 - [ ] Recent searches persist locally and can be cleared or tapped in 1 click.
 - [ ] Date range picker supports check-in/check-out selection, prevents past IST dates, and highlights range in `#F36B45`.
 - [ ] Guest stepper enforces `adults >= 1` and disables `-` at lower bounds.

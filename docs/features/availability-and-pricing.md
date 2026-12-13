@@ -14,7 +14,7 @@ The Availability & Pricing module ensures travellers always see accurate date av
 
 ### Core Business Rules
 1. **Server-Side Pricing Authority:** Clients MUST never compute final totals as authoritative. Every quote is calculated on the backend in **integer paise (`BIGINT`)** and returns a transparent itemized breakdown.
-2. **Commission Rate Status (Proposed / Open):** Accommodation stays are TravelGo's primary revenue stream. An **8% accommodation commission/take-rate** has been previously proposed (`PROPOSED / OPEN — STILL TO BE FINALIZED`), configurable by Super Admin with policy versioning. Local rental services have `0%` initial commission ([Local Services](local-services.md)).
+2. **Commission Rate Status (Proposed / Open):** Accommodation stays are HopStay's primary revenue stream. An **8% accommodation commission/take-rate** has been previously proposed (`PROPOSED / OPEN — STILL TO BE FINALIZED`), configurable by Super Admin with policy versioning. Local rental services have `0%` initial commission ([Local Services](local-services.md)).
 3. **Immutable Booking-Time Price Snapshot:** When a reservation is created, the exact nightly rates, cleaning/extra-guest fees, taxes/GST, and active commission policy version are persisted in a booking-time snapshot. Subsequent host rate edits or commission changes never retroactively alter existing bookings.
 4. **Calendar Availability Precedence:**
    - Confirmed Booking (`BOOKED`) > Active Checkout Hold (`HELD`, 10-min TTL) > Host Manual Block (`BLOCKED_BY_HOST`) > Available (`AVAILABLE`).

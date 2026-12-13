@@ -1,5 +1,7 @@
 # Wishlist Screen Specification (Tab 3)
 
+> **Current React Native build behavior:** The mobile wishlist requires sign-in, loads saved stay IDs from HopStay and resolves them against current stay inventory. It supports opening a saved stay and removing it through the backend. Guest wishlist drafts and saved local rental listings are not currently implemented.
+
 > **Document Scope:** Root screen of Bottom Navigation Tab 3 (`Wishlist`), allowing travellers to save, organize, compare, and revisit Indian stays and local service vendors.  
 > **Related Docs:** [Navigation](./navigation.md) · [Explore](./explore-screen.md) · [Property Details](./property-details.md) · [Local Services](./local-services.md)
 
@@ -15,7 +17,7 @@ Give travellers a focused personal shortlist of favourite stays and local rental
 ## 3. Entry Points
 - Tapping **Tab 3 (`Wishlist`)** in the 5-tab bottom bar.
 - Tapping `"View Wishlist"` in the snackbar after tapping a Heart icon on Explore / Search Results.
-- Deep link `travellgo://wishlist`.
+- Deep link `hopstay://wishlist`.
 
 ## 4. Layout & Visual Hierarchy
 1. **Top Header (`#F7F4EF` canvas -> `#FFFFFF` scroll header):**
@@ -29,7 +31,7 @@ Give travellers a focused personal shortlist of favourite stays and local rental
    - Left/Top landscape thumbnail (`16:10`), filled `#F36B45` Heart icon at top-right (tap to remove with Undo toast).
    - Stay Title (*"Casa Vagator Pool Villa"*), Locality (*"Vagator, North Goa"*), Rating (`★ 4.91 (48)`), Indicative Price (`₹6,500 / night` excl. GST — Illustrative), and subtle availability pill if dates are set (*"Available 18–21 Dec"* in `#1E7E4E` or *"Sold out for selected dates"* in `#C93B3B`).
 5. **Saved Local Service Cards:**
-   - Vendor / Vehicle title (*"Coastal Scooters — Honda Activa 6G"*), City (*"Calangute, Goa"*), Indicative daily rate (`₹450 / day` Illustrative), `0% TravelGo fee` / `Enquire` action.
+   - Vendor / Vehicle title (*"Coastal Scooters — Honda Activa 6G"*), City (*"Calangute, Goa"*), Indicative daily rate (`₹450 / day` Illustrative), `0% HopStay fee` / `Enquire` action.
 6. **Guest Sign-In Sync Banner (when browsing logged out with local draft saves):**
    - Warm Cream (`#F7F4EF`) banner: *"Sign in with OTP to keep your wishlist synced across devices."* + `Sign In` button (`#F36B45`).
 7. **Bottom Tab Bar:** Visible with **Wishlist** active in `#F36B45`.

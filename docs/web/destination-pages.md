@@ -6,7 +6,7 @@
 
 ## 1. Screen Purpose
 
-Deliver rich, SEO-indexable, internally curated Indian destination guides (`/destinations/goa`, `/destinations/jaipur`, `/destinations/udaipur`, `/destinations/manali`, `/destinations/indore`) backed **100% by TravelGo's owned destination database** (zero paid Google Places Search), combining seasonal guidance, curated attractions/localities, verified stays, local rental hubs, and a contextual Ask Me launcher.
+Deliver rich, SEO-indexable, internally curated Indian destination guides (`/destinations/goa`, `/destinations/jaipur`, `/destinations/udaipur`, `/destinations/manali`, `/destinations/indore`) backed **100% by HopStay's owned destination database** (zero paid Google Places Search), combining seasonal guidance, curated attractions/localities, verified stays, local rental hubs, and a contextual Ask Me launcher.
 
 ## 2. Target User
 
@@ -30,7 +30,7 @@ Deliver rich, SEO-indexable, internally curated Indian destination guides (`/des
 3. **Popular Neighbourhoods / Localities Tab Grid (`#FFFFFF`):**
    - E.g. for Goa *(Illustrative)*: `Anjuna & Vagator`, `Assagao`, `Calangute & Baga`, `Palolem (South Goa)`, `Fontainhas (Panjim)` — each with vibe tag and stay count.
 4. **Interactive Internal Map + Curated Attractions (`#FFFFFF` / `#F7F4EF`):**
-   - Display-only Leaflet + licensed/OSM tile map plotting **TravelGo's internal PostGIS points only** (Beaches, Forts, Lakes, Curated Food Spots, Verified Stays, Local Rental Hubs).
+   - Display-only Leaflet + licensed/OSM tile map plotting **HopStay's internal PostGIS points only** (Beaches, Forts, Lakes, Curated Food Spots, Verified Stays, Local Rental Hubs).
    - Toggleable marker layers: `Stays`, `Attractions`, `Local Rental Hubs`.
 5. **Top Verified Stays in [Destination]:** 4-card preview row + `View all stays in [Destination]` button linking to `/search?location=[slug]`.
 6. **Local Rentals & Getting Around (`#local-rentals`):**
@@ -69,7 +69,7 @@ Deliver rich, SEO-indexable, internally curated Indian destination guides (`/des
 - Top approved stays in destination (`4`–`8` items) & local vendor hubs.
 - Illustrative example data for `/destinations/goa` *(Illustrative)*:
   - *Baga & Anjuna* (`46 stays`), *Palolem & Agonda* (`38 stays`), *Panjim Heritage* (`19 stays`).
-  - Curated POIs: *Chapora Fort*, *Fontainhas Latin Quarter*, *Dudhsagar Excursion Point* (TravelGo Curated DB).
+  - Curated POIs: *Chapora Fort*, *Fontainhas Latin Quarter*, *Dudhsagar Excursion Point* (HopStay Curated DB).
   - Rental Hub: *Calangute Two-Wheeler Point — Scooters from ₹399/day*.
 
 ## 9. Proposed API Dependencies
@@ -85,7 +85,7 @@ Deliver rich, SEO-indexable, internally curated Indian destination guides (`/des
 ## 11. Empty State
 
 - If destination slug exists in catalog but currently has `0` approved stays: display editorial destination guide + POIs cleanly alongside notice `"We are currently onboarding verified stays in [Destination]. Ask Me can still help plan your trip or suggest nearby regions."`
-- Unknown slug (`404`): custom TravelGo 404 page recommending `Goa`, `Jaipur`, `Udaipur`, `Manali`, and `Indore`.
+- Unknown slug (`404`): custom HopStay 404 page recommending `Goa`, `Jaipur`, `Udaipur`, `Manali`, and `Indore`.
 
 ## 12. Error State
 
@@ -100,7 +100,7 @@ Deliver rich, SEO-indexable, internally curated Indian destination guides (`/des
 
 - Slug normalized lowercase alphanumeric + hyphens (`^[a-z0-9-]+$`).
 - All map coordinates validated within India bounding box before plotting.
-- Displayed rates and distances explicitly labelled as from TravelGo's internal records (no unverified opening hours or live traffic claims).
+- Displayed rates and distances explicitly labelled as from HopStay's internal records (no unverified opening hours or live traffic claims).
 
 ## 15. Accessibility
 
@@ -117,6 +117,6 @@ Deliver rich, SEO-indexable, internally curated Indian destination guides (`/des
 ## 17. Acceptance Criteria
 
 - [ ] Page renders server-side SEO metadata (`title`, `description`, canonical URL, OpenGraph tags) for indexed destinations.
-- [ ] Zero Google Places API calls; all POIs, localities, and markers originate exclusively from TravelGo's internal API/DB.
+- [ ] Zero Google Places API calls; all POIs, localities, and markers originate exclusively from HopStay's internal API/DB.
 - [ ] Tapping a locality chip filters stays and centers the Leaflet map cleanly.
 - [ ] Contextual Ask Me prompts pre-fill `/askme` with destination context.

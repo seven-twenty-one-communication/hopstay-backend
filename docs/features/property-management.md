@@ -10,7 +10,7 @@
 
 ## 1. Feature Overview & Business Rules
 
-Property Management empowers approved accommodation partners (`ROLE_HOST`) to create, structure, preview, submit for moderation, and maintain their accommodation listings on Indian Travelgo.
+Property Management empowers approved accommodation partners (`ROLE_HOST`) to create, structure, preview, submit for moderation, and maintain their accommodation listings on HopStay.
 
 ### Core Business Rules
 1. **Separate Role & Onboarding Gate:** Only users with `ROLE_HOST` can create properties. Submitting a property for public publication requires partner verification approval ([Partner Onboarding](partner-onboarding.md)). Hosts may save `DRAFT` listings while verification is in review.
@@ -18,7 +18,7 @@ Property Management empowers approved accommodation partners (`ROLE_HOST`) to cr
    - `DRAFT` -> `PENDING_REVIEW` -> `PUBLISHED` (or `CHANGES_REQUESTED` / `REJECTED`)
    - `PUBLISHED` <-> `PAUSED_BY_HOST` (host temporarily hides listing without deleting)
    - `PUBLISHED` -> `SUSPENDED_BY_ADMIN` (moderation/safety action; host cannot self-republish)
-3. **Zero Unverified Coordinates:** Hosts drop their property pin on an internal TravelGo map (Leaflet on Web / Native Map SDK on Mobile) and bind it to an internal TravelGo city/locality (`locationId`). Exact street address & gate pin are masked on public search and revealed only after booking confirmation.
+3. **Zero Unverified Coordinates:** Hosts drop their property pin on an internal HopStay map (Leaflet on Web / Native Map SDK on Mobile) and bind it to an internal HopStay city/locality (`locationId`). Exact street address & gate pin are masked on public search and revealed only after booking confirmation.
 4. **Media Pipeline:** Property photos are uploaded via server-issued presigned object-storage URLs (S3-compatible), validated for format (`JPG`/`PNG`/`WEBP`), size (`<= 10 MB`), minimum resolution, and require at least 5 photos (cover + bedrooms/living/bathroom/exterior) before submission.
 5. **Audit & Versioned Terms:** Any material edit to published house rules, cancellation tier, or occupancy limits logs an audit event and applies only to **new** bookings — existing confirmed bookings retain their booking-time snapshot.
 
@@ -45,7 +45,7 @@ Property Management empowers approved accommodation partners (`ROLE_HOST`) to cr
 | `maxGuests` | Integer `1..20` (for single listing unit) |
 | `baseNightlyRatePaise` | Integer `>= 50000` (`₹500`) and `<= 50000000` (`₹5,00,000`) |
 | `photos` | Minimum `5` photos, maximum `25` photos to transition from `DRAFT` -> `PENDING_REVIEW` |
-| `locationId` | Must reference an active TravelGo internal `CITY` or `LOCALITY` record |
+| `locationId` | Must reference an active HopStay internal `CITY` or `LOCALITY` record |
 | `cancellationPolicy` | Must match an approved platform policy tier (`FLEXIBLE_24H`, `MODERATE_5D`, `STRICT_14D` — subject to final policy confirmation) |
 
 ---

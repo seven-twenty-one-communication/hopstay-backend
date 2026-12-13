@@ -1,6 +1,6 @@
-# TravelGo Brand Guidelines
+# HopStay Brand Guidelines
 
-**Brand Name:** TravelGo / Indian Travelgo  
+**Brand Name:** HopStay / HopStay  
 **Tagline:** *Stay. Explore. Ride. Discover.*  
 **Domain Focus:** India-first travel discovery, verified accommodations, curated destinations, and local mobility rentals.
 
@@ -8,7 +8,7 @@
 
 ## 1. Brand Essence & Positioning
 
-TravelGo is built for how India actually travels—from last-minute weekend scooter rides in North Goa and heritage haveli stays in Jaipur to family hill-station retreats in Manali and workations in Udaipur or Indore.
+HopStay is built for how India actually travels—from last-minute weekend scooter rides in North Goa and heritage haveli stays in Jaipur to family hill-station retreats in Manali and workations in Udaipur or Indore.
 
 - **Personality:** Warm, trustworthy, modern, grounded, effortless.
 - **Promise:** Transparent Indian pricing (`₹`), verified local stays and commercial-compliant rentals, and intelligent discovery that feels like advice from a well-travelled local friend.
@@ -20,7 +20,7 @@ TravelGo is built for how India actually travels—from last-minute weekend scoo
 
 | Context | Preferred Copy | Notes |
 |---|---|---|
-| Product Display Name | **TravelGo** (or **Indian Travelgo** in formal/legal headers) | Consistent sentence-case / camel-title capitalization; never `TRAVELGO` in all-caps body copy. |
+| Product Display Name | **HopStay** (or **HopStay** in formal/legal headers) | Consistent sentence-case / camel-title capitalization; never `TRAVELGO` in all-caps body copy. |
 | Tagline | *Stay. Explore. Ride. Discover.* | Used on splash screens, onboarding headers, and web footer. |
 | AI Concierge Name | **Ask Me** | Appears as the 2nd mobile tab and web header action; never branded as an external third-party AI model name in consumer UI. |
 | Booking Reference Prefix | `TG-STAY-XXXX` / `TG-RIDE-XXXX` | Canonical uppercase alphanumeric identifier surfaced on Digital Trip Passes and receipts. |
@@ -51,9 +51,9 @@ TravelGo is built for how India actually travels—from last-minute weekend scoo
 
 ## 4. Tone of Voice & Microcopy Guidelines
 
-TravelGo speaks **clear, warm Indian English**—concise, respectful, and free of corporate jargon or manipulative urgency.
+HopStay speaks **clear, warm Indian English**—concise, respectful, and free of corporate jargon or manipulative urgency.
 
-| Scenario | Do (TravelGo Voice) | Don't (Avoid) |
+| Scenario | Do (HopStay Voice) | Don't (Avoid) |
 |---|---|---|
 | **Empty Search** | *"No stays matched those dates in Udaipur. Try shifting your dates by a day or clearing price filters."* | *"0 results found. Error 404. Refine query."* |
 | **Ask Me Clarification** | *"Goa is great in November! Are you looking for a quiet villa in South Goa or a lively stay near Anjuna?"* | *"Please specify sub-region, budget integer, and pax count."* |

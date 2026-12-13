@@ -1,4 +1,4 @@
-# Indian Travelgo — Data Model Overview
+# HopStay — Data Model Overview
 
 **Document Status:** Architecture & API Handoff Baseline  
 **Database Engine:** PostgreSQL 16 + PostGIS + `pg_trgm` (Flyway-managed migrations)  

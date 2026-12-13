@@ -87,7 +87,7 @@ export default function OnboardingPage() {
               t
             </span>
             <span className="text-[15px] font-bold tracking-tight text-[#172B3A]">
-              Indian Travelgo
+              HopStay
             </span>
           </Link>
           <Badge tone="terracotta">Step 2 of 2 · Profile & Role</Badge>
@@ -132,7 +132,7 @@ export default function OnboardingPage() {
 
             <div>
               <label className="mb-2.5 block text-xs font-semibold uppercase tracking-wider text-[#2C4558]">
-                How will you use Indian Travelgo?
+                How will you use HopStay?
               </label>
               <div className="grid gap-3">
                 {options.map(({ id, title, desc, Icon }) => {

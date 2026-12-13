@@ -1,9 +1,11 @@
-# Indian Travelgo: Master Architecture & Product Overview
-**Platform**: Indian Travelgo  
+# HopStay: Master Architecture & Product Overview
+**Platform**: HopStay  
 **Tagline**: *Stay. Explore. Ride. Discover. All in One Place.*  
 **Document**: Platform Master Specification & Executive Blueprint  
 **Path**: `docs/PROJECT-OVERVIEW.md`  
 **Status**: APPROVED / PRODUCTION-READY  
+
+> **Status correction:** The status above reflects the original document's assertion, not verified repository or production status. The current repository is a backend foundation with planning documentation; it does not contain the described production-ready marketplace, frontend, mobile applications, or integrations. Current requirements, proposals, risks, and phased scope are documented in [Product Requirements and MVP](00_PRODUCT_AND_MVP.md), [Platform Architecture](01_architecture/PLATFORM-ARCHITECTURE.md), and [Development Roadmap](04_phases/DEVELOPMENT-ROADMAP.md). Legal, tax, vendor-pricing, and performance claims in this legacy overview require validation before use.
 
 ---
 
@@ -15,8 +17,8 @@ Domestic tourism in India is experiencing exponential growth, driven by rising d
 - **Vehicle Rentals** in tourist hotspots (Goa, Himachal, Rajasthan, Kerala, Rishikesh) are operated primarily through unorganized offline cartels, prone to opaque security deposit extortion, bait-and-switch pricing, and illegal private "white-plate" peer-to-peer operations that violate the Motor Vehicles Act 1988.
 - **Local Exploration** relies on expensive, generic search tools that push international tourists toward crowded commercial spots rather than curated cultural trails.
 
-### 1.2 The Indian Travelgo Solution
-**Indian Travelgo** bridges this divide as India’s first unified, hyper-localized travel operating system. It brings together:
+### 1.2 The HopStay Solution
+**HopStay** bridges this divide as India’s first unified, hyper-localized travel operating system. It brings together:
 1. **Curated Indian Heritage & Experiential Stays**: Havelis, Houseboats, Plantation Bungalows, and Farmhouses with culturally authentic filters.
 2. **Commercial-Only Two-Wheeler & Car Rentals**: 100% compliant with the Rent a Cab Scheme 1989 and Rent a Motorcycle Scheme 1997, featuring **automated 24-hour security deposit escrow refunds** and mobile digital handover inspections.
 3. **Zero-API-Cost Local Exploration**: An in-house geospatial discovery engine indexing Indian beaches, forts, temples, and ghats without paying a single rupee to Google Places API.
@@ -82,7 +84,7 @@ Traditional travel apps spend ₹15,000 to ₹80,000 monthly on Google Places AP
 
 ## 3. Stakeholder Matrix & Portal Feature Inventory
 
-Indian Travelgo serves four core personas across a single Next.js 15 App Router architecture with dedicated Route Groups:
+HopStay serves four core personas across a single Next.js 15 App Router architecture with dedicated Route Groups:
 
 ```mermaid
 graph LR
@@ -180,7 +182,7 @@ graph LR
 
 ## 6. Monthly Operating Budget & Cost Analysis (India Focus)
 
-Indian Travelgo is engineered for extreme capital efficiency, enabling production operation during launch at **under ₹5,000 per month**:
+HopStay is engineered for extreme capital efficiency, enabling production operation during launch at **under ₹5,000 per month**:
 
 | Service / Infrastructure Component | Provider / Tier | Monthly Cost (INR) | Operational Rationale |
 | :--- | :--- | :--- | :--- |

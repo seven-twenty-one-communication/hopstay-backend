@@ -4,13 +4,13 @@
 **Phase ID**: `PHASE-00`  
 **Target Completion**: Sprint 0 (Foundation)  
 **Document Reference**: `PHASE-00-FOUNDATION`  
-**Module Scope**: `travellgo-common`, `travellgo-app`, Infrastructure Containers, Database Extensions  
+**Module Scope**: `hopstay-common`, `hopstay-app`, Infrastructure Containers, Database Extensions  
 
 ---
 
 ## 1. Objective
 
-Establish the production-grade foundational scaffolding for the **Indian Travelgo** modular monolith platform. This includes multi-module Maven build architecture, local containerized infrastructure (PostgreSQL 16 with PostGIS, Redis 7, MinIO S3-compatible object storage), base persistence auditing entity models, unified API response encapsulation, global RFC-7807 problem details error handling, Indian currency (`paise`) and mobile number utilities, Flyway database extension migrations, Spring Boot 3.4.x Actuator health probes, and OpenAPI 3.0 (Swagger UI) documentation.
+Establish the production-grade foundational scaffolding for the **HopStay** modular monolith platform. This includes multi-module Maven build architecture, local containerized infrastructure (PostgreSQL 16 with PostGIS, Redis 7, MinIO S3-compatible object storage), base persistence auditing entity models, unified API response encapsulation, global RFC-7807 problem details error handling, Indian currency (`paise`) and mobile number utilities, Flyway database extension migrations, Spring Boot 3.4.x Actuator health probes, and OpenAPI 3.0 (Swagger UI) documentation.
 
 ---
 
@@ -21,8 +21,8 @@ Establish the production-grade foundational scaffolding for the **Indian Travelg
 * **Containerized Infrastructure**: Docker Compose orchestration for:
   * PostgreSQL 16 with PostGIS 3.4 (`postgis/postgis:16-3.4`), `pgcrypto`, and `pg_trgm` extensions enabled.
   * Redis 7 (`redis:7-alpine`) for Redlock distributed locking, rate limiting, and prompt caching.
-  * MinIO (`quay.io/minio/minio:latest`) with automated bucket provisioning (`travellgo-property-photos`, `travellgo-kyc-documents`, `travellgo-reviews`).
-* **Common Kernel Library (`com.travellgo.common`)**:
+  * MinIO (`quay.io/minio/minio:latest`) with automated bucket provisioning (`hopstay-property-photos`, `hopstay-kyc-documents`, `hopstay-reviews`).
+* **Common Kernel Library (`com.hopstay.common`)**:
   * `BaseAuditEntity`: Mapped superclass with UUID v4 primary keys, UTC timestamp auditing, optimistic locking `@Version`, and soft deletion flags.
   * `ApiResponse<T>` & `PageResponse<T>`: Standardized response envelopes with metadata, timestamp, and trace identifiers.
   * `ErrorResponse` & `GlobalExceptionHandler`: Centralized exception interceptor translating standard and business exceptions into structured error payloads.
@@ -76,8 +76,8 @@ Establish the production-grade foundational scaffolding for the **Indian Travelg
 -- ============================================================================
 -- Migration: V1__extensions.sql
 -- Description: Enable PostgreSQL Extensions for Geo-Spatial, Crypto, and Trigram Search
--- Target Database: PostgreSQL 16 (travellgo_db)
--- Author: TravellGo Core Architecture Team
+-- Target Database: PostgreSQL 16 (hopstay_db)
+-- Author: HopStay Core Architecture Team
 -- ============================================================================
 
 -- 1. PostGIS Extension: Geospatial calculations (ST_DWithin, ST_Distance, ST_MakePoint)
@@ -120,12 +120,12 @@ END $$;
   - SpringDoc OpenAPI UI (`org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.0`)
   - AWS Java SDK v2 S3 (`software.amazon.awssdk:s3:2.29.15`)
   - Redisson Spring Boot Starter (`org.redisson:redisson-spring-boot-starter:3.38.0`)
-- [x] Implement common entities and DTOs in `com.travellgo.common`:
+- [x] Implement common entities and DTOs in `com.hopstay.common`:
   - `BaseAuditEntity.java` with `@MappedSuperclass`, `@Id UUID id`, `@CreatedDate`, `@LastModifiedDate`, `@Version Long version`, and `Boolean isDeleted`.
   - `ApiResponse.java` and `ApiResponse.ApiResponseBuilder`.
   - `ErrorResponse.java` with field-level error detail maps.
   - `PageResponse.java` with page number, page size, total elements, total pages, and content list.
-- [x] Implement utility classes in `com.travellgo.common.util`:
+- [x] Implement utility classes in `com.hopstay.common.util`:
   - `MoneyUtil.java` (`toPaise`, `toRupees`, `formatInr`, `calculatePercentagePaise`).
   - `PhoneUtil.java` (`formatE164`, `isValidIndianMobile`, `maskPhoneNumber`).
 - [x] Implement `GlobalExceptionHandler.java` handling:
@@ -138,7 +138,7 @@ END $$;
   - `BusinessException` (HTTP 422 Unprocessable Entity)
   - Generic `Exception.class` (HTTP 500 Internal Server Error)
 - [x] Configure `docker-compose.yml` with health checks and MinIO initialization script.
-- [x] Create configuration classes in `com.travellgo.config`:
+- [x] Create configuration classes in `com.hopstay.config`:
   - `CorsConfig.java` (allowed origins, headers, credentials).
   - `RedisConfig.java` (Jackson2JsonRedisSerializer, connection factory).
   - `SwaggerConfig.java` (OpenAPI metadata, Bearer token security scheme).
@@ -161,7 +161,7 @@ END $$;
 - [ ] Implement typed API client wrapper (`frontend/src/lib/api-client.ts`) with Axios or Fetch, handling standard `ApiResponse<T>` and `ErrorResponse`.
 - [ ] Implement Indian currency formatter utility in TypeScript (`formatInr(paise: number): string`).
 - [ ] Implement Indian phone number validator utility in TypeScript (`isValidIndianPhone(phone: string): boolean`).
-- [ ] Configure Tailwind theme with Indian Travelgo brand colors (Emerald green `#059669`, Warm Amber `#D97706`, Slate `#0F172A`).
+- [ ] Configure Tailwind theme with HopStay brand colors (Emerald green `#059669`, Warm Amber `#D97706`, Slate `#0F172A`).
 - [ ] Set up Shadcn UI component library primitives (Button, Input, Dialog, Dropdown, Card, Toast).
 
 ---
@@ -210,7 +210,7 @@ END $$;
   "success": true,
   "message": "Operation completed successfully",
   "data": {
-    "systemName": "Indian Travelgo Core",
+    "systemName": "HopStay Core",
     "version": "1.0.0-SNAPSHOT",
     "activeProfile": "dev"
   },
@@ -250,7 +250,7 @@ END $$;
 
 ## 10. Security Requirements
 
-1. **CORS Configuration**: Restrict allowed origins to local Next.js client (`http://localhost:3000`) and production domain (`https://travellgo.in`, `https://*.travellgo.in`). Allowed methods: `GET, POST, PUT, PATCH, DELETE, OPTIONS`.
+1. **CORS Configuration**: Restrict allowed origins to local Next.js client (`http://localhost:3000`) and production domain (`https://hopstay.in`, `https://*.hopstay.in`). Allowed methods: `GET, POST, PUT, PATCH, DELETE, OPTIONS`.
 2. **Database Credentials**: PostgreSQL username and password must never be committed into source control; use environment variables `POSTGRES_USER` and `POSTGRES_PASSWORD` with default fallback to dev profile.
 3. **Public Actuator Endpoints**: In production profiles, `/actuator/env`, `/actuator/beans`, and `/actuator/configprops` must be masked or blocked. Only `/actuator/health` and `/actuator/info` are public.
 4. **Header Hardening**: Enforce `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Strict-Transport-Security: max-age=31536000; includeSubDomains`.
@@ -263,7 +263,7 @@ END $$;
   * `MoneyUtilTest`: Validate paise to rupee formatting, Lakh/Crore conversions, and percentage splits (e.g., ₹1,25,000.00 is `12500000` paise).
   * `PhoneUtilTest`: Verify 10-digit valid numbers, 11-digit leading zero sanitization, non-Indian number rejections, and Aadhaar-style phone masking (`+91 98****3210`).
 * **Integration Testing (`backend/app`)**:
-  * `TravellgoApplicationTests`: Verify Spring context loads cleanly with PostgreSQL and Redis containers.
+  * `HopstayApplicationTests`: Verify Spring context loads cleanly with PostgreSQL and Redis containers.
   * Flyway Migration Verification: Ensure `V1__extensions.sql` executes without error on clean PostgreSQL 16 container.
 * **Actuator Probes**: Perform smoke test against `http://localhost:8080/actuator/health`.
 
@@ -273,10 +273,10 @@ END $$;
 
 1. [x] Running `docker compose up -d` boots PostgreSQL 16 with PostGIS 3.4, Redis 7, and MinIO S3 without error.
 2. [x] Running `mvn clean compile` succeeds across both `common` and `app` modules.
-3. [x] Flyway automatically executes `V1__extensions.sql`, creating `postgis`, `pgcrypto`, and `pg_trgm` extensions in `travellgo_db`.
+3. [x] Flyway automatically executes `V1__extensions.sql`, creating `postgis`, `pgcrypto`, and `pg_trgm` extensions in `hopstay_db`.
 4. [x] Accessing `http://localhost:8080/swagger-ui.html` opens the interactive OpenAPI documentation page.
 5. [x] Accessing `http://localhost:8080/actuator/health` returns HTTP 200 with status `UP` and database/redis connectivity confirmed.
-6. [x] MinIO bucket initialization container automatically verifies or creates `travellgo-property-photos`, `travellgo-kyc-documents`, and `travellgo-reviews` buckets.
+6. [x] MinIO bucket initialization container automatically verifies or creates `hopstay-property-photos`, `hopstay-kyc-documents`, and `hopstay-reviews` buckets.
 
 ---
 
@@ -285,7 +285,7 @@ END $$;
 - [x] Maven multi-module parent and submodules configured.
 - [x] Docker Compose file created and verified.
 - [x] `V1__extensions.sql` tested on PostgreSQL 16.
-- [x] `com.travellgo.common` core classes authored, compiled, and packaged.
+- [x] `com.hopstay.common` core classes authored, compiled, and packaged.
 - [x] Spring Boot 3.4.x configuration files (`application.yml`, `application-dev.yml`) created.
 - [x] Global exception handling and validation pipeline operational.
 - [x] Actuator and Swagger UI tested and verified accessible.

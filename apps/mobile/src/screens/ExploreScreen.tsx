@@ -1,538 +1,454 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
-  Modal,
+  ActivityIndicator,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from "react-native";
-import { colors, radii, spacing } from "@travellgo/design-tokens";
-import {
-  AutocompleteItem,
-  formatPaiseToInr,
-  MOBILE_DESTINATIONS,
-  MOBILE_STAYS,
-  mobileLocationApi,
-  StayPreview,
-} from "../api/location";
-import { FreeMapAdapter } from "../components/FreeMapAdapter";
-import { MOBILE_RIDES } from "../api/phase4";
-import { MobileTripItem } from "./TripsScreen";
+import { MaterialIcons } from "@expo/vector-icons";
+import { AttractionItem, DestinationDetail, StaySummary, VehicleSummary } from "../api/marketplace";
+import { formatPaiseToInr } from "../api/location";
+import { marketplaceApi } from "../api/marketplace";
+import { StitchReferenceImage } from "../components/StitchReferenceImage";
+import { stitchColors, stitchRadii, stitchSpacing, stitchTypography } from "../theme/stitch";
+import { useAppNavigation } from "./TabsShell";
 
-type Pillar = "stays" | "rides" | "explore";
-
-const CATEGORIES = [
-  "All Stays",
-  "Heritage Havelis",
-  "Beachfront",
-  "Hill Retreats",
-  "Couples Welcome",
-] as const;
+type InventoryMode = "stays" | "scooters" | "cars";
 
 export function ExploreScreen({
-  onBooked,
+  slug,
+  checkInDate,
+  checkOutDate,
+  guestsCount,
 }: {
-  onBooked?: (trip: MobileTripItem) => void;
+  slug?: string;
+  checkInDate?: string;
+  checkOutDate?: string;
+  guestsCount?: number;
 }) {
-  const [pillar, setPillar] = useState<Pillar>("stays");
-  const [selectedCategory, setSelectedCategory] = useState<string>("All Stays");
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [suggestions, setSuggestions] = useState<AutocompleteItem[]>([]);
-  const [showMap, setShowMap] = useState(false);
-  const [activeMarkerId, setActiveMarkerId] = useState<string | null>(null);
-  const [selectedStay, setSelectedStay] = useState<StayPreview | null>(null);
-  const [nights, setNights] = useState(2);
-  const [digiLockerVerified, setDigiLockerVerified] = useState(false);
+  const { goBack, selectTab, navigate } = useAppNavigation();
+  const [detail, setDetail] = useState<DestinationDetail | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [stays, setStays] = useState<StaySummary[]>([]);
+  const [vehicles, setVehicles] = useState<VehicleSummary[]>([]);
+  const [inventoryLoading, setInventoryLoading] = useState(false);
+  const [inventoryError, setInventoryError] = useState(false);
+  const [inventoryRetry, setInventoryRetry] = useState(0);
+  const [inventoryMode, setInventoryMode] = useState<InventoryMode>("stays");
 
-  const filteredStays = useMemo(() => {
-    return MOBILE_STAYS.filter((s) => {
-      const catMatch =
-        selectedCategory === "All Stays" ||
-        s.category === selectedCategory ||
-        s.trustBadge === selectedCategory;
-      const q = query.trim().toLowerCase();
-      const qMatch =
-        !q ||
-        s.title.toLowerCase().includes(q) ||
-        s.locationLabel.toLowerCase().includes(q);
-      return catMatch && qMatch;
-    });
-  }, [selectedCategory, query]);
-
-  async function handleQueryChange(text: string) {
-    setQuery(text);
-    if (!text.trim()) {
-      setSuggestions([]);
+  const loadDestination = useCallback(async () => {
+    if (!slug) {
+      setLoading(false);
+      setError(true);
       return;
     }
-    const items = await mobileLocationApi.autocomplete(text);
-    setSuggestions(items);
+    setLoading(true);
+    setError(false);
+    try {
+      setDetail(await marketplaceApi.getDestination(slug));
+    } catch {
+      setDetail(null);
+      setError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, [slug]);
+
+  useEffect(() => {
+    void loadDestination();
+  }, [loadDestination]);
+
+  useEffect(() => {
+    let active = true;
+    if (!detail) return () => { active = false; };
+    setInventoryLoading(true);
+    setInventoryError(false);
+    Promise.all([
+      marketplaceApi.listStays(detail.destination.cityName || detail.destination.name),
+      marketplaceApi.listVehicles(undefined, detail.destination.cityName || detail.destination.name),
+    ]).then(
+      ([loadedStays, loadedVehicles]) => {
+        if (active) {
+          setStays(loadedStays);
+          setVehicles(loadedVehicles);
+        }
+      },
+      () => {
+        if (active) setInventoryError(true);
+      }
+    ).finally(() => {
+      if (active) setInventoryLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [detail, inventoryRetry]);
+
+  async function handleShare() {
+    if (!detail) return;
+    await Share.share({
+      message: `${detail.destination.name}, ${detail.destination.stateName} — ${detail.destination.tagline}`,
+    });
   }
 
   return (
     <View style={styles.root}>
-      {/* Airbnb-style Search Pill */}
-      <Pressable onPress={() => setSearchOpen(true)} style={styles.searchPill}>
-        <Text style={styles.searchTitle}>
-          {query.trim() ? query : "Where in India?"}
-        </Text>
-        <Text style={styles.searchSub}>
-          Internal PostGIS Search · Zero Places API Cost
-        </Text>
-      </Pressable>
-
-      {/* Tri-Pillar Switcher */}
-      <View style={styles.pillarRow}>
-        {(["stays", "rides", "explore"] as Pillar[]).map((p) => (
-          <Pressable
-            key={p}
-            onPress={() => setPillar(p)}
-            style={[styles.pillarBtn, pillar === p && styles.pillarBtnActive]}
-          >
-            <Text
-              style={[
-                styles.pillarText,
-                pillar === p && styles.pillarTextActive,
-              ]}
-            >
-              {p === "stays" ? "Stays" : p === "rides" ? "Rides" : "Explore"}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-
-      {/* Category Rail */}
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.catRail}
-      >
-        {CATEGORIES.map((cat) => {
-          const active = selectedCategory === cat;
-          return (
-            <Pressable
-              key={cat}
-              onPress={() => setSelectedCategory(cat)}
-              style={[styles.catChip, active && styles.catChipActive]}
-            >
-              <Text
-                style={[styles.catChipText, active && styles.catChipTextActive]}
-              >
-                {cat}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
-
-      {/* Map / List Toggle */}
-      <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>
-          {showMap ? "Map View" : `Curated Stays (${filteredStays.length})`}
-        </Text>
+      <View style={styles.header}>
         <Pressable
-          onPress={() => setShowMap((v) => !v)}
-          style={styles.mapToggleBtn}
+          style={styles.iconButton}
+          onPress={goBack}
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+          hitSlop={6}
         >
-          <Text style={styles.mapToggleText}>
-            {showMap ? "Show List" : "Show Map"}
-          </Text>
+          <MaterialIcons name="arrow-back" size={21} color={stitchColors.onSurface} />
         </Pressable>
+        <Text style={styles.headerTitle} numberOfLines={1}>
+          {detail?.destination.name ?? "Explore destination"}
+        </Text>
+        <View style={styles.headerActions}>
+          <Pressable
+            style={styles.iconButton}
+            onPress={() => void handleShare()}
+            disabled={!detail}
+            accessibilityRole="button"
+            accessibilityLabel="Share destination guide"
+            hitSlop={6}
+          >
+            <MaterialIcons name="share" size={19} color={stitchColors.onSurface} />
+          </Pressable>
+          <Pressable
+            style={styles.iconButton}
+            onPress={() => selectTab("askme")}
+            accessibilityRole="button"
+            accessibilityLabel="Ask Me about this destination"
+            hitSlop={6}
+          >
+            <MaterialIcons name="auto-awesome" size={19} color={stitchColors.primaryAccessible} />
+          </Pressable>
+        </View>
       </View>
 
-      {pillar === "rides" ? (
-        <View style={styles.cardsList}>
-          {MOBILE_RIDES.map((ride) => (
-            <View key={ride.id} style={styles.stayCard}>
-              <View style={styles.stayBody}>
-                <View style={styles.stayTopRow}>
-                  <Text style={styles.stayTitle}>{ride.title}</Text>
-                  <Text style={styles.stayRating}>{ride.registrationPlate}</Text>
-                </View>
-                <Text style={styles.stayLoc}>{ride.pickupHubLabel}</Text>
-                <Text style={styles.stayPrice}>
-                  {formatPaiseToInr(ride.dailyRatePaise)}{" "}
-                  <Text style={styles.stayPerNight}>/ day · 0% launch fee</Text>
-                </Text>
-              </View>
-            </View>
-          ))}
+      {loading ? (
+        <View style={styles.fullState}>
+          <ActivityIndicator size="large" color={stitchColors.primary} />
+          <Text style={styles.bodyText}>Loading this destination guide...</Text>
         </View>
-      ) : showMap ? (
-        <FreeMapAdapter
-          markers={filteredStays.map((s) => ({
-            id: s.id,
-            title: s.title,
-            subtitle: s.locationLabel,
-            pricePaise: s.pricePerNightPaise,
-            latitude: s.latitude,
-            longitude: s.longitude,
-          }))}
-          activeId={activeMarkerId}
-          onSelect={setActiveMarkerId}
-        />
+      ) : error || !detail ? (
+        <View style={styles.fullState}>
+          <MaterialIcons name="travel-explore" size={34} color={stitchColors.primaryAccessible} />
+          <Text style={styles.title}>We couldn’t load this destination</Text>
+          <Text style={styles.bodyText}>
+            Check your connection and try again. Only Hopstay destination records are shown.
+          </Text>
+          <Pressable style={styles.retryButton} onPress={() => void loadDestination()}>
+            <Text style={styles.retryText}>Retry</Text>
+          </Pressable>
+        </View>
       ) : (
-        <View style={styles.cardsList}>
-          {/* Scapia-style Destination Quick Strip */}
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.destStrip}
-          >
-            {MOBILE_DESTINATIONS.map((dest) => (
+        <ScrollView contentContainerStyle={styles.content}>
+          {`${detail.destination.name} ${detail.destination.slug}`.toLowerCase().includes("goa") ? (
+            <StitchReferenceImage kind="goa" imageUri={detail.destination.imageUrl} style={styles.heroArtwork} />
+          ) : (
+            <View style={styles.heroArtwork}>
+              <MaterialIcons name="landscape" size={54} color={stitchColors.primaryAccessible} />
+            </View>
+          )}
+          <View style={styles.destinationIntro}>
+            {detail.destination.bestSeason ? (
+              <View style={styles.seasonBadge}>
+                <Text style={styles.seasonText}>Best time: {detail.destination.bestSeason}</Text>
+              </View>
+            ) : null}
+            <Text style={styles.headline}>{detail.destination.name}, {detail.destination.stateName}</Text>
+            <Text style={styles.bodyText}>{detail.destination.tagline}</Text>
+          </View>
+
+          <View style={styles.destinationModes}>
+            {([
+              ["stays", "Stays", "hotel"],
+              ["scooters", "Scooties", "two-wheeler"],
+              ["cars", "Cars", "directions-car"],
+            ] as const).map(([value, label, icon]) => (
               <Pressable
-                key={dest.id}
-                onPress={() => setQuery(dest.cityName)}
-                style={styles.destCard}
+                key={value}
+                style={[styles.destinationMode, inventoryMode === value && styles.destinationModeActive]}
+                onPress={() => setInventoryMode(value)}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: inventoryMode === value }}
               >
-                <Text style={styles.destSeason}>{dest.bestSeason}</Text>
-                <Text style={styles.destTitle}>{dest.name}</Text>
-                <Text style={styles.destPrice}>
-                  From {formatPaiseToInr(dest.startingPricePaise)}/night
+                <MaterialIcons
+                  name={icon}
+                  size={16}
+                  color={inventoryMode === value ? stitchColors.onPrimary : stitchColors.secondary}
+                />
+                <Text style={inventoryMode === value ? styles.destinationModeActiveText : styles.destinationModeText}>
+                  {label}
                 </Text>
               </Pressable>
             ))}
-          </ScrollView>
+          </View>
 
-          {/* Airbnb-style Stay Cards */}
-          {filteredStays.map((stay) => (
+          <View style={styles.aiCallout}>
+            <MaterialIcons name="auto-awesome" size={20} color={stitchColors.primaryAccessible} />
+            <View style={styles.aiCopy}>
+              <Text style={styles.title}>Plan a visit with Ask Me</Text>
+              <Text style={styles.bodyText}>
+                Ask for ideas grounded in this destination and current Hopstay inventory.
+              </Text>
+            </View>
             <Pressable
-              key={stay.id}
-              onPress={() => setSelectedStay(stay)}
-              style={styles.stayCard}
+              style={styles.aiButton}
+              onPress={() => selectTab("askme")}
+              accessibilityRole="button"
             >
-              <View style={styles.stayPhotoPlaceholder}>
-                <View style={styles.trustPill}>
-                  <Text style={styles.trustText}>{stay.trustBadge}</Text>
-                </View>
-              </View>
-              <View style={styles.stayBody}>
-                <View style={styles.stayTopRow}>
-                  <Text style={styles.stayTitle}>{stay.title}</Text>
-                  <Text style={styles.stayRating}>
-                    ★ {stay.rating.toFixed(2)}
-                  </Text>
-                </View>
-                <Text style={styles.stayLoc}>{stay.locationLabel}</Text>
-                <Text style={styles.stayPrice}>
-                  {formatPaiseToInr(stay.pricePerNightPaise)}{" "}
-                  <Text style={styles.stayPerNight}>/ night</Text>
+              <Text style={styles.aiButtonText}>Ask Me</Text>
+            </Pressable>
+          </View>
+
+          <View style={styles.section}>
+            <View style={styles.sectionHeader}>
+              <Text style={styles.sectionTitle}>Places to explore</Text>
+              <Text style={styles.countText}>{detail.nearbyAttractions.length}</Text>
+            </View>
+            {detail.nearbyAttractions.length === 0 ? (
+              <View style={styles.emptyCard}>
+                <Text style={styles.title}>No published places yet</Text>
+                <Text style={styles.bodyText}>
+                  Hopstay’s verified destination records will appear here when available.
                 </Text>
               </View>
-            </Pressable>
-          ))}
+            ) : (
+              detail.nearbyAttractions.map((place) => (
+                <AttractionCard key={place.id} place={place} />
+              ))
+            )}
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>
+              {inventoryMode === "stays" ? "Stays in this area" : inventoryMode === "cars" ? "Cars in this area" : "Scooties in this area"}
+            </Text>
+            {inventoryLoading ? (
+              <View style={styles.inlineState}>
+                <ActivityIndicator color={stitchColors.primary} />
+                <Text style={styles.bodyText}>Loading current listings...</Text>
+              </View>
+            ) : inventoryError ? (
+              <View style={styles.emptyCard}>
+                <Text style={styles.bodyText}>Couldn’t load current listings.</Text>
+                <Pressable style={styles.retryButton} onPress={() => setInventoryRetry((retry) => retry + 1)}>
+                  <Text style={styles.retryText}>Retry</Text>
+                </Pressable>
+              </View>
+            ) : (
+              <>
+                {inventoryMode === "stays" ? stays.map((stay) => (
+                  <Pressable
+                    key={stay.id}
+                    style={styles.stayCard}
+                    onPress={() => navigate("StayDetail", {
+                      slug: stay.slug,
+                      checkInDate,
+                      checkOutDate,
+                      guestsCount,
+                    })}
+                    accessibilityRole="button"
+                    accessibilityLabel={`View stay ${stay.title}`}
+                  >
+                    <StitchReferenceImage kind="villa" imageUri={stay.imageUrl} style={styles.stayImage} illustrative={!stay.imageUrl} />
+                    <View style={styles.stayCopy}>
+                      <Text style={styles.placeName} numberOfLines={1}>{stay.title}</Text>
+                      <Text style={styles.bodyText} numberOfLines={1}>{stay.locationLabel}</Text>
+                      <Text style={styles.priceText}>{formatPaiseToInr(stay.basePricePaise)} / night</Text>
+                    </View>
+                  </Pressable>
+                )) : null}
+                {inventoryMode !== "stays" ? vehicles
+                  .filter((vehicle) =>
+                    inventoryMode === "cars"
+                      ? vehicle.vehicleType.toUpperCase().includes("CAR")
+                      : !vehicle.vehicleType.toUpperCase().includes("CAR")
+                  )
+                  .map((vehicle) => (
+                  <Pressable
+                    key={vehicle.id}
+                    style={styles.stayCard}
+                    onPress={() => navigate("RentalBooking", {
+                      vehicle,
+                      pickupDate: checkInDate,
+                      returnDate: checkOutDate,
+                    })}
+                    accessibilityRole="button"
+                    accessibilityLabel={`View rental ${vehicle.title}`}
+                  >
+                    <StitchReferenceImage
+                      kind={vehicle.vehicleType.toUpperCase().includes("CAR") ? "car" : "scooter"}
+                      imageUri={vehicle.imageUrl}
+                      style={styles.stayImage}
+                      illustrative={!vehicle.imageUrl}
+                    />
+                    <View style={styles.stayCopy}>
+                      <Text style={styles.placeName} numberOfLines={1}>{vehicle.title}</Text>
+                      <Text style={styles.bodyText} numberOfLines={1}>{vehicle.pickupHubLabel}</Text>
+                      <Text style={styles.priceText}>{formatPaiseToInr(vehicle.dailyRatePaise)} / day</Text>
+                    </View>
+                  </Pressable>
+                )) : null}
+                {inventoryMode === "stays" ? !stays.length ? (
+                  <View style={styles.emptyCard}>
+                    <Text style={styles.title}>No current listings here yet</Text>
+                    <Text style={styles.bodyText}>Try Explore to see all available Hopstay listings.</Text>
+                    <Pressable style={styles.retryButton} onPress={() => selectTab("explore")}>
+                      <Text style={styles.retryText}>Explore listings</Text>
+                    </Pressable>
+                  </View>
+                ) : null : !vehicles.some((vehicle) =>
+                  inventoryMode === "cars"
+                    ? vehicle.vehicleType.toUpperCase().includes("CAR")
+                    : !vehicle.vehicleType.toUpperCase().includes("CAR")
+                ) ? (
+                  <View style={styles.emptyCard}>
+                    <Text style={styles.title}>No current rentals here yet</Text>
+                    <Text style={styles.bodyText}>Approved rentals will appear when listed in this area.</Text>
+                  </View>
+                ) : null}
+              </>
+            )}
+          </View>
+        </ScrollView>
+      )}
+    </View>
+  );
+}
+
+function AttractionCard({ place }: { place: AttractionItem }) {
+  const isWaterfall = `${place.name} ${place.category}`.toLowerCase().includes("fall");
+  return (
+    <View style={styles.placeCard}>
+      {isWaterfall ? (
+        <StitchReferenceImage kind="waterfall" style={styles.placeArtwork} illustrative />
+      ) : (
+        <View style={styles.placeArtwork}>
+          <MaterialIcons name="place" size={28} color={stitchColors.primaryAccessible} />
         </View>
       )}
-
-      {/* Zero-Cost Autocomplete Modal */}
-      <Modal visible={searchOpen} animationType="slide" transparent>
-        <View style={styles.modalBackdrop}>
-          <View style={styles.modalSheet}>
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Where in India?</Text>
-              <Pressable onPress={() => setSearchOpen(false)}>
-                <Text style={styles.modalClose}>Done</Text>
-              </Pressable>
-            </View>
-
-            <TextInput
-              autoFocus
-              value={query}
-              onChangeText={(t) => void handleQueryChange(t)}
-              placeholder="Search Goa, Udaipur, Jaipur, Manali..."
-              placeholderTextColor={colors.mutedText}
-              style={styles.modalInput}
-            />
-
-            <ScrollView style={styles.suggestionsList}>
-              {suggestions.map((item) => (
-                <Pressable
-                  key={item.id}
-                  onPress={() => {
-                    setQuery(item.name);
-                    setSearchOpen(false);
-                  }}
-                  style={styles.suggestionRow}
-                >
-                  <Text style={styles.suggestionName}>{item.name}</Text>
-                  <Text style={styles.suggestionSub}>{item.subtitle}</Text>
-                </Pressable>
-              ))}
-            </ScrollView>
-          </View>
-        </View>
-      </Modal>
-
-      {/* Stay Detail & Reserve Sheet (Phase 3) */}
-      <Modal visible={Boolean(selectedStay)} animationType="slide" transparent>
-        {selectedStay ? (
-          <View style={styles.modalBackdrop}>
-            <View style={styles.modalSheet}>
-              <View style={styles.modalHeader}>
-                <Text style={styles.modalTitle}>{selectedStay.title}</Text>
-                <Pressable onPress={() => setSelectedStay(null)}>
-                  <Text style={styles.modalClose}>Close</Text>
-                </Pressable>
-              </View>
-
-              <Text style={styles.suggestionSub}>
-                {selectedStay.locationLabel} · ★ {selectedStay.rating.toFixed(2)} ·{" "}
-                {selectedStay.trustBadge}
-              </Text>
-
-              <View style={[styles.stayCard, { marginTop: 14, padding: 14 }]}>
-                <Text style={styles.stayTitle}>Select Nights</Text>
-                <View style={{ flexDirection: "row", gap: 10, marginTop: 10 }}>
-                  {[1, 2, 3, 5].map((n) => (
-                    <Pressable
-                      key={n}
-                      onPress={() => setNights(n)}
-                      style={[
-                        styles.catChip,
-                        nights === n && styles.catChipActive,
-                      ]}
-                    >
-                      <Text
-                        style={[
-                          styles.catChipText,
-                          nights === n && styles.catChipTextActive,
-                        ]}
-                      >
-                        {n} Night{n > 1 ? "s" : ""}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </View>
-
-                <Text style={[styles.stayPrice, { marginTop: 14 }]}>
-                  Total with GST (12%):{" "}
-                  {formatPaiseToInr(
-                    Math.round(selectedStay.pricePerNightPaise * nights * 1.12)
-                  )}
-                </Text>
-              </View>
-
-              <Pressable
-                onPress={() => setDigiLockerVerified(true)}
-                style={{
-                  marginTop: 12,
-                  borderRadius: radii.card,
-                  borderWidth: 1,
-                  borderColor: digiLockerVerified ? colors.success : colors.line,
-                  backgroundColor: colors.surface,
-                  padding: 12,
-                  alignItems: "center",
-                }}
-              >
-                <Text
-                  style={{
-                    color: digiLockerVerified ? colors.success : colors.ink,
-                    fontSize: 12,
-                    fontWeight: "700",
-                  }}
-                >
-                  {digiLockerVerified
-                    ? "✓ DigiLocker Verified (XXXXXXXX4321)"
-                    : "Verify Govt ID via DigiLocker (Required to Book)"}
-                </Text>
-              </Pressable>
-
-              <Pressable
-                disabled={!digiLockerVerified}
-                onPress={() => {
-                  const total = Math.round(
-                    selectedStay.pricePerNightPaise * nights * 1.12
-                  );
-                  const trip: MobileTripItem = {
-                    id: `mob-bk-${Date.now()}`,
-                    bookingRef: `TG-STAY-${Math.floor(1000 + Math.random() * 9000)}`,
-                    propertyTitle: selectedStay.title,
-                    locationLabel: selectedStay.locationLabel,
-                    checkInDate: "2026-12-20",
-                    checkOutDate: `2026-12-${20 + nights}`,
-                    nights,
-                    guestsCount: 2,
-                    totalAmountPaise: total,
-                    status: "CONFIRMED",
-                  };
-                  setSelectedStay(null);
-                  setDigiLockerVerified(false);
-                  onBooked?.(trip);
-                }}
-                style={{
-                  marginTop: 14,
-                  backgroundColor: digiLockerVerified ? colors.primary : colors.mutedText,
-                  borderRadius: radii.pill,
-                  paddingVertical: 14,
-                  alignItems: "center",
-                }}
-              >
-                <Text style={{ color: colors.surface, fontWeight: "700" }}>
-                  {digiLockerVerified
-                    ? "Reserve & Confirm Pass"
-                    : "Verify DigiLocker First"}
-                </Text>
-              </Pressable>
-            </View>
-          </View>
+      <View style={styles.placeContent}>
+        <Text style={styles.placeCategory}>{place.category}</Text>
+        <Text style={styles.placeName}>{place.name}</Text>
+        <Text style={styles.bodyText}>{place.description}</Text>
+        {place.famousFor ? (
+          <Text style={styles.placeNote}>Known for: {place.famousFor}</Text>
         ) : null}
-      </Modal>
+        {place.entryFeePaise > 0 ? (
+          <Text style={styles.priceText}>Entry fee: {formatPaiseToInr(place.entryFeePaise)}</Text>
+        ) : null}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { gap: spacing.sm },
-  searchPill: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: colors.line,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: 12,
-  },
-  searchTitle: { fontSize: 14, fontWeight: "700", color: colors.ink },
-  searchSub: { fontSize: 11, color: colors.mutedText, marginTop: 2 },
-  pillarRow: { flexDirection: "row", gap: spacing.sm },
-  pillarBtn: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: colors.line,
-    paddingVertical: 9,
-    alignItems: "center",
-  },
-  pillarBtnActive: { backgroundColor: colors.ink, borderColor: colors.ink },
-  pillarText: { fontSize: 12, fontWeight: "600", color: colors.inkSoft },
-  pillarTextActive: { color: colors.surface },
-  catRail: { gap: 8, paddingVertical: 4 },
-  catChip: {
-    borderRadius: radii.pill,
-    borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.surface,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-  },
-  catChipActive: { backgroundColor: colors.ink, borderColor: colors.ink },
-  catChipText: { fontSize: 12, fontWeight: "600", color: colors.inkSoft },
-  catChipTextActive: { color: colors.surface },
-  sectionHeader: {
+  root: { flex: 1, backgroundColor: stitchColors.surface },
+  header: {
+    minHeight: 56,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginTop: 4,
-  },
-  sectionTitle: { fontSize: 16, fontWeight: "700", color: colors.ink },
-  mapToggleBtn: {
-    backgroundColor: colors.ink,
-    borderRadius: radii.pill,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-  },
-  mapToggleText: { color: colors.surface, fontSize: 12, fontWeight: "700" },
-  cardsList: { gap: spacing.md },
-  destStrip: { gap: 10 },
-  destCard: {
-    width: 210,
-    backgroundColor: colors.ink,
-    borderRadius: radii.card,
-    padding: spacing.md,
-  },
-  destSeason: {
-    fontSize: 10,
-    fontWeight: "700",
-    color: colors.terracottaSoft,
-    textTransform: "uppercase",
-  },
-  destTitle: {
-    marginTop: 6,
-    fontSize: 14,
-    fontWeight: "700",
-    color: colors.surface,
-  },
-  destPrice: {
-    marginTop: 10,
-    fontSize: 12,
-    fontWeight: "600",
-    color: colors.line,
-  },
-  stayCard: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.card,
-    borderWidth: 1,
-    borderColor: colors.line,
-    overflow: "hidden",
-  },
-  stayPhotoPlaceholder: {
-    height: 150,
-    backgroundColor: colors.inkSoft,
-    padding: 12,
-    alignItems: "flex-start",
-  },
-  trustPill: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-  },
-  trustText: { fontSize: 11, fontWeight: "700", color: colors.ink },
-  stayBody: { padding: spacing.md },
-  stayTopRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  stayTitle: { fontSize: 15, fontWeight: "700", color: colors.ink },
-  stayRating: { fontSize: 12, fontWeight: "700", color: colors.ink },
-  stayLoc: { fontSize: 12, color: colors.mutedText, marginTop: 2 },
-  stayPrice: {
-    marginTop: 8,
-    fontSize: 14,
-    fontWeight: "700",
-    color: colors.ink,
-  },
-  stayPerNight: { fontWeight: "400", color: colors.mutedText, fontSize: 12 },
-  modalBackdrop: {
-    flex: 1,
-    backgroundColor: "rgba(25,56,47,0.45)",
-    justifyContent: "flex-end",
-  },
-  modalSheet: {
-    backgroundColor: colors.paper,
-    borderTopLeftRadius: radii.pass,
-    borderTopRightRadius: radii.pass,
-    padding: spacing.lg,
-    minHeight: "70%",
-  },
-  modalHeader: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: spacing.md,
-  },
-  modalTitle: { fontSize: 18, fontWeight: "700", color: colors.ink },
-  modalClose: { fontSize: 14, fontWeight: "700", color: colors.terracotta },
-  modalInput: {
-    backgroundColor: colors.surface,
-    borderRadius: radii.input,
-    borderWidth: 1,
-    borderColor: colors.line,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: colors.ink,
-  },
-  suggestionsList: { marginTop: spacing.md },
-  suggestionRow: {
-    paddingVertical: 12,
+    paddingHorizontal: 12,
     borderBottomWidth: 1,
-    borderBottomColor: colors.muted,
+    borderBottomColor: stitchColors.outlineVariant,
+    backgroundColor: stitchColors.surfaceContainerLowest,
   },
-  suggestionName: { fontSize: 14, fontWeight: "700", color: colors.ink },
-  suggestionSub: { fontSize: 12, color: colors.mutedText, marginTop: 2 },
+  iconButton: {
+    width: 44,
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: stitchRadii.full,
+    backgroundColor: stitchColors.surfaceContainerLow,
+  },
+  headerTitle: { ...stitchTypography.titleMd, color: stitchColors.onSurface, flex: 1, textAlign: "center" },
+  headerActions: { flexDirection: "row", gap: 4 },
+  content: { padding: stitchSpacing.gutterMd, gap: stitchSpacing.gutterMd, paddingBottom: 32 },
+  fullState: { flex: 1, alignItems: "center", justifyContent: "center", padding: 28, gap: 14 },
+  heroArtwork: {
+    aspectRatio: 16 / 9,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: stitchRadii.md,
+    backgroundColor: stitchColors.surfaceVariant,
+    position: "relative",
+  },
+  destinationIntro: { gap: 8 },
+  seasonBadge: {
+    alignSelf: "flex-start",
+    backgroundColor: stitchColors.surfaceContainerLowest,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: stitchRadii.full,
+  },
+  seasonText: { ...stitchTypography.labelMd, color: stitchColors.onSurface },
+  headline: { ...stitchTypography.headlineLgMobile, color: stitchColors.onSurface },
+  title: { ...stitchTypography.titleMd, color: stitchColors.onSurface },
+  bodyText: { ...stitchTypography.bodyMd, color: stitchColors.onSurfaceVariant },
+  retryButton: {
+    minHeight: 48,
+    minWidth: 120,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: 20,
+    backgroundColor: stitchColors.primary,
+    borderRadius: stitchRadii.full,
+  },
+  retryText: { ...stitchTypography.labelLg, color: stitchColors.onPrimary },
+  aiCallout: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    padding: 14,
+    backgroundColor: stitchColors.surfaceContainerLowest,
+    borderWidth: 1,
+    borderColor: stitchColors.outlineVariant,
+    borderRadius: stitchRadii.md,
+  },
+  aiCopy: { flex: 1, gap: 4 },
+  aiButton: { minHeight: 44, justifyContent: "center", paddingHorizontal: 12 },
+  aiButtonText: { ...stitchTypography.labelMd, color: stitchColors.primaryAccessible },
+  destinationModes: { flexDirection: "row", gap: 8 },
+  destinationMode: { minHeight: 40, flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, borderWidth: 1, borderColor: stitchColors.outlineVariant, borderRadius: stitchRadii.full, backgroundColor: stitchColors.surfaceContainerLowest },
+  destinationModeActive: { backgroundColor: stitchColors.primaryAccessible, borderColor: stitchColors.primaryAccessible },
+  destinationModeText: { ...stitchTypography.labelMd, color: stitchColors.onSurface },
+  destinationModeActiveText: { ...stitchTypography.labelMd, color: stitchColors.onPrimary },
+  section: { gap: 12 },
+  sectionHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
+  sectionTitle: { ...stitchTypography.headlineSm, color: stitchColors.onSurface },
+  countText: { ...stitchTypography.monoSm, color: stitchColors.onSurfaceVariant },
+  emptyCard: { padding: 18, gap: 8, backgroundColor: stitchColors.surfaceContainerLowest, borderRadius: stitchRadii.md, borderWidth: 1, borderColor: stitchColors.outlineVariant },
+  placeCard: {
+    overflow: "hidden",
+    backgroundColor: stitchColors.surfaceContainerLowest,
+    borderWidth: 1,
+    borderColor: stitchColors.outlineVariant,
+    borderRadius: stitchRadii.md,
+  },
+  placeArtwork: {
+    aspectRatio: 4 / 3,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: stitchColors.surfaceContainer,
+  },
+  placeContent: { padding: 14, gap: 6 },
+  placeCategory: { ...stitchTypography.labelSm, color: stitchColors.primaryAccessible, textTransform: "uppercase" },
+  placeName: { ...stitchTypography.titleMd, color: stitchColors.onSurface },
+  placeNote: { ...stitchTypography.bodySm, color: stitchColors.onSurfaceVariant },
+  priceText: { ...stitchTypography.monoMd, color: stitchColors.onSurface },
+  inlineState: { minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10 },
+  stayCard: { flexDirection: "row", minHeight: 100, overflow: "hidden", borderWidth: 1, borderColor: stitchColors.outlineVariant, borderRadius: stitchRadii.md, backgroundColor: stitchColors.surfaceContainerLowest },
+  stayImage: { width: 110 },
+  stayCopy: { flex: 1, justifyContent: "center", gap: 5, padding: 12 },
 });

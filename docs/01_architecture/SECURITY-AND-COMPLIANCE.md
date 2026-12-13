@@ -1,5 +1,5 @@
-# Indian Travelgo: Security, Authentication & Statutory Compliance Architecture
-**Platform**: Indian Travelgo (*Stay. Explore. Ride. Discover. All in One Place*)  
+# HopStay: Security, Authentication & Statutory Compliance Architecture
+**Platform**: HopStay (*Stay. Explore. Ride. Discover. All in One Place*)  
 **Document**: Architectural Blueprint & Specification  
 **Path**: `docs/01_architecture/SECURITY-AND-COMPLIANCE.md`  
 **Status**: APPROVED / PRODUCTION-READY  
@@ -8,7 +8,7 @@
 
 ## 1. Security Architecture Overview
 
-Indian Travelgo handles high-trust financial transactions, sensitive personal identity information (Aadhaar, PAN, Driving Licenses), and physical handover operations for vehicle rentals and accommodations. The security framework is implemented using **Spring Security 6 (Stateless)** on Java 21, adhering to zero-trust architecture, Indian regulatory statutes, and defensive cryptographic standards.
+HopStay handles high-trust financial transactions, sensitive personal identity information (Aadhaar, PAN, Driving Licenses), and physical handover operations for vehicle rentals and accommodations. The security framework is implemented using **Spring Security 6 (Stateless)** on Java 21, adhering to zero-trust architecture, Indian regulatory statutes, and defensive cryptographic standards.
 
 ```mermaid
 flowchart TD
@@ -109,7 +109,7 @@ In India, commercial SMS must strictly comply with the Telecom Regulatory Author
 ### 3.1 Fast2SMS Specifications & DLT Templates
 - **Channel**: DLT Registered Entity ID + Registered Header ID (e.g., `TRVLGO`).
 - **DLT Message Template ID**: Registered with Indian telecom operators (Jio / Airtel / Vi).
-  - Template: `Your Indian Travelgo verification code is {#var#}. Valid for 5 minutes. Do not share this OTP with anyone.`
+  - Template: `Your HopStay verification code is {#var#}. Valid for 5 minutes. Do not share this OTP with anyone.`
 - **OTP Characteristics**:
   - Length: **6 decimal digits** generated via `java.security.SecureRandom`.
   - Time-To-Live (TTL): **5 minutes** (`300` seconds).
@@ -123,7 +123,7 @@ To prevent SMS toll fraud and brute-force bombing attacks:
 - **Implementation**: Redis sorted sets (`ZADD` / `ZREMRANGEBYSCORE` / `ZCARD`).
 
 ```java
-package com.travellgo.auth.infrastructure.sms;
+package com.hopstay.auth.infrastructure.sms;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -149,10 +149,10 @@ public class Fast2SmsOtpService {
     private final WebClient webClient;
     private final SecureRandom secureRandom = new SecureRandom();
 
-    @Value("${travellgo.sms.fast2sms.api-key}")
+    @Value("${hopstay.sms.fast2sms.api-key}")
     private String apiKey;
 
-    @Value("${travellgo.sms.fast2sms.dlt-template-id}")
+    @Value("${hopstay.sms.fast2sms.dlt-template-id}")
     private String dltTemplateId;
 
     private static final int OTP_EXPIRY_SECONDS = 300; // 5 minutes
@@ -251,7 +251,7 @@ public class Fast2SmsOtpService {
 
 ## 4. Role-Based Access Control (RBAC) Matrix
 
-Indian Travelgo enforces strict hierarchical Role-Based Access Control mapped directly to Spring Security `GrantedAuthority` representations and Next.js 15 route middleware.
+HopStay enforces strict hierarchical Role-Based Access Control mapped directly to Spring Security `GrantedAuthority` representations and Next.js 15 route middleware.
 
 ### 4.1 System Roles Definition
 - **`ROLE_GUEST`**: Verified customer eligible to book stays, rent vehicles, leave reviews, and ask questions via AskMe AI.
@@ -340,7 +340,7 @@ Partner banking information (Account Number, IFSC) is classified as Restricted F
 ### 6.1 JPA Attribute Converter Implementation
 
 ```java
-package com.travellgo.common.security.crypto;
+package com.hopstay.common.security.crypto;
 
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
@@ -367,7 +367,7 @@ public class Aes256GcmAttributeConverter implements AttributeConverter<String, S
     private static SecretKey secretKey;
     private final SecureRandom secureRandom = new SecureRandom();
 
-    @Value("${travellgo.security.encryption.master-key}")
+    @Value("${hopstay.security.encryption.master-key}")
     public void setSecretKey(String base64MasterKey) {
         byte[] decodedKey = Base64.getDecoder().decode(base64MasterKey);
         Aes256GcmAttributeConverter.secretKey = new SecretKeySpec(decodedKey, "AES");
@@ -434,9 +434,9 @@ public class Aes256GcmAttributeConverter implements AttributeConverter<String, S
 ## 7. Spring Security 6 Stateless Filter Configuration
 
 ```java
-package com.travellgo.config;
+package com.hopstay.config;
 
-import com.travellgo.auth.infrastructure.security.JwtAuthenticationFilter;
+import com.hopstay.auth.infrastructure.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -498,8 +498,8 @@ public class SecurityConfiguration {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(List.of(
                 "http://localhost:3000",
-                "https://travellgo.in",
-                "https://admin.travellgo.in"
+                "https://hopstay.in",
+                "https://admin.hopstay.in"
         ));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Idempotency-Key", "X-Requested-With"));

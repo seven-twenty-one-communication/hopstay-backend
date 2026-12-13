@@ -47,7 +47,7 @@ export function SiteHeader({
             t
           </span>
           <span className="text-[15px] font-bold tracking-tight text-[#172B3A]">
-            Indian Travelgo
+            HopStay
           </span>
         </Link>
 

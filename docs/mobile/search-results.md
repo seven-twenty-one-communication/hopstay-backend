@@ -1,7 +1,7 @@
 # Search Results Screen Specification
 
 > **Document Scope:** Filtered stay search results with Sorting, Filter Sheet, Map/List Toggle, Infinite Scroll Pagination, and No-Results Recovery.  
-> **Zero-Cost Map Rule:** Map view renders pins from TravelGo's internal PostGIS search response using visual map tiles only — **zero Google Places Search API calls**.  
+> **Zero-Cost Map Rule:** Map view renders pins from HopStay's internal PostGIS search response using visual map tiles only — **zero Google Places Search API calls**.  
 > **Related Docs:** [Search & Discovery](./search-and-discovery.md) · [Property Details](./property-details.md) · [Location Architecture](../01_architecture/LOCATION-AND-MAPS.md)
 
 ---
@@ -15,7 +15,7 @@ Help travellers compare verified Indian accommodations matching their destinatio
 ## 3. Entry Points
 - Submitting search from **Search & Discovery Modal**.
 - Tapping a Destination tile on **Explore** (e.g., *Udaipur*).
-- Deep link `travellgo://search?city=Goa&checkIn=2026-12-18&checkOut=2026-12-21&guests=2`.
+- Deep link `hopstay://search?city=Goa&checkIn=2026-12-18&checkOut=2026-12-21&guests=2`.
 
 ## 4. Layout & Visual Hierarchy
 1. **Top Search Summary Bar (`#FFFFFF`, `1px` `#E5E9E8` bottom border):**
@@ -50,7 +50,7 @@ Help travellers compare verified Indian accommodations matching their destinatio
   - Minimum Rating (`4.0+`, `4.5+`).
   - Sticky Footer: `Clear filters` + `Show 34 stays` (`#F36B45`).
 - `SortBottomSheet` — Radio options: `Recommended`, `Price: Low to High`, `Price: High to Low`, `Top Rated`, `Closest to Centre`.
-- `InteractivePriceMap` — Visual map SDK rendering PostGIS pin coordinates returned by TravelGo backend.
+- `InteractivePriceMap` — Visual map SDK rendering PostGIS pin coordinates returned by HopStay backend.
 - `MapPreviewCardPager` — Bottom horizontal card synced to map pins.
 - `FloatingMapListToggle` — High-contrast `#172B3A` floating pill.
 
@@ -59,7 +59,7 @@ Help travellers compare verified Indian accommodations matching their destinatio
 - **Tap `Filter` Button:** Opens `FilterBottomSheet`; live count (`Show X stays`) updates as filters change (debounced count preview call).
 - **Tap `Map` Pill:** Cross-fades from List view to Map view preserving filters and scroll/selected item.
 - **Tap Map Price Pin:** Highlights pin in `#F36B45` and smoothly scrolls bottom preview pager to that stay.
-- **Pan Map:** Reveals `"Search this area"` button; tapping re-queries TravelGo PostGIS bounding box (`neLat, neLng, swLat, swLng`).
+- **Pan Map:** Reveals `"Search this area"` button; tapping re-queries HopStay PostGIS bounding box (`neLat, neLng, swLat, swLng`).
 - **Scroll to Bottom (List Mode):** Automatically loads next page (`cursor` pagination) via infinite scroll.
 
 ## 7. Navigation Behaviour
@@ -89,7 +89,7 @@ All Search endpoints below are **Proposed API Contract (Not Yet Implemented)**:
   - Helpful context: *"Try removing 1–2 filters or widening your price range."*
   - Two clear buttons: `Reset Filters` (`#F36B45` primary) + `Expand Dates ±3 Days` (secondary outline).
 - **No Results in Destination / Sold Out Dates:**
-  - Suggest nearby curated Indian destinations from TravelGo DB (e.g., *"Sold out in Old Manali for these dates — explore Vashisht or Naggar stays nearby"*).
+  - Suggest nearby curated Indian destinations from HopStay DB (e.g., *"Sold out in Old Manali for these dates — explore Vashisht or Naggar stays nearby"*).
 
 ## 12. Error State
 - **Search API Timeout / 5xx:** Show friendly retry card (`"Couldn't load search results"` + `Retry` button) without erasing user's selected filters.
@@ -116,6 +116,6 @@ All Search endpoints below are **Proposed API Contract (Not Yet Implemented)**:
 - [ ] Summary bar displays destination, dates, and guest count and opens Search modal on tap.
 - [ ] Filter Sheet updates live match count and applies filters (`price`, `property type`, `amenities`, `free cancellation`, `rating`) accurately.
 - [ ] Sorting supports Recommended, Price Low-High, Price High-Low, and Top Rated.
-- [ ] Map/List toggle switches smoothly without losing query or filter state; map renders pins strictly from TravelGo search API (zero Google Places API).
+- [ ] Map/List toggle switches smoothly without losing query or filter state; map renders pins strictly from HopStay search API (zero Google Places API).
 - [ ] Infinite scroll loads subsequent pages smoothly until `hasMore === false` (`"You've seen all 84 stays"` footer).
 - [ ] Empty state offers one-tap `Reset Filters` recovery.

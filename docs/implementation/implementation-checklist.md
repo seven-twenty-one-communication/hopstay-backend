@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — Implementation & Verification Checklist
+# HopStay (HopStay) — Implementation & Verification Checklist
 
 **Document Status:** Living Execution Checklist  
 **Last Updated:** December 1, 2026  
@@ -58,9 +58,9 @@
 ## 2. Wave 2: Ask Me AI & Local Rental Vendors
 
 ### 2.1 Grounded "Ask Me" Concierge (`askme_`)
-- [ ] Implement `POST /api/v1/askme/query` retrieving exclusively from TravelGo `loc_`, `prop_`, and `veh_` database records.
+- [ ] Implement `POST /api/v1/askme/query` retrieving exclusively from HopStay `loc_`, `prop_`, and `veh_` database records.
 - [ ] Enforce strict structured JSON response schema (`summaryText`, `clarifyingQuestions[]`, `verifiedListings[]`, `curatedSuggestions[]`, `dataGapNotice`).
-- [ ] Add UI attribution badges clearly separating **Verified TravelGo Inventory** from **Curated Suggestions**.
+- [ ] Add UI attribution badges clearly separating **Verified HopStay Inventory** from **Curated Suggestions**.
 - [ ] Run anti-hallucination adversarial test suite (non-existent hotels, unverified availability, made-up prices).
 - [ ] Implement conversation history clear/delete controls and per-user rate/budget limits.
 

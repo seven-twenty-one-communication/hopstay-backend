@@ -1,7 +1,7 @@
-# Indian Travelgo — Master REST API Documentation
+# HopStay — Master REST API Documentation
 **Platform Tagline**: Stay. Explore. Ride. Discover. All in One Place.  
 **Version**: 1.0.0  
-**Base URL**: `https://api.travellgo.com/api/v1` (Production) / `http://localhost:8080/api/v1` (Local Dev)  
+**Base URL**: `https://api.hopstay.com/api/v1` (Production) / `http://localhost:8080/api/v1` (Local Dev)  
 **Protocol**: HTTPS / REST / JSON  
 **Content-Type**: `application/json; charset=UTF-8`  
 
@@ -43,7 +43,7 @@ Every successful API call returns a standardized envelope:
 Error responses follow the RFC 7807 Problem Details specification:
 ```json
 {
-  "type": "https://api.travellgo.com/errors/RESOURCE_LOCKED",
+  "type": "https://api.hopstay.com/errors/RESOURCE_LOCKED",
   "title": "Resource Conflict",
   "status": 409,
   "detail": "The requested dates for Mewar Heritage Haveli are currently locked by another booking transaction.",
@@ -65,10 +65,36 @@ Error responses follow the RFC 7807 Problem Details specification:
 
 ## 2. Authentication & Identity Module (`auth_`)
 
-### 2.1 Send OTP for Login / Registration
-- **Endpoint**: `POST /api/v1/auth/otp/send`
-- **Description**: Triggers a 6-digit SMS OTP via MSG91 to an Indian mobile number (+91).
-- **Rate Limit**: 3 requests per 10 minutes per mobile number.
+### 2.1 Authentication API status
+
+The examples below are historical proposals and do not match the implemented API. The current OTP endpoints are:
+- Request: `POST /api/v1/auth/otp/request` with `channel` (`EMAIL` or `PHONE`) and `target`. The selected channel is the only one used.
+- Verify: `POST /api/v1/auth/otp/verify` with `challengeId`, six-digit `code`, `acceptTerms`, and `acceptPrivacy`.
+
+The request returns `202 Accepted` with `challengeId` and `expiresInSeconds`. OTPs expire in 300 seconds, allow five verification attempts, have a 60-second resend cooldown, and are rate-limited to three requests per 10 minutes per target and IP. SES SMTP delivers email; 2Factor delivers Indian phone OTPs.
+
+Request example:
+```json
+{
+  "channel": "PHONE",
+  "target": "+919876543210"
+}
+```
+
+`channel` is `EMAIL` or `PHONE`. Email requests use an email address as `target`. Phone requests accept a 10-digit Indian number or `+91` E.164 format. Messages are branded for HopStay.
+
+Verification example:
+```json
+{
+  "challengeId": "12e45678-e89b-12d3-a456-426614174000",
+  "code": "729415",
+  "acceptTerms": true,
+  "acceptPrivacy": true
+}
+```
+
+### Historical proposal: send mobile OTP (not implemented)
+The following legacy contract is not active.
 
 #### Request Body
 ```json
@@ -94,7 +120,7 @@ Error responses follow the RFC 7807 Problem Details specification:
 }
 ```
 
-### 2.2 Verify OTP & Obtain Tokens
+### Historical proposal: verify OTP (not implemented)
 - **Endpoint**: `POST /api/v1/auth/otp/verify`
 - **Description**: Validates OTP and returns JWT Access Token (15-min expiry) and Refresh Token (30-day expiry in HTTP-only cookie).
 
@@ -251,8 +277,8 @@ Error responses follow the RFC 7807 Problem Details specification:
       {
         "photoId": "pho_1a2b3c4d-01",
         "fileName": "haveli_facade_courtyard.webp",
-        "presignedUploadUrl": "https://storage.travellgo.com/properties/prop_8a2f1b4c/photos/pho_1a2b3c4d-01.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=900...",
-        "publicCdnUrl": "https://cdn.travellgo.com/properties/prop_8a2f1b4c/photos/pho_1a2b3c4d-01.webp",
+        "presignedUploadUrl": "https://storage.hopstay.com/properties/prop_8a2f1b4c/photos/pho_1a2b3c4d-01.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=900...",
+        "publicCdnUrl": "https://cdn.hopstay.com/properties/prop_8a2f1b4c/photos/pho_1a2b3c4d-01.webp",
         "expiresAt": "2026-11-23T18:47:00Z"
       }
     ]
@@ -367,7 +393,7 @@ Error responses follow the RFC 7807 Problem Details specification:
 ## 4. Commercial Vehicle Rental Module (`veh_`)
 
 > [!IMPORTANT]
-> **Strict Regulatory Mandate**: Indian Travelgo strictly facilitates commercial rental vehicles with **yellow-on-black commercial number plates**, compliant with the *Rent a Cab Scheme 1989* and *Rent a Motorcycle Scheme 1997*. Private white-plate P2P rentals are illegal and strictly rejected during verification.
+> **Strict Regulatory Mandate**: HopStay strictly facilitates commercial rental vehicles with **yellow-on-black commercial number plates**, compliant with the *Rent a Cab Scheme 1989* and *Rent a Motorcycle Scheme 1997*. Private white-plate P2P rentals are illegal and strictly rejected during verification.
 
 ### 4.1 Register Commercial Vehicle
 - **Endpoint**: `POST /api/v1/vehicles`
@@ -541,10 +567,10 @@ Error responses follow the RFC 7807 Problem Details specification:
   "fuelLevelPercentage": 95,
   "existingScratchesRemarks": "Minor 2cm scuff on right front mudguard; documented in photo 3.",
   "photoUrls": {
-    "front": "https://cdn.travellgo.com/inspections/book_veh_7f8a/pickup_front.webp",
-    "rear": "https://cdn.travellgo.com/inspections/book_veh_7f8a/pickup_rear.webp",
-    "leftSide": "https://cdn.travellgo.com/inspections/book_veh_7f8a/pickup_left.webp",
-    "rightSide": "https://cdn.travellgo.com/inspections/book_veh_7f8a/pickup_right.webp"
+    "front": "https://cdn.hopstay.com/inspections/book_veh_7f8a/pickup_front.webp",
+    "rear": "https://cdn.hopstay.com/inspections/book_veh_7f8a/pickup_rear.webp",
+    "leftSide": "https://cdn.hopstay.com/inspections/book_veh_7f8a/pickup_left.webp",
+    "rightSide": "https://cdn.hopstay.com/inspections/book_veh_7f8a/pickup_right.webp"
   },
   "customerDrivingLicenseVerified": true,
   "customerDlNumber": "GA0320210008412",
@@ -586,10 +612,10 @@ Error responses follow the RFC 7807 Problem Details specification:
   "fuelShortageDeductionPaise": 5000,
   "damageClaimPaise": 0,
   "photoUrls": {
-    "front": "https://cdn.travellgo.com/inspections/book_veh_7f8a/return_front.webp",
-    "rear": "https://cdn.travellgo.com/inspections/book_veh_7f8a/return_rear.webp",
-    "leftSide": "https://cdn.travellgo.com/inspections/book_veh_7f8a/return_left.webp",
-    "rightSide": "https://cdn.travellgo.com/inspections/book_veh_7f8a/return_right.webp"
+    "front": "https://cdn.hopstay.com/inspections/book_veh_7f8a/return_front.webp",
+    "rear": "https://cdn.hopstay.com/inspections/book_veh_7f8a/return_rear.webp",
+    "leftSide": "https://cdn.hopstay.com/inspections/book_veh_7f8a/return_left.webp",
+    "rightSide": "https://cdn.hopstay.com/inspections/book_veh_7f8a/return_right.webp"
   },
   "helmetsReturnedCount": 2,
   "customerReturnOtp": "918374"

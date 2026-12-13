@@ -5,10 +5,10 @@ applyTo: "packages/design-tokens/**"
 # Design Tokens Package Instructions (`packages/design-tokens/**`)
 
 1. **Single Source of Truth:**
-   - `@travellgo/design-tokens` exports platform-agnostic primitive and semantic design tokens consumed by both `apps/web` and `apps/mobile`.
+   - `@hopstay/design-tokens` exports platform-agnostic primitive and semantic design tokens consumed by both `apps/web` and `apps/mobile`.
    - Keep zero platform-specific imports (`react-native`, `next`, `window`, `document`) inside this package.
 
-2. **Approved TravelGo Brand Palette:**
+2. **Approved HopStay Brand Palette:**
    - Authoritative brand colours defined in `docs/design-system/colour-system.md`:
      - Primary Orange: `#F36B45` (Accessible small text `#C74723`, Soft `#FDECE7`, Hover `#DF5731`)
      - Deep Navy: `#172B3A` (Soft `#2C4355`)

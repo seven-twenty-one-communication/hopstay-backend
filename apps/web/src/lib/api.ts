@@ -43,7 +43,7 @@ export interface ConsentResponse {
 const API_BASE =
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080/api/v1";
 
-const STORAGE_KEY = "travellgo_auth_session";
+const STORAGE_KEY = "hopstay_auth_session";
 
 export interface StoredSession {
   accessToken: string;

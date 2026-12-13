@@ -1,13 +1,13 @@
-# Indian Travelgo — Accessibility Testing Specification
+# HopStay — Accessibility Testing Specification
 
 **Document Status:** Testing & QA Specification  
 **Standard Target:** WCAG 2.1 Level AA (Web) & Android TalkBack / iOS VoiceOver Parity (Mobile)
 
 ---
 
-## 1. Colour Contrast Verification (TravelGo Palette)
+## 1. Colour Contrast Verification (HopStay Palette)
 
-Because TravelGo's Primary Orange (`#F36B45`) is vibrant and energetic, strict contrast rules apply to text usage:
+Because HopStay's Primary Orange (`#F36B45`) is vibrant and energetic, strict contrast rules apply to text usage:
 
 | Combination | Contrast Ratio (Approx.) | WCAG AA Result | Mandatory Usage Rule |
 |---|---|---|---|

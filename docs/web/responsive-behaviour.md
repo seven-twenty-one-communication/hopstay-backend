@@ -1,4 +1,4 @@
-# TravelGo Web Application — Responsive Behaviour Specification
+# HopStay Web Application — Responsive Behaviour Specification
 
 **Cross-References:** [Web Overview](./web-overview.md) · [Navigation](./navigation.md) · [Search Results](./search-results.md) · [Property Details](./property-details.md)
 
@@ -6,7 +6,7 @@
 
 ## 1. Breakpoint System & Layout Grids
 
-TravelGo Web uses a mobile-first CSS breakpoint architecture aligned across Tailwind CSS and `@travellgo/design-tokens`:
+HopStay Web uses a mobile-first CSS breakpoint architecture aligned across Tailwind CSS and `@hopstay/design-tokens`:
 
 | Tier | Viewport Width | Target Devices | Grid Columns | Horizontal Gutter / Margin | Max Content Width |
 |---|---|---|---|---|---|
@@ -20,7 +20,7 @@ TravelGo Web uses a mobile-first CSS breakpoint architecture aligned across Tail
 
 ## 2. Typography & Spacing Scaling
 
-Approved TravelGo palette (`#F36B45`, `#172B3A`, `#F7F4EF`, `#E5E9E8`, `#FFFFFF`) applies identically across all breakpoints. Typography scales smoothly between Mobile and Desktop:
+Approved HopStay palette (`#F36B45`, `#172B3A`, `#F7F4EF`, `#E5E9E8`, `#FFFFFF`) applies identically across all breakpoints. Typography scales smoothly between Mobile and Desktop:
 
 | Token | Mobile (`<768px`) | Tablet (`768–1279px`) | Desktop (`>=1280px`) |
 |---|---|---|---|

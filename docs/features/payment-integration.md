@@ -14,7 +14,7 @@ The Payment Integration module handles INR (`₹`) payment collection (UPI, Card
 
 ### Mandatory Financial & Trust Rules
 1. **Frontend Callback Is Never Proof of Payment:** Gateway SDK `onSuccess` callbacks only trigger a backend verification/polling state (`"Confirming your payment..."`). Booking confirmation occurs **exclusively** after server-side signature verification and/or trusted gateway webhook validation (`payment.captured` / verified order status).
-2. **Do Not Represent Settlement as Legal Escrow Unless Verified:** Until specific gateway escrow/nodal products and legal treatments are verified, TravelGo tracks funds using supported gateway settlements plus an auditable double-entry internal ledger (`pay_ledger_entries`) — never misrepresenting standard gateway settlement as regulated escrow in UI copy.
+2. **Do Not Represent Settlement as Legal Escrow Unless Verified:** Until specific gateway escrow/nodal products and legal treatments are verified, HopStay tracks funds using supported gateway settlements plus an auditable double-entry internal ledger (`pay_ledger_entries`) — never misrepresenting standard gateway settlement as regulated escrow in UI copy.
 3. **All Monetary Values in Paise (`BIGINT`):** Zero floating-point arithmetic anywhere in DTOs, webhooks, refunds, or ledger calculations.
 4. **Idempotent Webhooks & Retries:** Every payment creation, capture, webhook event (`gatewayEventId`), and refund operation is idempotent to safely absorb duplicate webhooks or flaky Indian mobile networks.
 5. **Late Payment / Expiry Race Protection:** If a gateway payment succeeds *after* the 10-minute booking hold expired and another user booked the dates, the backend MUST NOT double-book; it marks the late payment for **automatic full refund** and notifies the traveller clearly.
@@ -68,7 +68,7 @@ flowchart TD
 ## 3. Supported Indian Payment Methods & UX
 
 - **UPI (Primary):** GPay, PhonePe, Paytm, BHIM UPI Intent on mobile; Dynamic UPI QR & VPA entry on desktop web.
-- **Cards:** RuPay, Visa, Mastercard (Credit/Debit) with RBI-compliant 3DS/tokenization handled strictly inside PCI-DSS-compliant gateway SDK (TravelGo never stores raw card PAN/CVV).
+- **Cards:** RuPay, Visa, Mastercard (Credit/Debit) with RBI-compliant 3DS/tokenization handled strictly inside PCI-DSS-compliant gateway SDK (HopStay never stores raw card PAN/CVV).
 - **NetBanking & Wallets:** Major Indian banks (HDFC, ICICI, SBI, Axis, Kotak).
 - **Visual Polish:** Checkout payment summary uses `#F7F4EF` Warm Cream card with `#172B3A` bold INR total (`₹10,640`) and `#F36B45` `Pay ₹10,640` CTA. Verification spinner clearly reads *"Verifying payment with your bank — please do not press back"*.
 

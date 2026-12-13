@@ -6,6 +6,8 @@
 > 2. **NO mandatory Aadhaar, PAN, selfie, or KYC upload** for ordinary travellers. Collect only practical stay contact info (Full Name, Phone, Email, optional Arrival Time / Special Request).
 > **Related Docs:** [Property Details](./property-details.md) · [Payment Flow](./payment-flow.md) · [Payment & Ledger Architecture](../01_architecture/PAYMENT-AND-LEDGER.md)
 
+> **Current React Native build behavior:** Checkout can receive the dates and guest count selected from the Explore search sheet, validates them, then creates a backend reservation request and displays the returned price breakdown/status. Payment processing is not implemented; an `AWAITING_PAYMENT` reservation is not a confirmed booking. The listing search endpoint does not confirm availability for a selected date range.
+
 ---
 
 ## 1. Screen Purpose

@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — Development Phases & Delivery Sequence
+# HopStay (HopStay) — Development Phases & Delivery Sequence
 
 **Document Status:** Approved Execution Baseline  
 **Last Updated:** December 1, 2026  
@@ -8,12 +8,12 @@
 
 ## 1. Strategic Sequencing Principle
 
-Indian Travelgo delivers in a **two-wave MVP sequence** aligned with the **December 2026 5-Phase Plan** (`Dec 1 – Dec 31, 2026`):
+HopStay delivers in a **two-wave MVP sequence** aligned with the **December 2026 5-Phase Plan** (`Dec 1 – Dec 31, 2026`):
 
 1. **Wave 1 — Stay MVP + Internal Location Core (Phases 1–3, Target Gate 3: Dec 18, 2026):**
    - Complete Identity/OTP (no mandatory traveller Aadhaar/PAN/selfie), Design Token alignment (`#F36B45`, `#172B3A`, `#F7F4EF`, `#E5E9E8`, `#FFFFFF`), Internal PostGIS Location Engine (zero Google Places), Accommodation Search & Map/List Discovery, Property Detail, Wishlist, Atomic Stay Booking + Payment Verification, Trips Digital Travel Pass, and baseline Host/Admin moderation.
 2. **Wave 2 — Local Rental Vendors + Ask Me AI + Full Operations Polish (Phases 4–5, Target Gates 4–5: Dec 24 – Dec 31, 2026):**
-   - Grounded *Ask Me* AI concierge returning structured cards from TravelGo DB, separate Local Rental Vendor onboarding (free onboarding & 0% initial commission), commercial compliance review & 4-photo + OTP handover, double-blind reviews, notifications, security/load hardening, and release candidates.
+   - Grounded *Ask Me* AI concierge returning structured cards from HopStay DB, separate Local Rental Vendor onboarding (free onboarding & 0% initial commission), commercial compliance review & 4-photo + OTP handover, double-blind reviews, notifications, security/load hardening, and release candidates.
 
 > **Current Codebase Baseline (Verified Dec 1, 2026):**
 > - `backend/app` currently contains Phase 1 Identity scaffolding (`IdentityController`, `IdentityAuthService`, `OtpService`, `SesSmtpEmailOtpSender`, `TwoFactorPhoneOtpSender`, `JwtTokenService`) and Phase 2 Location scaffolding (`LocationController`, `InternalLocationProvider`, `GooglePlacesLocationProvider` stub).
@@ -35,12 +35,12 @@ flowchart LR
 ```
 
 ### Phase 1: Foundations, Design Tokens & Traveller Identity (`Dec 1 – Dec 5, 2026`)
-- **Objective:** Finalize frictionless Email/Phone OTP auth, JWT refresh rotation, lightweight user profile/consent, and migrate `@travellgo/design-tokens` to the approved `#F36B45 / #172B3A / #F7F4EF / #E5E9E8 / #FFFFFF` palette.
+- **Objective:** Finalize frictionless Email/Phone OTP auth, JWT refresh rotation, lightweight user profile/consent, and migrate `@hopstay/design-tokens` to the approved `#F36B45 / #172B3A / #F7F4EF / #E5E9E8 / #FFFFFF` palette.
 - **Mobile Shell:** Lock the 5-tab bottom navigation order: `1. Explore`, `2. Ask Me`, `3. Wishlist`, `4. Trips`, `5. Profile`.
-- **Gate 1 Exit:** Traveller signs up/in via OTP (zero Aadhaar/PAN/selfie) on Web and Mobile, edits profile, and sees TravelGo's approved palette.
+- **Gate 1 Exit:** Traveller signs up/in via OTP (zero Aadhaar/PAN/selfie) on Web and Mobile, edits profile, and sees HopStay's approved palette.
 
 ### Phase 2: Internal Location Engine & Explore / Search / Map (`Dec 6 – Dec 11, 2026`)
-- **Objective:** Operationalize TravelGo's owned PostGIS + `pg_trgm` catalog (`loc_` tables + Flyway seeds for initial cities such as Goa, Jaipur, Udaipur, Manali, Indore — *illustrative*), zero Google Places Search calls, Airbnb-style collapsing Search Pill, category rails, and split List + Map views.
+- **Objective:** Operationalize HopStay's owned PostGIS + `pg_trgm` catalog (`loc_` tables + Flyway seeds for initial cities such as Goa, Jaipur, Udaipur, Manali, Indore — *illustrative*), zero Google Places Search calls, Airbnb-style collapsing Search Pill, category rails, and split List + Map views.
 - **Maps:** Leaflet + OSM-compatible tiles on Web; native Google Maps SDK display-only bindings on Mobile (`FreeMapAdapter`).
 - **Gate 2 Exit:** Sub-100ms internal autocomplete and synchronized List/Map browsing with zero Google Places outbound requests.
 

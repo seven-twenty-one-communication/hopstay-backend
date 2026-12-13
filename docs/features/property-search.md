@@ -16,7 +16,7 @@ Property Search enables travellers to discover approved Indian accommodations (h
 1. **Approved Inventory Only:** Only properties in `PUBLISHED` / `APPROVED` state with active host status appear in search results. Draft, suspended, or rejected listings are excluded server-side.
 2. **Search Never Guarantees Availability:** Cached/indexed search cards show indicative nightly base tariffs when dates are unselected, or server-computed estimated stay totals when dates are provided. Final availability and exact price lock occur only via live availability check before checkout ([Availability & Pricing](availability-and-pricing.md)).
 3. **All Prices in INR (`₹`) / Paise Backend:** Backend DTOs transmit integer paise (`BIGINT`); frontend formats Indian numbering (`₹4,500`, `₹1,25,000`) with clear tax disclosure (`+ taxes` or inclusive breakdown).
-4. **Zero External Places Calls:** Map bounding-box searches (`Move map to search this area`) query TravelGo's PostGIS spatial index exclusively.
+4. **Zero External Places Calls:** Map bounding-box searches (`Move map to search this area`) query HopStay's PostGIS spatial index exclusively.
 5. **Sort & Ranking Transparency:** Default sort (`Recommended`) prioritizes verified availability, listing completeness, and guest rating; explicit sort options include `Price: Low to High`, `Price: High to Low`, `Top Rated`, and `Distance from Destination Center`.
 
 ---

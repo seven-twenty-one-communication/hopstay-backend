@@ -6,7 +6,7 @@
 
 ## 1. Screen Purpose
 
-Provide TravelGo's grounded, structured conversational travel concierge (`/askme`) on the web, pairing a natural-language chat workspace on the left with live **TravelGo-verified inventory cards, day-by-day itinerary timelines, and an internal-data Leaflet map** on the right—without ever fabricating prices, availability, ratings, or booking confirmations.
+Provide HopStay's grounded, structured conversational travel concierge (`/askme`) on the web, pairing a natural-language chat workspace on the left with live **HopStay-verified inventory cards, day-by-day itinerary timelines, and an internal-data Leaflet map** on the right—without ever fabricating prices, availability, ratings, or booking confirmations.
 
 ## 2. Target User
 
@@ -22,18 +22,18 @@ Provide TravelGo's grounded, structured conversational travel concierge (`/askme
 
 ### Desktop (`>=1280px`) — Split Chat + Grounded Workspace (`h-[calc(100vh-76px)]`)
 - **Left Pane (`45%`, `#FFFFFF` chat canvas, independently scrollable):**
-  - **Top Context Header:** Conversation title (e.g., `"Goa 4-Day Winter Trip"`), `New Chat` button, `History` drawer toggle, and subtle grounding badge: `Grounded in TravelGo Catalog`.
+  - **Top Context Header:** Conversation title (e.g., `"Goa 4-Day Winter Trip"`), `New Chat` button, `History` drawer toggle, and subtle grounding badge: `Grounded in HopStay Catalog`.
   - **Message Stream:**
     - User bubbles in Deep Navy (`#172B3A`) with `#FFFFFF` text.
     - Assistant structured blocks on Warm Cream (`#F7F4EF`) / White cards with `#E5E9E8` borders:
       1. Concise direct answer + explicit data-grounding label.
       2. **Clarifying Question Chips** when dates, budget, or party size are missing (e.g., `This Weekend`, `Next Month`, `Under ₹4,000/night`, `2 Adults`).
-      3. **Structured Renderable Cards** inline: *Verified TravelGo Stays* (live record badge `#F36B45` / `#172B3A`), *Verified Local Rental Hubs*, and clearly separated **AI Planning Suggestions** (`Editorial / AI Suggestion — Verify timings locally`).
+      3. **Structured Renderable Cards** inline: *Verified HopStay Stays* (live record badge `#F36B45` / `#172B3A`), *Verified Local Rental Hubs*, and clearly separated **AI Planning Suggestions** (`Editorial / AI Suggestion — Verify timings locally`).
   - **Sticky Bottom Prompt Bar:** Multi-line composer + quick-attach trip context pill (`Goa · 2 Guests`) + `#F36B45` Send button.
 - **Right Pane (`55%`, `#F7F4EF` Grounded Results & Map Canvas):**
   - Top Sub-tabs: `Grounded Picks (6)` · `Itinerary Plan` · `Map View` (or simultaneous upper Map + lower Card Deck on wide `>=1440px` screens).
-  - **Verified Inventory Section:** Clickable canonical cards linking directly to `/stays/[slug]`, `/destinations/[slug]`, or local rental enquiry sheets—explicitly displaying `"From TravelGo Catalog · Check live dates before booking"`.
-  - **AI Itinerary Suggestions Section:** Day-by-day curated route grouped by locality, visually tagged `"AI Suggestion (Non-bookable)"` with approximate straight-line distances from TravelGo's internal coordinates.
+  - **Verified Inventory Section:** Clickable canonical cards linking directly to `/stays/[slug]`, `/destinations/[slug]`, or local rental enquiry sheets—explicitly displaying `"From HopStay Catalog · Check live dates before booking"`.
+  - **AI Itinerary Suggestions Section:** Day-by-day curated route grouped by locality, visually tagged `"AI Suggestion (Non-bookable)"` with approximate straight-line distances from HopStay's internal coordinates.
   - **Interactive Map:** Leaflet + OSM tiles plotting referenced verified stays & internal curated POIs (`zero Google Places Search`).
 
 ### Tablet (`768px–1279px`) & Mobile (`<768px`)
@@ -44,7 +44,7 @@ Provide TravelGo's grounded, structured conversational travel concierge (`/askme
 
 - `AskMeChatThread`: Renders markdown-safe structured blocks (`text`, `clarifying_questions`, `verified_stays_carousel`, `verified_vendors_list`, `ai_itinerary_day`, `data_gap_notice`).
 - `ClarifyingPromptChips`: One-tap chips (`2 Adults`, `₹3,000–₹6,000/night`, `18–21 Dec`) that append structured constraints to the conversation.
-- `VerifiedInventoryCard`: Canonical TravelGo card (`4:3` thumbnail, verified badge, title, locality, `₹X,XXX/night` ONLY when returned by backend catalog, rating ONLY from backend reviews, `View Stay →` link to `/stays/[slug]`).
+- `VerifiedInventoryCard`: Canonical HopStay card (`4:3` thumbnail, verified badge, title, locality, `₹X,XXX/night` ONLY when returned by backend catalog, rating ONLY from backend reviews, `View Stay →` link to `/stays/[slug]`).
 - `AiSuggestionCard`: Visually distinct Warm Cream card with `#E5E9E8` dashed/subtle border and `AI Travel Suggestion` tag (never displays invented INR prices or fake star ratings).
 - `AskMeGroundedMap`: Synchronized Leaflet map highlighting pins referenced in the latest assistant turn.
 - `ConversationHistoryDrawer`: Saved past conversations (user-deletable).
@@ -59,7 +59,7 @@ Provide TravelGo's grounded, structured conversational travel concierge (`/askme
 
 ## 7. Navigation Behaviour
 
-- Every verified entity in Ask Me links to its canonical TravelGo route:
+- Every verified entity in Ask Me links to its canonical HopStay route:
   - Stays → `/stays/[slug]?checkIn=...&checkOut=...&guests=...`
   - Destinations → `/destinations/[slug]`
   - Full search expansion → `/search?location=...`
@@ -83,7 +83,7 @@ Provide TravelGo's grounded, structured conversational travel concierge (`/askme
 
 ## 10. Loading State
 
-- Assistant turn renders a calm 3-step grounded progress state (`"Searching TravelGo stays & curated places..."` → `"Building your itinerary..."`) with Soft Grey (`#E5E9E8`) skeleton cards in the right pane.
+- Assistant turn renders a calm 3-step grounded progress state (`"Searching HopStay stays & curated places..."` → `"Building your itinerary..."`) with Soft Grey (`#E5E9E8`) skeleton cards in the right pane.
 - Input prevents duplicate accidental double-submission while a turn is streaming.
 
 ## 11. Empty State
@@ -97,11 +97,11 @@ Provide TravelGo's grounded, structured conversational travel concierge (`/askme
 ## 12. Error State
 
 - **AI Vendor / Timeout Error:** `"Ask Me is taking a moment to respond. Meanwhile, explore verified stays directly."` + `Retry` button + direct CTA `Browse Search Results` (`/search`).
-- **No Matching Internal Inventory:** Explicit honest message: `"We don't have verified TravelGo stays matching under ₹1,000/night in Udaipur for those dates yet. Here are the closest verified options starting at ₹2,200/night, or browse our Udaipur destination guide."` (Never invents cheap fake hotels.)
+- **No Matching Internal Inventory:** Explicit honest message: `"We don't have verified HopStay stays matching under ₹1,000/night in Udaipur for those dates yet. Here are the closest verified options starting at ₹2,200/night, or browse our Udaipur destination guide."` (Never invents cheap fake hotels.)
 
 ## 13. Success State
 
-- Clear visual separation between **Verified TravelGo Listings** (white card, `#F36B45` price/link, canonical DB ID) and **AI Travel Suggestions** (cream card, explicit `AI Suggestion` label).
+- Clear visual separation between **Verified HopStay Listings** (white card, `#F36B45` price/link, canonical DB ID) and **AI Travel Suggestions** (cream card, explicit `AI Suggestion` label).
 
 ## 14. Validation Rules
 
@@ -123,8 +123,8 @@ Provide TravelGo's grounded, structured conversational travel concierge (`/askme
 
 ## 17. Acceptance Criteria
 
-- [ ] Ask Me never displays invented prices, ratings, live availability, or booking confirmations not backed by TravelGo DB records.
-- [ ] Verified TravelGo inventory cards are visually distinct from AI itinerary suggestions and link directly to canonical `/stays/[slug]` or `/destinations/[slug]` pages.
+- [ ] Ask Me never displays invented prices, ratings, live availability, or booking confirmations not backed by HopStay DB records.
+- [ ] Verified HopStay inventory cards are visually distinct from AI itinerary suggestions and link directly to canonical `/stays/[slug]` or `/destinations/[slug]` pages.
 - [ ] Ambiguous queries trigger clarifying question chips (dates, budget, guests) before narrowing recommendations.
 - [ ] Zero Google Places API calls; map renders backend-returned internal coordinates only.
 - [ ] Mobile viewport preserves the exact 5-tab bottom nav with `Ask Me` highlighted at position 2.

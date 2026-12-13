@@ -9,14 +9,17 @@
 ## 1. Screen Purpose
 Serve as the traveller's personal control centre in **Tab 5** — enabling profile editing (name, email, phone), notification & communication preferences, access to Help & Support, transparent Legal documents (Privacy Policy & Terms & Conditions), separate partner onboarding links, and secure account logout/deletion.
 
+### Current React Native build behavior
+Profile currently reads and updates the backend display name, reflects only backend-reported email/phone verification and roles, and submits distinct accommodation-partner or rental-vendor role requests. Payment methods, notification preferences, identity-document/KYC screens, legal readers, and account deletion are not represented as implemented features.
+
 ## 2. Target User
 - **Signed-In Travellers:** Managing contact info, notification settings, invoices, support, or logging out.
 - **Guest Users:** Signing in via OTP, reading Privacy/Terms, or contacting Support.
-- **Prospective Indian Partners:** Property owners or local rental vendors exploring how to list on TravelGo.
+- **Prospective Indian Partners:** Property owners or local rental vendors exploring how to list on HopStay.
 
 ## 3. Entry Points
 - Tapping **Tab 5 (`Profile`)** in the 5-tab bottom navigation bar.
-- Deep link `travellgo://legal/privacy` or `travellgo://legal/terms` (pushes directly to Legal reader).
+- Deep link `hopstay://legal/privacy` or `hopstay://legal/terms` (pushes directly to Legal reader).
 
 ## 4. Layout & Visual Hierarchy
 
@@ -27,7 +30,7 @@ Serve as the traveller's personal control centre in **Tab 5** — enabling profi
      - Full Name (`"Aarav Sharma"`, `20sp` Bold `#172B3A`), Verified Phone (`"+91 98765 43210 · Verified"`), Email (`"aarav.sharma@example.in"`).
      - `Edit Profile` button (`#F36B45` outline/text).
    - **Guest State:**
-     - Clean card: *"Sign in to TravelGo"* + *"Manage your bookings, sync wishlists, and save Ask Me trip chats."* + Full-width `#F36B45` `Sign In / Sign Up` button.
+     - Clean card: *"Sign in to HopStay"* + *"Manage your bookings, sync wishlists, and save Ask Me trip chats."* + Full-width `#F36B45` `Sign In / Sign Up` button.
 2. **Quick Action Tiles Row (2-column grid, `#FFFFFF` cards, `16px` radius):**
    - Tile 1: `Notifications` (with unread count pill `#F36B45`) -> [`notifications.md`](./notifications.md).
    - Tile 2: `Help & Support` -> [`support.md`](./support.md).
@@ -36,15 +39,15 @@ Serve as the traveller's personal control centre in **Tab 5** — enabling profi
    - `Currency & Region`: `INR (₹) · India` (read-only/display confirmation in MVP).
    - `Notification Preferences` (Push, SMS, WhatsApp trip updates, Promotional toggles).
    - `Saved Payment Methods` (informational / gateway managed note if applicable).
-4. **Partner With TravelGo Section (Two Separate Cards — Mandatory Separation):**
-   - Card A (**Accommodation Partner**): *"List your Stay (Homestay, Villa, Hotel)"* — Primary marketplace revenue partner onboarding entry (`"Earn with TravelGo · Commission structure details in partner portal"` — *exact rate TBD*).
+4. **Partner With HopStay Section (Two Separate Cards — Mandatory Separation):**
+   - Card A (**Accommodation Partner**): *"List your Stay (Homestay, Villa, Hotel)"* — Primary marketplace revenue partner onboarding entry (`"Earn with HopStay · Commission structure details in partner portal"` — *exact rate TBD*).
    - Card B (**Local Service Vendor**): *"List Scooters, Bikes, Cars or Local Transport"* — Separate vendor onboarding entry (`"Free initial onboarding & 0% initial commission"` *— initial launch offer, not permanent commitment*).
    - Both cards open dedicated partner onboarding web/portal flows cleanly separated from ordinary traveller settings.
 5. **Legal & Trust Section (`#FFFFFF` grouped list):**
    - `Privacy Policy`
    - `Terms & Conditions`
    - `Cancellation & Refund Policy`
-   - `About Indian Travelgo` (version number e.g. `v1.0.0 (Build 104)`).
+   - `About HopStay` (version number e.g. `v1.0.0 (Build 104)`).
 6. **Account Actions (Signed-In Only):**
    - Outlined `Log Out` button (`#172B3A`, `48px` height).
    - Subtle bottom danger link: `Delete Account` (opens confirmation flow explaining booking/tax record retention rules under Indian law).

@@ -1,4 +1,4 @@
-# Indian Travelgo (TravelGo) — Business Model & Monetization Policy
+# HopStay (HopStay) — Business Model & Monetization Policy
 
 **Document Status:** Living Commercial Baseline (Selected Rates Marked Proposed/Open)  
 **Last Updated:** December 1, 2026  
@@ -8,13 +8,13 @@
 
 ## 1. Business Model Overview
 
-Indian Travelgo operates a **two-sided (evolving to multi-vertical) Indian travel marketplace** connecting leisure and weekend travellers with verified accommodation partners and local rental vendors.
+HopStay operates a **two-sided (evolving to multi-vertical) Indian travel marketplace** connecting leisure and weekend travellers with verified accommodation partners and local rental vendors.
 
 ### Core Commercial Principles
 
-1. **Accommodation-Led Revenue:** Stays are the primary monetization engine for TravelGo at launch and throughout MVP.
+1. **Accommodation-Led Revenue:** Stays are the primary monetization engine for HopStay at launch and throughout MVP.
 2. **Ecosystem Growth via Zero-Friction Local Mobility:** Local rental vendors (scooters, bikes, cars, local transport) receive free initial onboarding and 0% initial commission to accelerate local supply density and enrich traveller trip utility.
-3. **Pure Travel Marketplace (Zero Fintech Scope):** TravelGo earns revenue from marketplace bookings — **never** from co-branded credit cards, BNPL lending, reward coins, or Scapia-style financial products.
+3. **Pure Travel Marketplace (Zero Fintech Scope):** HopStay earns revenue from marketplace bookings — **never** from co-branded credit cards, BNPL lending, reward coins, or Scapia-style financial products.
 4. **Immutable Financial Accounting:** All monetary values are calculated and persisted in **paise (`BIGINT`, 1 INR = 100 paise)** with server-side price/tax/commission snapshots at booking time.
 
 ---
@@ -25,7 +25,7 @@ Indian Travelgo operates a **two-sided (evolving to multi-vertical) Indian trave
 
 | Attribute | Policy Status | Details |
 |---|---|---|
-| **Role in Revenue** | **Confirmed** | Primary revenue stream for Indian Travelgo. |
+| **Role in Revenue** | **Confirmed** | Primary revenue stream for HopStay. |
 | **Commission Rate** | **Proposed / Open (TBD)** | **8% platform commission** on accommodation subtotal has been proposed as the planning baseline. **The exact final commission percentage is STILL TO BE FINALIZED** before commercial launch and must remain admin-configurable per policy version. |
 | **Price & Tax Snapshot** | **Confirmed** | Server computes nightly tariff, seasonal/weekend adjustments, cleaning/extra-guest fees (if any), applicable GST, and platform commission at booking creation and locks a `policy_version` snapshot on the booking record. Historical bookings are never recalculated if commission rates change later. |
 | **Promotional / Launch Overrides** | **Open** | Early-partner introductory discounts or city-specific launch rates remain configurable via Admin policy rules. |
@@ -51,7 +51,7 @@ Assume a 2-night stay at *Casa Verandah, Assagao, Goa (Illustrative)* at `₹4,5
 |---|---|---|
 | **Onboarding & Listing Fee** | **Confirmed (Initial Policy)** | **FREE** initial onboarding and listing creation. |
 | **Platform Commission** | **Confirmed (Initial Policy)** | **0% initial commission** on local rental bookings/leads at launch. |
-| **Commitment Scope** | **Explicit Constraint** | This free onboarding and 0% commission policy is an **initial launch policy ONLY — NOT a permanent contractual commitment**. Terms of service and admin configuration must preserve TravelGo's right to introduce tiered commissions, lead fees, or featured placement in future phases with prior vendor notice. |
+| **Commitment Scope** | **Explicit Constraint** | This free onboarding and 0% commission policy is an **initial launch policy ONLY — NOT a permanent contractual commitment**. Terms of service and admin configuration must preserve HopStay's right to introduce tiered commissions, lead fees, or featured placement in future phases with prior vendor notice. |
 | **Separate Supply Flow** | **Confirmed** | Local rental vendors use a **completely separate onboarding, verification, and inventory flow** from accommodation partners. |
 
 ---
@@ -82,4 +82,4 @@ Accommodation Partners and Local Rental Vendors have distinct operational, legal
 1. **Ordinary Travellers:** Zero mandatory Aadhaar, PAN, selfie, or identity-document upload to register, browse, wishlist, ask AI, or book stays. Authentication uses Email or Phone OTP (with `auth_` / `user_` modules).
 2. **Property Check-in vs Platform Registration:** Any statutory guest check-in ID required at a physical hotel/homestay front desk under local police/C-Form rules is handled at check-in or via optional guest profile tools — never as a registration gate.
 3. **Payment-Provider & Payout Compliance:** Partner/vendor KYC, bank account verification, GSTIN collection, and TDS handling apply strictly to **supply payouts and payment-gateway compliance** where legally required, separate from ordinary traveller accounts.
-4. **Settlement Terminology Rule:** TravelGo does **not** market its settlement flow as legal "escrow" unless a licensed RBI-compliant escrow/nodal product and legal counsel sign-off are in place. Internally, funds are tracked via payment-gateway settlement records and TravelGo's append-only double-entry ledger.
+4. **Settlement Terminology Rule:** HopStay does **not** market its settlement flow as legal "escrow" unless a licensed RBI-compliant escrow/nodal product and legal counsel sign-off are in place. Internally, funds are tracked via payment-gateway settlement records and HopStay's append-only double-entry ledger.

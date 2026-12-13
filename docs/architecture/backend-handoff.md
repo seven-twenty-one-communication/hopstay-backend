@@ -1,4 +1,4 @@
-# Indian Travelgo — Backend Handoff & State Ownership Contract
+# HopStay — Backend Handoff & State Ownership Contract
 
 **Document Status:** Architecture & API Handoff Baseline  
 **Purpose:** Establish an unambiguous contract between Frontend (Mobile + Web) and Backend (Java 21 Spring Boot) engineers so UI/UX and API implementation can proceed in parallel without rework or security/financial bugs.

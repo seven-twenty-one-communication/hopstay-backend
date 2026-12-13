@@ -9,7 +9,7 @@
 
 ## 1. Objective
 
-Engineer and deploy the Commercial Vehicle Rental Marketplace for Indian Travelgo. The platform enables legally licensed fleet operators in key Indian tourism hubs (Goa, Jaipur, Udaipur, Manali, Rishikesh, Kerala) to list two-wheelers (Honda Activa, TVS Jupiter, Royal Enfield Classic 350, Himalayan) and self-drive four-wheelers (Mahindra Thar, Hyundai Creta, Maruti Swift). The system enforces strict compliance under the Indian Motor Vehicles Act (*Rent a Motorcycle Scheme 1997* and *Rent a Cab Scheme 1989* with yellow-on-black commercial registration plates), requires mandatory guest Driving License (DL) verification, supports flexible per-day/per-hour rates with refundable security deposits, PostGIS geo-located pickup hubs, and manages the vehicle reservation lifecycle.
+Engineer and deploy the Commercial Vehicle Rental Marketplace for HopStay. The platform enables legally licensed fleet operators in key Indian tourism hubs (Goa, Jaipur, Udaipur, Manali, Rishikesh, Kerala) to list two-wheelers (Honda Activa, TVS Jupiter, Royal Enfield Classic 350, Himalayan) and self-drive four-wheelers (Mahindra Thar, Hyundai Creta, Maruti Swift). The system enforces strict compliance under the Indian Motor Vehicles Act (*Rent a Motorcycle Scheme 1997* and *Rent a Cab Scheme 1989* with yellow-on-black commercial registration plates), requires mandatory guest Driving License (DL) verification, supports flexible per-day/per-hour rates with refundable security deposits, PostGIS geo-located pickup hubs, and manages the vehicle reservation lifecycle.
 
 ---
 
@@ -95,7 +95,7 @@ Engineer and deploy the Commercial Vehicle Rental Marketplace for Indian Travelg
 -- ============================================================================
 -- Migration: V8__create_vehicle_tables.sql
 -- Description: Commercial Vehicle Inventory, Fleet Operators, and Rental Bookings
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- ============================================================================
 
 -- 1. Enum Types
@@ -308,7 +308,7 @@ CREATE INDEX idx_veh_bookings_status ON veh_bookings(status);
         "pickupHubName": "Calangute Beach Central Hub, North Goa",
         "distanceMeters": 1250,
         "rating": 4.88,
-        "primaryPhotoUrl": "https://cdn.travellgo.com/vehicles/activa-6g-yellow.jpg",
+        "primaryPhotoUrl": "https://cdn.hopstay.com/vehicles/activa-6g-yellow.jpg",
         "isHelmetIncluded": true
       }
     ]
@@ -326,7 +326,7 @@ CREATE INDEX idx_veh_bookings_status ON veh_bookings(status);
   "startTime": "2026-11-25T09:00:00+05:30",
   "endTime": "2026-11-27T09:00:00+05:30",
   "guestDlNumber": "RJ14 20210087451",
-  "guestDlImageUrl": "https://cdn.travellgo.com/dl/rj14-2021-guest.jpg",
+  "guestDlImageUrl": "https://cdn.hopstay.com/dl/rj14-2021-guest.jpg",
   "guestDlCategory": "MCWOG"
 }
 ```

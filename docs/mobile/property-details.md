@@ -14,7 +14,7 @@ Give travellers complete visual, factual, and pricing confidence about a verifie
 
 ## 3. Entry Points
 - Tapping a stay card in **Explore**, **Search Results** (List or Map), **Wishlist**, or **Ask Me** verified inventory cards.
-- Deep link `travellgo://stays/{propertySlugOrId}`.
+- Deep link `hopstay://stays/{propertySlugOrId}`.
 
 ## 4. Layout & Visual Hierarchy
 1. **Top Hero Photo Carousel (`320px` height):**
@@ -22,7 +22,7 @@ Give travellers complete visual, factual, and pricing confidence about a verifie
    - Bottom-right pill counter: `1 / 14` (`#172B3A` at `75%` opacity, `#FFFFFF` text).
    - Tapping any photo opens **Full-Screen Lightbox Gallery** with photo captions (`"Courtyard Pool"`, `"Deluxe Heritage Room"`).
 2. **Primary Identity Block (`#FFFFFF` surface, `20px` padding):**
-   - Badges row: `TravelGo Verified` (`#172B3A` pill) + Property Type (`"Heritage Haveli"` in `#F7F4EF`).
+   - Badges row: `HopStay Verified` (`#172B3A` pill) + Property Type (`"Heritage Haveli"` in `#F7F4EF`).
    - Property Title (`22sp` Bold `#172B3A`): e.g., *"Mewar Courtyard Haveli — Lake Pichola View"* (Illustrative).
    - Location & Capacity line: *"Old City, Udaipur · Up to 4 guests · 2 bedrooms · 2 baths"*.
    - Rating Bar: `★ 4.86 · 94 verified reviews` (tappable anchor jumping to Reviews section) + `"Superhost / Top-Rated Host"` pill if applicable.
@@ -36,8 +36,8 @@ Give travellers complete visual, factual, and pricing confidence about a verifie
 5. **Amenities Grid:**
    - Top 6–8 key amenities with clean icons (`Wi-Fi`, `AC`, `Geyser / Hot Water`, `Power Backup`, `Free Parking`, `Home-cooked Breakfast`), plus `Show all 22 amenities` button opening a categorized modal sheet.
 6. **Location & Neighbourhood Card:**
-   - Static/interactive TravelGo map preview centered on approximate pin (exact street address shared post-booking for private homestays; property pin for commercial hotels/resorts).
-   - Curated TravelGo DB nearby highlights (zero Google Places API): e.g., *"City Palace — 650 m"*, *"Bagore Ki Haveli — 400 m"*.
+   - Static/interactive HopStay map preview centered on approximate pin (exact street address shared post-booking for private homestays; property pin for commercial hotels/resorts).
+   - Curated HopStay DB nearby highlights (zero Google Places API): e.g., *"City Palace — 650 m"*, *"Bagore Ki Haveli — 400 m"*.
    - Contextual Cross-Sell Strip: *"Need a scooter or car in Udaipur?"* -> links to [`local-services.md`](./local-services.md) filtered by property city/coordinates.
 7. **House Rules, Safety & Cancellation Policy:**
    - Check-in (`2:00 PM`) / Check-out (`11:00 AM`), couple-friendly / local ID note if host-specified, quiet hours, smoking/pet policy.
@@ -56,7 +56,7 @@ Give travellers complete visual, factual, and pricing confidence about a verifie
 - `PropertyHeaderSummary`
 - `RoomTierSelectorCard` (radio-selectable room/meal plan cards)
 - `AmenityPreviewGrid` + `AllAmenitiesSheet`
-- `TravelGoLocationCard` (PostGIS curated nearby landmarks + map display)
+- `HopStayLocationCard` (PostGIS curated nearby landmarks + map display)
 - `PolicyAndRulesAccordion`
 - `HostTrustCard`
 - `VerifiedReviewsSummary` + `AllReviewsSheet`
@@ -65,7 +65,7 @@ Give travellers complete visual, factual, and pricing confidence about a verifie
 ## 6. User Interactions
 - **Swipe / Tap Gallery:** Browse photos inline or open full-screen zoomable gallery.
 - **Tap Wishlist Heart:** Saves/unsaves property immediately.
-- **Tap Share:** Invokes native OS Share Sheet with `https://travellgo.com/stays/{slug}` and property title.
+- **Tap Share:** Invokes native OS Share Sheet with `https://hopstay.com/stays/{slug}` and property title.
 - **Tap `Edit` on Dates/Guests:** Opens inline compact Date & Guest picker sheet without leaving Property Details; recalculates room availability and INR total live.
 - **Select Room Card:** Updates sticky footer nightly rate and total live.
 - **Tap `Reserve`:**
@@ -95,7 +95,7 @@ All Property Details endpoints below are **Proposed API Contract (Not Yet Implem
 
 ## 11. Empty State
 - **Dates Not Selected Yet:** Room/dates strip shows `"Select dates for exact availability & INR total"`; footer CTA reads `Check Availability` instead of `Reserve`.
-- **No Reviews Yet:** Reviews section displays `"New on TravelGo — Be the first verified guest to review this stay."`
+- **No Reviews Yet:** Reviews section displays `"New on HopStay — Be the first verified guest to review this stay."`
 
 ## 12. Error State
 - **Sold Out for Chosen Dates:** Inline Warning Amber (`#C87A19`) banner above Room Selector: *"Not available for 18–21 Dec. Try nearby dates or view similar stays in Udaipur."* + `Change Dates` button.
@@ -122,6 +122,6 @@ All Property Details endpoints below are **Proposed API Contract (Not Yet Implem
 ## 17. Acceptance Criteria
 - [ ] Gallery supports horizontal swipe and full-screen zoomable lightbox with photo count indicator.
 - [ ] Editing dates or guest count recalculates room availability and nightly/total INR rates live.
-- [ ] Nearby landmarks and local rental cross-links derive strictly from TravelGo DB (zero Google Places API).
+- [ ] Nearby landmarks and local rental cross-links derive strictly from HopStay DB (zero Google Places API).
 - [ ] Cancellation policy, house rules, and GST note are clearly visible before tapping `Reserve`.
 - [ ] Unauthenticated users tapping `Reserve` go through Phone/Email OTP Auth and return directly to `BookingFlow` with selected dates/room intact.

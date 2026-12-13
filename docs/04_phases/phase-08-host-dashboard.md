@@ -72,7 +72,7 @@ Indian leisure travel experiences intense demand spikes during regional and nati
 -- ============================================================================
 -- Migration: V7_1__create_host_portal_tables.sql
 -- Description: Host Payout Profiles, Seasonal Festive Pricing, Availability Overrides
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- ============================================================================
 
 -- 1. Enum Types

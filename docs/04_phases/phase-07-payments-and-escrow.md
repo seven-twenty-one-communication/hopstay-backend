@@ -9,7 +9,7 @@
 
 ## 1. Objective
 
-Engineer and deploy an enterprise-grade, audit-compliant financial and payment processing engine for Indian Travelgo. The system orchestrates Razorpay payment gateway integration, cryptographic webhook verification, an immutable double-entry transaction ledger, guest payment escrow holds (released 24 hours post-check-in), statutory Indian tax compliance (Section 194-O Income Tax 1% TDS and Section 9(5) CGST Act dual-slab 12%/18% GST), automated B2C and B2B GST tax invoice generation, and bank/UPI payout disbursements.
+Engineer and deploy an enterprise-grade, audit-compliant financial and payment processing engine for HopStay. The system orchestrates Razorpay payment gateway integration, cryptographic webhook verification, an immutable double-entry transaction ledger, guest payment escrow holds (released 24 hours post-check-in), statutory Indian tax compliance (Section 194-O Income Tax 1% TDS and Section 9(5) CGST Act dual-slab 12%/18% GST), automated B2C and B2B GST tax invoice generation, and bank/UPI payout disbursements.
 
 ---
 
@@ -54,7 +54,7 @@ Engineer and deploy an enterprise-grade, audit-compliant financial and payment p
 * **Vehicle Rental Listings**: Default launch commission rate is **0%** (free promotion for verified commercial fleet operators).
 
 ### 4.3 GST Section 9(5) Dual-Slab Engine
-Under Section 9(5) of the CGST Act, 2017, the electronic commerce operator (Indian Travelgo) is liable to discharge GST on accommodation services supplied through it:
+Under Section 9(5) of the CGST Act, 2017, the electronic commerce operator (HopStay) is liable to discharge GST on accommodation services supplied through it:
 $$\text{Effective GST Rate} = \begin{cases} 12\%, & \text{if Base Room Tariff per night} \le ₹7,500 \text{ (750,000 paise)} \\ 18\%, & \text{if Base Room Tariff per night} > ₹7,500 \text{ (750,000 paise)} \end{cases}$$
 * **Intra-State Supply** (Host State == Guest Place of Supply): Split equally into 6% CGST + 6% SGST (for 12% slab) or 9% CGST + 9% SGST (for 18% slab).
 * **Inter-State Supply** (Host State != Guest Place of Supply): Billed as 12% or 18% IGST.
@@ -101,7 +101,7 @@ Escrow Status -> RELEASED (Ledger Balanced)
 -- ============================================================================
 -- Migration: V7__create_payment_tables.sql
 -- Description: Financial Core, Razorpay Orders, Escrow Holds, Double-Entry Ledger, Invoices
--- Target Database: PostgreSQL 16 (travellgo_db)
+-- Target Database: PostgreSQL 16 (hopstay_db)
 -- ============================================================================
 
 -- 1. Enum Types for Financial States
@@ -119,7 +119,7 @@ CREATE TYPE ledger_account_type_enum AS ENUM (
     'LIABILITY_GST_SGST_PAYABLE',   -- 6% / 9% Output SGST
     'LIABILITY_GST_IGST_PAYABLE',   -- 12% / 18% Output IGST
     'LIABILITY_TDS_194O_PAYABLE',   -- 1% TDS withheld to deposit with ITD
-    'REVENUE_COMMISSION',           -- Indian Travelgo platform revenue
+    'REVENUE_COMMISSION',           -- HopStay platform revenue
     'EXPENSE_PAYMENT_GATEWAY_FEE'   -- Razorpay 2% MDR expense
 );
 CREATE TYPE invoice_type_enum AS ENUM ('B2C_GUEST_TAX_INVOICE', 'B2B_HOST_COMMISSION_INVOICE', 'VEHICLE_RENTAL_BILL');
@@ -373,7 +373,7 @@ CREATE INDEX idx_gst_invoices_fy ON pay_gst_invoices(financial_year, invoice_typ
 1. **HMAC-SHA256 Timing Attack Defense**: Comparison of computed and incoming signatures must use constant-time comparison (`MessageDigest.isEqual()`).
 2. **Immutable Ledgers**: Table `pay_ledger_entries` has `UPDATE` and `DELETE` grants revoked for application database users; insertions only. Adjustments require countervailing balancing transactions.
 3. **No Direct Webhook Reliance**: While webhooks provide immediate event notifications, client checkout verification also issues server-to-server Razorpay API verification (`GET /v1/payments/{paymentId}`) to guard against dropped webhooks.
-4. **Zero Card Data Exposure**: Indian Travelgo never receives, stores, or handles raw Credit/Debit card numbers or CVVs, complying 100% with PCI-DSS SAQ A.
+4. **Zero Card Data Exposure**: HopStay never receives, stores, or handles raw Credit/Debit card numbers or CVVs, complying 100% with PCI-DSS SAQ A.
 
 ---
 

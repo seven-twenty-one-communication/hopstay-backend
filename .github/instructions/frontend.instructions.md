@@ -5,8 +5,9 @@ applyTo: "apps/**,packages/**"
 # Frontend Engineering Instructions (`apps/**`, `packages/**`)
 
 1. **Design Tokens First:**
-   - Import colours, spacing (`8pt` grid), radii, and typography from `@travellgo/design-tokens`.
-   - Follow the approved TravelGo palette: `#F36B45` (Primary Orange), `#172B3A` (Deep Navy), `#F7F4EF` (Warm Cream), `#E5E9E8` (Soft Grey), `#FFFFFF` (White).
+   - Import colours, spacing (`8pt` grid), radii, and typography from `@hopstay/design-tokens`.
+   - Follow the approved HopStay palette: `#F36B45` (Primary Orange), `#172B3A` (Deep Navy), `#F7F4EF` (Warm Cream), `#E5E9E8` (Soft Grey), `#FFFFFF` (White).
+   - **Mobile exception:** `apps/mobile/**` uses the explicitly approved Hopstay Stitch brand, palette, and typography in `.github/instructions/mobile.instructions.md` and `apps/mobile/src/theme/stitch.ts`. This exception applies only to the mobile application; do not change the web palette or shared backend identity.
 
 2. **Component Architecture:**
    - Keep UI primitives reusable in `components/ui/` with well-typed props (`variant`, `size`, `loading`, `disabled`, `error`).
@@ -20,7 +21,7 @@ applyTo: "apps/**,packages/**"
 4. **Strict Truthfulness & States:**
    - Every async view MUST implement **Loading** (skeleton), **Empty**, **Error** (with Retry), and **Success** states.
    - Never display a confirmed booking pass or success toast until the backend confirms the booking state.
-   - Never call Google Places Search/Autocomplete APIs; use TravelGo's internal location search endpoints.
+   - Never call Google Places Search/Autocomplete APIs; use HopStay's internal location search endpoints.
 
 5. **Validation & TypeScript:**
    - Zero `any` types. Validate user inputs (e.g., `+91` 10-digit Indian mobile, email, date ranges `checkOut > checkIn`) before submission and show accessible inline errors.

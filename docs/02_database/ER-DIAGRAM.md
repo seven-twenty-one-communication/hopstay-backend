@@ -1,5 +1,5 @@
-# Indian Travelgo: Entity-Relationship (ER) Architecture & Module Schematics
-**Platform**: Indian Travelgo (*Stay. Explore. Ride. Discover. All in One Place*)  
+# HopStay: Entity-Relationship (ER) Architecture & Module Schematics
+**Platform**: HopStay (*Stay. Explore. Ride. Discover. All in One Place*)  
 **Database**: PostgreSQL 16 LTS with PostGIS  
 **Document**: Architectural Data Models & Mermaid ER Diagrams  
 **Path**: `docs/02_database/ER-DIAGRAM.md`  
@@ -9,7 +9,7 @@
 
 ## 1. High-Level Modular Domain Relationships
 
-Indian Travelgo's database is structured into bounded module domains connected via strict foreign key relationships, preserving relational integrity across the modular monolith while facilitating future microservice decomposition if ever warranted.
+HopStay's database is structured into bounded module domains connected via strict foreign key relationships, preserving relational integrity across the modular monolith while facilitating future microservice decomposition if ever warranted.
 
 ```mermaid
 flowchart TD
